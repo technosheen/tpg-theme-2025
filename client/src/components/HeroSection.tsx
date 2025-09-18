@@ -8,9 +8,7 @@ export default function HeroSection() {
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           <div className="space-y-8">
             <div className="space-y-4">
-              <h1 className="text-5xl lg:text-6xl font-semibold text-foreground leading-tight" data-testid="text-hero-headline">
-                Never Compromise Your Pipeline
-              </h1>
+              <h1 className="text-5xl lg:text-6xl font-semibold text-foreground leading-tight" data-testid="text-hero-headline">We Help Companies Scale Fast With Predictable Pipeline</h1>
               <p className="text-lg text-muted-foreground leading-relaxed" data-testid="text-hero-subhead">
                 On-demand, AI-supported SDR teams backed by 28+ data sources, proven content, and a full GTM tech stack. All in one place.
               </p>
