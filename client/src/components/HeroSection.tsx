@@ -9,9 +9,7 @@ export default function HeroSection() {
           <div className="space-y-8">
             <div className="space-y-4">
               <h1 className="text-5xl lg:text-6xl font-semibold text-foreground leading-tight" data-testid="text-hero-headline">We Help Companies Scale Fast With Predictable Pipeline</h1>
-              <p className="text-lg text-muted-foreground leading-relaxed" data-testid="text-hero-subhead">
-                On-demand, AI-supported SDR teams backed by 28+ data sources, proven content, and a full GTM tech stack. All in one place.
-              </p>
+              <p className="text-lg text-muted-foreground leading-relaxed" data-testid="text-hero-subhead">Our SDR-as-a-Service model combines AI-enabled SDR teams, with 10+ layers of support functions, 28+ data sources and a full GTM tech stack so our clients can focus on selling.</p>
             </div>
             <div className="flex flex-col sm:flex-row gap-4">
               <Button size="lg" data-testid="button-talk-to-tpg-hero">
