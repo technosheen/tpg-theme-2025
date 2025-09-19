@@ -65,9 +65,9 @@ export default function ProcessAnimation() {
                               ]
                             }}
                             transition={{ 
-                              duration: index === 1 ? 6 : 4, 
-                              delay: index * 1.2,  // Slower progression
-                              times: index === 1 ? [0, 0.2, 0.5, 0.8, 1] : [0, 0.3, 0.7, 1],
+                              duration: index === 1 ? 3 : 2, 
+                              delay: index * 0.5,  // Faster progression to fit in 3 seconds
+                              times: index === 1 ? [0, 0.3, 0.6, 0.85, 1] : [0, 0.4, 0.8, 1],
                               repeat: 0
                             }}
                           >
@@ -86,8 +86,8 @@ export default function ProcessAnimation() {
                                 opacity: [0, 1, 1]
                               }}
                               transition={{ 
-                                duration: 4, 
-                                delay: index * 1.2 + 1.5,  // Slower, delayed timing
+                                duration: 2, 
+                                delay: index * 0.5 + 0.8,  // Faster timing to match background colors
                                 repeat: 0
                               }}
                             >
