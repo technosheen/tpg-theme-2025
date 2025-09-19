@@ -690,23 +690,6 @@ export default function ProcessAnimation() {
                         {stageText}
                       </span>
 
-                      {/* CRM Cursor Click Animation */}
-                      <motion.div
-                        className="absolute -top-2 -right-2 pointer-events-none"
-                        initial={{ opacity: 0, scale: 0 }}
-                        animate={{ 
-                          opacity: [0, 1, 1, 0],
-                          scale: [0, 1, 1, 0],
-                          y: [0, 2, 0, -2]
-                        }}
-                        transition={{
-                          duration: 1.5,
-                          delay: 2.5,
-                          times: [0, 0.3, 0.7, 1]
-                        }}
-                      >
-                        <MousePointerClick className="w-5 h-5 text-blue-600" />
-                      </motion.div>
 
                       {/* CRM Selection Indicator */}
                       <AnimatePresence>
@@ -755,37 +738,6 @@ export default function ProcessAnimation() {
                           <span>Deal Closed! $50,000 Won</span>
                         </motion.div>
 
-                        {/* Confetti Particles */}
-                        {[...Array(8)].map((_, i) => (
-                          <motion.div
-                            key={i}
-                            className="absolute w-2 h-2 rounded-full"
-                            data-testid={`confetti-particle-${i}`}
-                            style={{
-                              backgroundColor: i % 2 === 0 ? 'hsl(142 71% 45%)' : 'hsl(45 100% 60%)',
-                              top: '50%',
-                              left: '50%'
-                            }}
-                            initial={{ 
-                              opacity: 0,
-                              scale: 0,
-                              x: 0,
-                              y: 0
-                            }}
-                            animate={{
-                              opacity: [0, 1, 1, 0],
-                              scale: [0, 1, 1, 0],
-                              x: [0, (Math.random() - 0.5) * 200],
-                              y: [0, -Math.random() * 150 - 50],
-                              rotate: [0, Math.random() * 360]
-                            }}
-                            transition={{
-                              duration: 2,
-                              delay: 0.5 + i * 0.1,
-                              ease: [0.25, 0.46, 0.45, 0.94]
-                            }}
-                          />
-                        ))}
 
                       </>
                     )}
