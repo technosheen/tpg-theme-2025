@@ -112,7 +112,7 @@ export default function ProcessAnimation() {
                     <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl p-6 w-40 shadow-lg">
                       <div className="text-center">
                         <motion.div 
-                          className="w-16 h-16 mx-auto rounded-full flex items-center justify-center mb-3" 
+                          className="w-16 h-16 mx-auto rounded-xl flex items-center justify-center mb-3 relative" 
                           style={{ 
                             background: 'linear-gradient(135deg, hsl(220 100% 50%) 0%, hsl(220 100% 60%) 100%)', 
                             color: 'white'
@@ -126,10 +126,27 @@ export default function ProcessAnimation() {
                           }}
                           transition={{ duration: 2.5, repeat: Infinity, ease: "easeOut" }}
                         >
-                          <span className="font-bold text-lg">AI</span>
+                          <Phone className="w-6 h-6" />
+                          {/* AI indicator dots */}
+                          <motion.div 
+                            className="absolute -top-1 -right-1 w-3 h-3 rounded-full bg-green-400 border-2 border-white"
+                            animate={{ 
+                              scale: [1, 1.2, 1],
+                              opacity: [0.8, 1, 0.8]
+                            }}
+                            transition={{ duration: 2, repeat: Infinity }}
+                          />
+                          <motion.div 
+                            className="absolute -bottom-1 -left-1 w-2 h-2 rounded-full bg-blue-300 border border-white"
+                            animate={{ 
+                              scale: [1, 1.3, 1],
+                              opacity: [0.6, 1, 0.6]
+                            }}
+                            transition={{ duration: 1.5, repeat: Infinity, delay: 0.5 }}
+                          />
                         </motion.div>
                         <div className="text-sm font-semibold text-gray-800 dark:text-gray-200 mb-2">
-                          AI Dialer
+                          Smart Dialer
                         </div>
                         {/* Active call counter that transitions */}
                         <motion.div
