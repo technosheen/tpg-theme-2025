@@ -618,7 +618,7 @@ export default function ProcessAnimation() {
                       >
                         <span className="text-gray-600 dark:text-gray-400">Value:</span>
                         <motion.span 
-                          className="font-bold"
+                          className="font-medium"
                           initial={{ color: 'hsl(25 95% 53%)' }}
                           animate={{ color: ['hsl(25 95% 53%)', 'hsl(25 95% 53%)', 'hsl(142 71% 45%)'] }}
                           transition={{ delay: CLOSED_WON_T, duration: 0.12, ease: "easeOut" }}
