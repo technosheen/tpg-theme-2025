@@ -568,7 +568,7 @@ export default function ProcessAnimation() {
 
           {/* Step 4: Salesforce Opportunity Creation → Closed Won */}
           {currentStep === 3 && (
-            <div className="relative w-full h-full flex items-center justify-center">
+            <div className="relative w-full h-full flex items-center justify-center mb-16">
               
               {/* Salesforce Opportunity Card */}
               <motion.div
