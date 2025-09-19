@@ -206,7 +206,7 @@ export default function ProcessAnimation() {
                   transition={{ delay: 1, duration: 0.5 }}
                 >
                   <div className="max-w-xs px-3 py-2 rounded-lg text-sm bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700" style={{ backgroundColor: 'hsl(142 71% 95%)', color: 'hsl(142 71% 25%)' }}>
-                    Hi Sarah! I help SaaS companies scale revenue. How's your current sales process?
+                    Hi Sarah! I help cybersecurity companies scale revenue. How's your current sales process?
                   </div>
                 </motion.div>
 
@@ -218,7 +218,7 @@ export default function ProcessAnimation() {
                   transition={{ delay: 2.5, duration: 0.5 }}
                 >
                   <div className="max-w-xs px-3 py-2 rounded-lg text-sm bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700" style={{ backgroundColor: 'hsl(220 100% 95%)', color: 'hsl(220 100% 25%)' }}>
-                    We're struggling to hit our SaaS growth targets. Need more qualified demos.
+                    Cybersecurity is competitive. We're struggling to reach CISOs and security directors.
                   </div>
                 </motion.div>
 
@@ -230,7 +230,7 @@ export default function ProcessAnimation() {
                   transition={{ delay: 4, duration: 0.5 }}
                 >
                   <div className="max-w-xs px-3 py-2 rounded-lg text-sm bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700" style={{ backgroundColor: 'hsl(142 71% 95%)', color: 'hsl(142 71% 25%)' }}>
-                    Perfect! We 3x SaaS demo bookings with our SDR service. Free for a quick demo next week?
+                    Perfect! We 3x cybersecurity demo bookings by reaching the right decision makers. Free for a quick demo next week?
                   </div>
                 </motion.div>
               </div>
