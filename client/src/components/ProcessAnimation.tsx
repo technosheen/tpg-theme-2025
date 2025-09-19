@@ -653,7 +653,7 @@ export default function ProcessAnimation() {
                         <span className="font-medium">Sarah Johnson</span>
                       </motion.div>
 
-                      {/* Meeting date becomes close date */}
+                      {/* Close date field - simple like contact */}
                       <motion.div
                         className="flex justify-between items-center p-2 rounded"
                         initial={{ backgroundColor: 'hsl(25 95% 95%)' }}
@@ -664,52 +664,8 @@ export default function ProcessAnimation() {
                           backgroundColor: { delay: getGreenDelay(2), duration: GREEN_D, ease: GREEN_EASE }
                         }}
                       >
-                        <motion.span 
-                          className="text-gray-600 dark:text-gray-400"
-                          animate={{ 
-                            opacity: [1, 0, 1] 
-                          }}
-                          transition={{ delay: 2.0, duration: 0.6 }}
-                        >
-                          {/* Text transforms from Meeting Date to Close Date */}
-                          <motion.span
-                            initial={{ opacity: 1 }}
-                            animate={{ opacity: 0 }}
-                            transition={{ delay: 2.0, duration: 0.3 }}
-                          >
-                            Meeting Date:
-                          </motion.span>
-                          <motion.span
-                            initial={{ opacity: 0 }}
-                            animate={{ opacity: 1 }}
-                            transition={{ delay: 2.3, duration: 0.3 }}
-                          >
-                            Close Date:
-                          </motion.span>
-                        </motion.span>
-                        <motion.span 
-                          className="font-medium"
-                          animate={{ 
-                            opacity: [1, 0, 1] 
-                          }}
-                          transition={{ delay: 2.0, duration: 0.6 }}
-                        >
-                          {/* Date transforms from Oct 15 to Nov 15 */}
-                          <motion.span
-                            initial={{ opacity: 1 }}
-                            animate={{ opacity: 0 }}
-                            transition={{ delay: 2.0, duration: 0.3 }}
-                          >
-                            Oct 15, 2025
-                          </motion.span>
-                          <motion.span
-                            initial={{ opacity: 0 }}
-                            animate={{ opacity: 1 }}
-                            transition={{ delay: 2.3, duration: 0.3 }}
-                          >
-                            Nov 15, 2025
-                          </motion.span>
-                        </motion.span>
+                        <span className="text-gray-600 dark:text-gray-400">Close Date:</span>
+                        <span className="font-medium">Nov 15, 2025</span>
                       </motion.div>
 
 
