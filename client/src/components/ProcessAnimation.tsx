@@ -622,14 +622,14 @@ export default function ProcessAnimation() {
                     transition={{ 
                       scale: { delay: 1.4, type: "spring", stiffness: 800, damping: 12 },
                       opacity: { delay: 1.4, type: "spring", stiffness: 800, damping: 12 },
-                      backgroundColor: { delay: 4.2, duration: 0.05 }
+                      backgroundColor: { delay: BOUNCE_S, duration: 0.1, ease: "easeOut" }
                     }}
                   >
                     {/* Building icon disappears instantly */}
                     <motion.div
                       initial={{ opacity: 1 }}
                       animate={{ opacity: 0 }}
-                      transition={{ delay: 4.2, duration: 0.05 }}
+                      transition={{ delay: BOUNCE_S, duration: 0.1, ease: "easeOut" }}
                     >
                       <Building2 className="w-6 h-6 text-white" />
                     </motion.div>
@@ -639,7 +639,7 @@ export default function ProcessAnimation() {
                       className="absolute"
                       initial={{ opacity: 0 }}
                       animate={{ opacity: 1 }}
-                      transition={{ delay: 4.2, duration: 0.05 }}
+                      transition={{ delay: BOUNCE_S, duration: 0.1, ease: "easeOut" }}
                     >
                       <span className="text-white font-bold">✓</span>
                     </motion.div>
