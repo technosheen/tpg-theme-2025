@@ -351,7 +351,7 @@ export default function ProcessAnimation() {
                   >
                     <div className="flex items-center space-x-2">
                       <Calendar className="w-5 h-5" style={{ color: 'hsl(25 95% 53%)' }} />
-                      <h3 className="font-semibold text-gray-800 dark:text-gray-200">December 2024</h3>
+                      <h3 className="font-semibold text-gray-800 dark:text-gray-200">October 2025</h3>
                     </div>
                     <div className="text-sm text-gray-500 dark:text-gray-400">Book Meeting</div>
                   </motion.div>
@@ -363,7 +363,7 @@ export default function ProcessAnimation() {
                     animate={{ opacity: 1 }}
                     transition={{ delay: 0.6, duration: 0.4 }}
                   >
-                    <div className="text-lg font-medium text-gray-800 dark:text-gray-200">Friday, Dec 15</div>
+                    <div className="text-lg font-medium text-gray-800 dark:text-gray-200">Wednesday, Oct 15</div>
                     <div className="text-sm text-gray-500 dark:text-gray-400">Available times</div>
                   </motion.div>
                   
@@ -477,7 +477,7 @@ export default function ProcessAnimation() {
                       <span className="font-medium text-gray-800 dark:text-gray-200">Initial Meeting</span>
                     </div>
                     <div className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-                      Dec 15, 12:00 PM - 12:30 PM PST
+                      Oct 15, 12:00 PM - 12:30 PM PST
                     </div>
                     <div className="text-xs text-gray-500 dark:text-gray-400">
                       with Sarah Johnson
@@ -577,7 +577,7 @@ export default function ProcessAnimation() {
                         }}
                       >
                         <span className="text-gray-600 dark:text-gray-400">Date:</span>
-                        <span className="font-medium">Dec 15, 2024</span>
+                        <span className="font-medium">Oct 15, 2025</span>
                       </motion.div>
 
                       <motion.div
