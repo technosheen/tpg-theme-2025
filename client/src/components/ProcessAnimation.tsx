@@ -94,7 +94,7 @@ export default function ProcessAnimation() {
                                 repeat: 0
                               }}
                             >
-                              <Phone className="w-3 h-3" style={{ color: 'hsl(25 95% 53%)' }} />
+                              <Phone className="w-3 h-3" style={{ color: 'hsl(142 71% 45%)' }} />
                             </motion.div>
                           </motion.div>
                         ))}
