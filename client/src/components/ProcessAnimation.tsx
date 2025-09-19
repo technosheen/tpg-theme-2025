@@ -231,7 +231,13 @@ export default function ProcessAnimation() {
                             animate={{ opacity: [0.7, 1, 0.7, 1, 0] }}
                             transition={{ duration: 2.5, times: [0, 0.2, 0.5, 0.7, 1] }}
                           >
-                            <div className="bg-blue-50 dark:bg-blue-900/30 px-2 py-1 rounded-full">
+                            <div className="bg-blue-50 dark:bg-blue-900/30 px-2 py-1 rounded-full flex items-center space-x-1.5">
+                              <motion.div
+                                className="w-2 h-2 rounded-full"
+                                style={{ backgroundColor: 'hsl(220 100% 60%)' }}
+                                animate={{ opacity: [0.6, 1, 0.6] }}
+                                transition={{ duration: 1.5, repeat: Infinity }}
+                              />
                               <span className="text-xs font-medium text-blue-600 dark:text-blue-400">connecting...</span>
                             </div>
                           </motion.div>
