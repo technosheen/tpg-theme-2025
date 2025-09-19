@@ -5,13 +5,16 @@ import { Phone, Users, Calendar, Building2, DollarSign } from "lucide-react";
 export default function ProcessAnimation() {
   const [currentStep, setCurrentStep] = useState(0);
   const totalSteps = 5;
+  
+  // Proper duration for each step to allow animations to complete
+  const stepDurations = [7000, 6500, 5500, 4500, 9000]; // [AI Dialer, Conversation, Calendar, Flow to CRM, Revenue]
 
   useEffect(() => {
-    const timer = setInterval(() => {
+    const timeout = setTimeout(() => {
       setCurrentStep((prev) => (prev + 1) % totalSteps);
-    }, 3000); // All sections now 3 seconds
+    }, stepDurations[currentStep]);
 
-    return () => clearInterval(timer);
+    return () => clearTimeout(timeout);
   }, [currentStep]);
 
   return (
@@ -371,7 +374,7 @@ export default function ProcessAnimation() {
                   style={{ backgroundColor: 'hsl(142 71% 45%)' }}
                   initial={{ scale: 0, opacity: 0 }}
                   animate={{ scale: 1, opacity: 1 }}
-                  transition={{ delay: 4, type: "spring", stiffness: 200 }}
+                  transition={{ delay: 3.5, type: "spring", stiffness: 200 }}
                 >
                   <span className="text-white font-bold text-sm">✓</span>
                 </motion.div>
@@ -490,7 +493,7 @@ export default function ProcessAnimation() {
                     style={{ backgroundColor: 'hsl(25 95% 53%)' }}
                     initial={{ scale: 0 }}
                     animate={{ scale: [0, 1, 1, 1.2, 0] }}
-                    transition={{ delay: 1, duration: 4.5, times: [0, 0.2, 0.6, 0.8, 1] }}
+                    transition={{ delay: 1, duration: 7, times: [0, 0.2, 0.6, 0.8, 1] }}
                   >
                     <span className="text-white text-sm font-bold">$</span>
                   </motion.div>
@@ -499,7 +502,7 @@ export default function ProcessAnimation() {
                     style={{ color: 'hsl(25 95% 53%)' }}
                     initial={{ opacity: 0 }}
                     animate={{ opacity: [0, 1, 1, 1, 0] }}
-                    transition={{ delay: 1.5, duration: 4, times: [0, 0.3, 0.6, 0.8, 1] }}
+                    transition={{ delay: 1.5, duration: 6.5, times: [0, 0.3, 0.6, 0.8, 1] }}
                   >
                     Deal&nbsp;Closed!
                   </motion.div>
