@@ -90,8 +90,18 @@ export default function ProcessAnimation() {
                             <motion.div
                               className="absolute right-full top-1/2 w-8 h-0.5"
                               style={{
-                                background: index === 1 ? 'hsl(142 71% 60%)' : 'hsl(220 10% 70%)',
+                                background: 'hsl(220 10% 70%)',
                                 transformOrigin: 'left center'
+                              }}
+                              animate={{
+                                background: index === 1 ? [
+                                  'hsl(220 10% 70%)',
+                                  'hsl(220 10% 70%)',
+                                  'hsl(142 71% 60%)'
+                                ] : 'hsl(220 10% 70%)'
+                              }}
+                              transition={{
+                                background: { delay: index === 1 ? LIVE_CALL_DELAY : 0, duration: 0.4 }
                               }}
                               initial={{ scaleX: 0 }}
                               animate={{ scaleX: 1 }}
@@ -100,7 +110,16 @@ export default function ProcessAnimation() {
                               {/* Pulse indicator */}
                               <motion.div
                                 className="absolute -right-1 -top-1 w-2 h-2 rounded-full"
-                                style={{ backgroundColor: index === 1 ? 'hsl(142 71% 60%)' : 'hsl(25 95% 60%)' }}
+                                animate={{
+                                  backgroundColor: index === 1 ? [
+                                    'hsl(25 95% 60%)',
+                                    'hsl(25 95% 60%)',
+                                    'hsl(142 71% 60%)'
+                                  ] : 'hsl(25 95% 60%)'
+                                }}
+                                transition={{
+                                  backgroundColor: { delay: index === 1 ? LIVE_CALL_DELAY : 0, duration: 0.4 }
+                                }}
                                 animate={{
                                   scale: [1, 1.4, 1],
                                   opacity: [0.6, 1, 0.6]
@@ -116,8 +135,24 @@ export default function ProcessAnimation() {
                             <motion.div
                               className="flex items-center justify-between p-2 rounded-lg transition-all duration-500"
                               style={{
-                                backgroundColor: index === 1 ? 'hsl(142 71% 95%)' : 'hsl(220 10% 98%)',
-                                borderLeft: index === 1 ? '3px solid hsl(142 71% 60%)' : '3px solid transparent'
+                                backgroundColor: 'hsl(220 10% 98%)',
+                                borderLeft: '3px solid transparent'
+                              }}
+                              animate={{
+                                backgroundColor: index === 1 ? [
+                                  'hsl(220 10% 98%)',
+                                  'hsl(220 10% 98%)', 
+                                  'hsl(142 71% 95%)'
+                                ] : 'hsl(220 10% 98%)',
+                                borderLeftColor: index === 1 ? [
+                                  'transparent',
+                                  'transparent',
+                                  'hsl(142 71% 60%)'
+                                ] : 'transparent'
+                              }}
+                              transition={{
+                                backgroundColor: { delay: index === 1 ? LIVE_CALL_DELAY : 0, duration: 0.4 },
+                                borderLeftColor: { delay: index === 1 ? LIVE_CALL_DELAY : 0, duration: 0.4 }
                               }}
                               initial={{ opacity: 0, x: -10 }}
                               animate={{ opacity: 1, x: 0 }}
@@ -127,11 +162,38 @@ export default function ProcessAnimation() {
                                 <motion.div
                                   className="w-6 h-6 rounded-full border-2 flex items-center justify-center"
                                   style={{
-                                    borderColor: index === 1 ? 'hsl(142 71% 70%)' : 'hsl(220 10% 70%)',
-                                    backgroundColor: index === 1 ? 'hsl(142 71% 90%)' : 'hsl(220 10% 95%)'
+                                    borderColor: 'hsl(220 10% 70%)',
+                                    backgroundColor: 'hsl(220 10% 95%)'
+                                  }}
+                                  animate={{
+                                    borderColor: index === 1 ? [
+                                      'hsl(220 10% 70%)',
+                                      'hsl(220 10% 70%)',
+                                      'hsl(142 71% 70%)'
+                                    ] : 'hsl(220 10% 70%)',
+                                    backgroundColor: index === 1 ? [
+                                      'hsl(220 10% 95%)',
+                                      'hsl(220 10% 95%)',
+                                      'hsl(142 71% 90%)'
+                                    ] : 'hsl(220 10% 95%)'
+                                  }}
+                                  transition={{
+                                    borderColor: { delay: index === 1 ? LIVE_CALL_DELAY : 0, duration: 0.4 },
+                                    backgroundColor: { delay: index === 1 ? LIVE_CALL_DELAY : 0, duration: 0.4 }
                                   }}
                                 >
-                                  <Users className="w-3 h-3" style={{ color: index === 1 ? 'hsl(142 71% 50%)' : 'hsl(220 10% 50%)' }} />
+                                  <motion.div
+                                    animate={{
+                                      color: index === 1 ? [
+                                        'hsl(220 10% 50%)',
+                                        'hsl(220 10% 50%)',
+                                        'hsl(142 71% 50%)'
+                                      ] : 'hsl(220 10% 50%)'
+                                    }}
+                                    transition={{ delay: index === 1 ? LIVE_CALL_DELAY : 0, duration: 0.4 }}
+                                  >
+                                    <Users className="w-3 h-3" />
+                                  </motion.div>
                                 </motion.div>
                                 
                                 <div className="text-xs">
@@ -235,16 +297,16 @@ export default function ProcessAnimation() {
                             data-testid="ai-hub"
                           >
                             <motion.div
-                              className="w-16 h-16 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center shadow-lg"
+                              className="w-12 h-12 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center shadow-lg"
                               animate={{
                                 scale: [1, 1.05, 1]
                               }}
                               transition={{ duration: 2, repeat: Infinity }}
                             >
-                              <span className="font-bold text-2xl text-white tracking-wider">AI</span>
+                              <span className="font-bold text-lg text-white tracking-wider">AI</span>
                             </motion.div>
-                            <div className="text-sm font-medium text-gray-600 dark:text-gray-300">
-                              Outreach Engine
+                            <div className="text-xs font-medium text-gray-600 dark:text-gray-300">
+                              Engine
                             </div>
                           </motion.div>
                           
