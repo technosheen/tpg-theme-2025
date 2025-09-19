@@ -633,20 +633,20 @@ export default function ProcessAnimation() {
 
               {/* CRM interface slides away to reveal chart behind */}
               <motion.div
-                className="absolute inset-0 z-10"
+                className="absolute inset-0 z-20"
                 initial={{ x: 0, opacity: 1 }}
                 animate={{ x: '100%', opacity: 0 }}
-                transition={{ delay: 3.5, duration: 1, ease: "easeInOut" }}
+                transition={{ delay: 3, duration: 0.8, ease: "easeInOut" }}
               >
                 <div className="w-full h-full bg-white dark:bg-gray-900" />
               </motion.div>
 
               {/* Sales Performance Chart revealed behind */}
               <motion.div
-                className="absolute inset-0 flex items-center justify-center"
+                className="absolute inset-0 flex items-center justify-center z-10"
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
-                transition={{ delay: 4, duration: 1, ease: "easeOut" }}
+                transition={{ delay: 3.2, duration: 0.8, ease: "easeOut" }}
               >
                 <div className="bg-white dark:bg-gray-900 rounded-lg border-2 p-6 w-96" style={{ borderColor: 'hsl(142 71% 45%)' }}>
                   <div className="text-center mb-6">
@@ -674,13 +674,13 @@ export default function ProcessAnimation() {
                           style={{ background: 'linear-gradient(90deg, hsl(25 95% 53%), hsl(142 71% 45%))' }}
                           initial={{ width: '60%' }}
                           animate={{ width: '125%' }}
-                          transition={{ delay: 4.5, duration: 2, ease: "easeOut" }}
+                          transition={{ delay: 4.2, duration: 2, ease: "easeOut" }}
                         >
                           <motion.span
                             className="text-white font-bold text-sm"
                             initial={{ opacity: 0 }}
                             animate={{ opacity: 1 }}
-                            transition={{ delay: 5.5 }}
+                            transition={{ delay: 5.2 }}
                           >
                             125%
                           </motion.span>
@@ -694,7 +694,7 @@ export default function ProcessAnimation() {
                       style={{ backgroundColor: 'hsl(142 71% 95%)' }}
                       initial={{ scale: 0, opacity: 0 }}
                       animate={{ scale: 1, opacity: 1 }}
-                      transition={{ delay: 6, type: "spring", stiffness: 200 }}
+                      transition={{ delay: 5.8, type: "spring", stiffness: 200 }}
                     >
                       <div className="font-bold" style={{ color: 'hsl(142 71% 45%)' }}>
                         🎯 Target Exceeded!
