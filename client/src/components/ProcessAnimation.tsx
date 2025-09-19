@@ -133,7 +133,7 @@ export default function ProcessAnimation() {
                                   ] : 'hsl(25 95% 53%)'  // Others stay orange
                                 }}
                                 transition={{ 
-                                  duration: index === 1 ? 0.3 : 0,
+                                  duration: index === 1 ? 0 : 0,  // Instant change, no easing
                                   delay: index === 1 ? LIVE_CALL_DELAY : 0,  // Match when Sarah goes green
                                   times: index === 1 ? [0, 1] : undefined
                                 }}
@@ -258,7 +258,7 @@ export default function ProcessAnimation() {
                             className="absolute inset-0 flex items-center justify-center"
                             initial={{ opacity: 0 }}
                             animate={{ opacity: 1 }}
-                            transition={{ delay: LIVE_CALL_DELAY, duration: 0.02 }}
+                            transition={{ delay: LIVE_CALL_DELAY, duration: 0 }}
                           >
                             <div className="bg-green-50 dark:bg-green-900/30 px-2 py-1 rounded-full flex items-center space-x-1.5">
                               <motion.div
