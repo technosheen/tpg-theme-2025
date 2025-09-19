@@ -550,24 +550,27 @@ export default function ProcessAnimation() {
                       </motion.div>
 
                       <motion.div
-                        className="flex justify-between items-center p-2 rounded"
-                        style={{ 
-                          color: "hsl(var(--cw))", 
-                          backgroundColor: "hsl(var(--cw) / 0.15)" 
+                        className="flex justify-between items-center p-2 rounded transition-all duration-400 ease-out"
+                        data-state="connected"
+                        style={{
+                          backgroundColor: currentStep >= 4 ? 'hsl(142 71% 95%)' : 'hsl(25 95% 95%)',
+                          borderLeft: currentStep >= 4 ? '3px solid hsl(142 71% 45%)' : '3px solid transparent'
                         }}
-                        initial={{ "--cw": "25 95% 53%" }}
-                        animate={{ 
-                          "--cw": ["25 95% 53%", "25 95% 53%", "142 71% 45%"]
-                        }}
-                        transition={{ 
-                          delay: 2.4, 
-                          duration: 1,
-                          "--cw": { delay: GREEN_T, duration: GREEN_D, ease: GREEN_EASE }
-                        }}
+                        initial={{ opacity: 0, y: 8, scale: 0.95 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        transition={{ delay: 2.4, duration: 0.4, ease: "easeOut" }}
                       >
                         <div className="flex items-center space-x-2">
-                          <Phone className="w-3 h-3" />
+                          <Phone className="w-3 h-3 text-gray-600 dark:text-gray-400" />
                           <span className="text-gray-600 dark:text-gray-400">Contact:</span>
+                          {currentStep >= 4 && (
+                            <motion.div
+                              className="w-2 h-2 rounded-full bg-green-500"
+                              initial={{ scale: 0, opacity: 0 }}
+                              animate={{ scale: 1, opacity: 1 }}
+                              transition={{ delay: GREEN_T, duration: 0.2, ease: "backOut" }}
+                            />
+                          )}
                         </div>
                         <span className="font-medium">Sarah Johnson</span>
                       </motion.div>
