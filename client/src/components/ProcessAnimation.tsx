@@ -4,10 +4,10 @@ import { Phone, Users, Calendar, Building2, DollarSign, Mic } from "lucide-react
 
 export default function ProcessAnimation() {
   const [currentStep, setCurrentStep] = useState(0);
-  const totalSteps = 5;
+  const totalSteps = 6;
   
   // Proper duration for each step to allow animations to complete
-  const stepDurations = [5200, 5500, 5500, 4500, 9000]; // [AI Dialer, Conversation, Calendar, Flow to CRM, Revenue]
+  const stepDurations = [5200, 5500, 5500, 4500, 4500, 6000]; // [AI Dialer, Conversation, Calendar, Flow to CRM, Deal Close, Sales Chart]
 
   useEffect(() => {
     const timeout = setTimeout(() => {
@@ -551,13 +551,12 @@ export default function ProcessAnimation() {
             </div>
           )}
 
-          {/* Step 5: Deal Closes and Sales Target Achievement */}
+          {/* Step 5: Deal Closing */}
           {currentStep === 4 && (
             <div className="relative w-full h-full flex items-center justify-center">
-              
-              {/* CRM Interface starts in center, shows stage update */}
+              {/* CRM Interface showing deal closing */}
               <motion.div
-                className="relative z-10"
+                className="relative"
                 initial={{ scale: 1, opacity: 1 }}
                 animate={{ scale: [1, 1.05, 1] }}
                 transition={{ delay: 0.5, duration: 1 }}
@@ -629,24 +628,30 @@ export default function ProcessAnimation() {
                     <span className="text-white font-bold">✓</span>
                   </motion.div>
                 </motion.div>
-              </motion.div>
 
-              {/* CRM interface slides away to reveal chart behind */}
-              <motion.div
-                className="absolute inset-0 z-20"
-                initial={{ x: 0, opacity: 1 }}
-                animate={{ x: '100%', opacity: 0 }}
-                transition={{ delay: 3, duration: 0.8, ease: "easeInOut" }}
-              >
-                <div className="w-full h-full bg-white dark:bg-gray-900" />
+                {/* Deal Closed confirmation */}
+                <motion.div
+                  className="absolute -bottom-12 left-1/2 transform -translate-x-1/2 px-6 py-3 rounded-full text-lg font-bold text-white"
+                  style={{ backgroundColor: 'hsl(142 71% 45%)' }}
+                  initial={{ scale: 0, opacity: 0 }}
+                  animate={{ scale: 1, opacity: 1 }}
+                  transition={{ delay: 3, type: "spring", stiffness: 200 }}
+                >
+                  Deal Closed! 🎉
+                </motion.div>
               </motion.div>
+            </div>
+          )}
 
-              {/* Sales Performance Chart revealed behind */}
+          {/* Step 6: Sales Performance Chart */}
+          {currentStep === 5 && (
+            <div className="relative w-full h-full flex items-center justify-center">
+              {/* Sales Performance Chart */}
               <motion.div
-                className="absolute inset-0 flex items-center justify-center z-10"
+                className="relative"
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
-                transition={{ delay: 3.2, duration: 0.8, ease: "easeOut" }}
+                transition={{ delay: 0.5, duration: 0.8, ease: "easeOut" }}
               >
                 <div className="bg-white dark:bg-gray-900 rounded-lg border-2 p-6 w-96" style={{ borderColor: 'hsl(142 71% 45%)' }}>
                   <div className="text-center mb-6">
@@ -674,13 +679,13 @@ export default function ProcessAnimation() {
                           style={{ background: 'linear-gradient(90deg, hsl(25 95% 53%), hsl(142 71% 45%))' }}
                           initial={{ width: '60%' }}
                           animate={{ width: '125%' }}
-                          transition={{ delay: 4.2, duration: 2, ease: "easeOut" }}
+                          transition={{ delay: 1, duration: 2.5, ease: "easeOut" }}
                         >
                           <motion.span
                             className="text-white font-bold text-sm"
                             initial={{ opacity: 0 }}
                             animate={{ opacity: 1 }}
-                            transition={{ delay: 5.2 }}
+                            transition={{ delay: 2.5 }}
                           >
                             125%
                           </motion.span>
@@ -694,7 +699,7 @@ export default function ProcessAnimation() {
                       style={{ backgroundColor: 'hsl(142 71% 95%)' }}
                       initial={{ scale: 0, opacity: 0 }}
                       animate={{ scale: 1, opacity: 1 }}
-                      transition={{ delay: 5.8, type: "spring", stiffness: 200 }}
+                      transition={{ delay: 3.5, type: "spring", stiffness: 200 }}
                     >
                       <div className="font-bold" style={{ color: 'hsl(142 71% 45%)' }}>
                         🎯 Target Exceeded!
