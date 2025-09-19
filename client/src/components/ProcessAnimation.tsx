@@ -335,100 +335,163 @@ export default function ProcessAnimation() {
 
               <motion.div
                 className="relative"
-                initial={{ scale: 0, x: 100 }}
-                animate={{ scale: 1, x: 0 }}
-                transition={{ delay: 1, type: "spring", stiffness: 120, damping: 15 }}
+                initial={{ scale: 0.8, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                transition={{ delay: 0.3, duration: 0.6, ease: "easeOut" }}
               >
-                {/* Calendar Grid Layout */}
-                <div className="bg-white dark:bg-gray-900 border-2 border-gray-200 dark:border-gray-700 rounded-lg p-4 w-64 h-52">
+                {/* Modern Calendar Interface */}
+                <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl shadow-lg p-6 w-80">
+                  
                   {/* Calendar Header */}
-                  <div className="text-center mb-3 text-sm font-medium text-gray-600 dark:text-gray-300">
-                    Calendar
-                  </div>
+                  <motion.div 
+                    className="flex items-center justify-between mb-4"
+                    initial={{ opacity: 0, y: -10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.5, duration: 0.4 }}
+                  >
+                    <div className="flex items-center space-x-2">
+                      <Calendar className="w-5 h-5" style={{ color: 'hsl(25 95% 53%)' }} />
+                      <h3 className="font-semibold text-gray-800 dark:text-gray-200">December 2024</h3>
+                    </div>
+                    <div className="text-sm text-gray-500 dark:text-gray-400">Book Meeting</div>
+                  </motion.div>
+
+                  {/* Date Header */}
+                  <motion.div 
+                    className="mb-4 pb-3 border-b border-gray-100 dark:border-gray-700"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ delay: 0.6, duration: 0.4 }}
+                  >
+                    <div className="text-lg font-medium text-gray-800 dark:text-gray-200">Friday, Dec 15</div>
+                    <div className="text-sm text-gray-500 dark:text-gray-400">Available times</div>
+                  </motion.div>
                   
                   {/* Time Slots */}
-                  <div className="space-y-1">
+                  <div className="space-y-3">
                     {/* 10am slot - Busy */}
                     <motion.div
-                      className="flex items-center h-6"
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                      transition={{ delay: 0.3 }}
+                      className="flex items-center"
+                      initial={{ opacity: 0, x: -20 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: 0.7, duration: 0.4 }}
                     >
-                      <div className="w-12 text-xs text-gray-500 dark:text-gray-400">10am</div>
-                      <div className="flex-1 bg-orange-500 rounded text-white text-xs px-2 py-1 font-medium">
-                        Busy
+                      <div className="w-16 text-sm font-medium text-gray-600 dark:text-gray-400">10:00</div>
+                      <div className="flex-1 bg-gray-100 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg px-3 py-2 text-sm text-gray-500 dark:text-gray-400">
+                        Unavailable
                       </div>
                     </motion.div>
 
                     {/* 11am slot - Busy */}
                     <motion.div
-                      className="flex items-center h-8"
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                      transition={{ delay: 0.4 }}
+                      className="flex items-center"
+                      initial={{ opacity: 0, x: -20 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: 0.8, duration: 0.4 }}
                     >
-                      <div className="w-12 text-xs text-gray-500 dark:text-gray-400">11am</div>
-                      <div className="flex-1 bg-orange-500 rounded text-white text-xs px-2 py-1 font-medium">
-                        Busy<br/>11 - 11:45am
+                      <div className="w-16 text-sm font-medium text-gray-600 dark:text-gray-400">11:00</div>
+                      <div className="flex-1 bg-gray-100 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg px-3 py-2 text-sm text-gray-500 dark:text-gray-400">
+                        Unavailable
                       </div>
                     </motion.div>
 
-                    {/* 12pm slot - Available, then fills with meeting */}
+                    {/* 12pm slot - Available, then gets booked */}
                     <motion.div
-                      className="flex items-center h-6"
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                      transition={{ delay: 0.5 }}
+                      className="flex items-center"
+                      initial={{ opacity: 0, x: -20 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: 0.9, duration: 0.4 }}
                     >
-                      <div className="w-12 text-xs text-gray-500 dark:text-gray-400">12pm</div>
-                      <motion.div
-                        className="flex-1 rounded text-white text-xs px-2 py-1 font-medium"
-                        initial={{ backgroundColor: 'hsl(0 0% 100% / 0)', border: '1px dashed #d1d5db' }}
-                        animate={{ backgroundColor: 'hsl(142 71% 45%)' }}
-                        transition={{ delay: 1.2, duration: 0.8 }}
+                      <div className="w-16 text-sm font-medium text-gray-600 dark:text-gray-400">12:00</div>
+                      <motion.button
+                        className="flex-1 border-2 border-dashed rounded-lg px-3 py-3 text-sm font-medium cursor-pointer hover-elevate"
+                        initial={{ 
+                          borderColor: 'hsl(25 95% 53%)', 
+                          color: 'hsl(25 95% 53%)',
+                          backgroundColor: 'hsl(25 95% 98%)'
+                        }}
+                        animate={{ 
+                          borderColor: ['hsl(25 95% 53%)', 'hsl(25 95% 53%)', 'hsl(142 71% 45%)'],
+                          color: ['hsl(25 95% 53%)', 'hsl(25 95% 53%)', 'hsl(142 71% 45%)'],
+                          backgroundColor: ['hsl(25 95% 98%)', 'hsl(25 95% 98%)', 'hsl(142 71% 95%)'],
+                          borderStyle: ['dashed', 'dashed', 'solid']
+                        }}
+                        transition={{ delay: 1.4, duration: 0.6, ease: "easeOut" }}
+                        whileHover={{ scale: 1.02 }}
+                        whileTap={{ scale: 0.98 }}
                       >
                         <motion.span
-                          initial={{ opacity: 0 }}
-                          animate={{ opacity: 1 }}
-                          transition={{ delay: 1.5 }}
+                          initial={{ opacity: 1 }}
+                          animate={{ opacity: [1, 1, 0] }}
+                          transition={{ delay: 1.4, duration: 0.3 }}
                         >
-                          Initial Meeting
+                          Available - Click to book
                         </motion.span>
-                      </motion.div>
+                        <motion.div
+                          className="flex items-center justify-center space-x-2"
+                          initial={{ opacity: 0 }}
+                          animate={{ opacity: [0, 0, 1] }}
+                          transition={{ delay: 1.7, duration: 0.3 }}
+                        >
+                          <span>✓ Meeting Booked</span>
+                        </motion.div>
+                      </motion.button>
                     </motion.div>
 
                     {/* 1pm slot - Available */}
                     <motion.div
-                      className="flex items-center h-6"
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                      transition={{ delay: 0.6 }}
+                      className="flex items-center"
+                      initial={{ opacity: 0, x: -20 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: 1.0, duration: 0.4 }}
                     >
-                      <div className="w-12 text-xs text-gray-500 dark:text-gray-400">1pm</div>
-                      <div className="flex-1 border border-dashed border-gray-300 dark:border-gray-600 rounded h-full"></div>
+                      <div className="w-16 text-sm font-medium text-gray-600 dark:text-gray-400">13:00</div>
+                      <button className="flex-1 border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-lg px-3 py-3 text-sm text-gray-400 dark:text-gray-500 hover-elevate">
+                        Available
+                      </button>
                     </motion.div>
 
                     {/* 2pm slot - Available */}
                     <motion.div
-                      className="flex items-center h-6"
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                      transition={{ delay: 0.7 }}
+                      className="flex items-center"
+                      initial={{ opacity: 0, x: -20 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: 1.1, duration: 0.4 }}
                     >
-                      <div className="w-12 text-xs text-gray-500 dark:text-gray-400">2pm</div>
-                      <div className="flex-1 border border-dashed border-gray-300 dark:border-gray-600 rounded h-full"></div>
+                      <div className="w-16 text-sm font-medium text-gray-600 dark:text-gray-400">14:00</div>
+                      <button className="flex-1 border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-lg px-3 py-3 text-sm text-gray-400 dark:text-gray-500 hover-elevate">
+                        Available
+                      </button>
                     </motion.div>
                   </div>
+
+                  {/* Meeting details appear after booking */}
+                  <motion.div
+                    className="mt-4 pt-4 border-t border-gray-100 dark:border-gray-700"
+                    initial={{ opacity: 0, height: 0 }}
+                    animate={{ opacity: 1, height: 'auto' }}
+                    transition={{ delay: 2.0, duration: 0.5, ease: "easeOut" }}
+                  >
+                    <div className="flex items-center space-x-2 text-sm">
+                      <div className="w-3 h-3 rounded-full" style={{ backgroundColor: 'hsl(142 71% 45%)' }} />
+                      <span className="font-medium text-gray-800 dark:text-gray-200">Initial Meeting</span>
+                    </div>
+                    <div className="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                      Dec 15, 12:00 PM - 12:30 PM PST
+                    </div>
+                    <div className="text-xs text-gray-500 dark:text-gray-400">
+                      with Sarah Johnson
+                    </div>
+                  </motion.div>
                 </div>
 
-                {/* Booking confirmation animation */}
+                {/* Success badge */}
                 <motion.div
-                  className="absolute -top-4 -right-4 w-8 h-8 rounded-full flex items-center justify-center"
+                  className="absolute -top-3 -right-3 w-8 h-8 rounded-full flex items-center justify-center shadow-lg"
                   style={{ backgroundColor: 'hsl(142 71% 45%)' }}
-                  initial={{ scale: 0, opacity: 0 }}
-                  animate={{ scale: 1, opacity: 1 }}
-                  transition={{ delay: 2.0, type: "spring", stiffness: 400, damping: 20 }}
+                  initial={{ scale: 0, opacity: 0, rotate: -180 }}
+                  animate={{ scale: 1, opacity: 1, rotate: 0 }}
+                  transition={{ delay: 2.2, type: "spring", stiffness: 400, damping: 15 }}
                 >
                   <span className="text-white font-bold text-sm">✓</span>
                 </motion.div>
