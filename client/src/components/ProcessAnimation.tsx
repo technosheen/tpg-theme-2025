@@ -164,7 +164,7 @@ export default function ProcessAnimation() {
                                 animate={{ opacity: [0.6, 1, 0.6] }}
                                 transition={{ duration: 2, repeat: Infinity }}
                               />
-                              <div className="text-xs font-medium" style={{ color: 'hsl(142 71% 45%)' }}>Live Conversation</div>
+                              <div className="text-xs font-medium whitespace-nowrap" style={{ color: 'hsl(142 71% 45%)' }}>Live Conversation</div>
                             </div>
                           </motion.div>
                         </motion.div>
@@ -179,64 +179,61 @@ export default function ProcessAnimation() {
           {/* Step 2: Live Conversation */}
           {currentStep === 1 && (
             <div className="relative w-full h-full flex items-center justify-center">
-              {/* Clean conversation interface - positioned above dots */}
-              <motion.div
-                className="bg-white dark:bg-gray-900 border-2 border-gray-200 dark:border-gray-700 rounded-lg p-4 w-72 -mt-6"
-                initial={{ scale: 0.9, opacity: 0 }}
-                animate={{ scale: 1, opacity: 1 }}
-                transition={{ delay: 0.3, duration: 0.6 }}
-              >
-                {/* Call header */}
-                <div className="flex items-center justify-center mb-4">
-                  <div className="w-3 h-3 rounded-full mr-2" style={{ backgroundColor: 'hsl(142 71% 45%)' }} />
-                  <span className="text-sm font-medium text-gray-600 dark:text-gray-400">Live Call</span>
+              {/* Clean conversation bubbles - no box */}
+              <div className="space-y-3">
+                {/* Live call indicator */}
+                <motion.div
+                  className="flex items-center justify-center mb-4"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ delay: 0.3 }}
+                >
+                  <div className="w-2 h-2 rounded-full mr-2" style={{ backgroundColor: 'hsl(142 71% 45%)' }} />
+                  <span className="text-xs font-medium text-gray-600 dark:text-gray-400">Live Call</span>
                   <motion.div
-                    className="w-2 h-2 rounded-full ml-2"
+                    className="w-1.5 h-1.5 rounded-full ml-2"
                     style={{ backgroundColor: 'hsl(142 71% 45%)' }}
                     animate={{ opacity: [0.3, 1, 0.3] }}
                     transition={{ duration: 2, repeat: Infinity }}
                   />
-                </div>
+                </motion.div>
 
-                {/* Conversation bubbles */}
-                <div className="space-y-3">
-                  {/* Sales rep message */}
-                  <motion.div
-                    className="flex justify-end"
-                    initial={{ opacity: 0, x: 20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 1, duration: 0.5 }}
-                  >
-                    <div className="max-w-xs px-3 py-2 rounded-lg text-sm" style={{ backgroundColor: 'hsl(142 71% 95%)', color: 'hsl(142 71% 25%)' }}>
-                      Hi John, I understand you're looking to scale your sales operations...
-                    </div>
-                  </motion.div>
+                {/* Sales rep message */}
+                <motion.div
+                  className="flex justify-end"
+                  initial={{ opacity: 0, x: 20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 1, duration: 0.5 }}
+                >
+                  <div className="max-w-xs px-3 py-2 rounded-lg text-sm bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700" style={{ backgroundColor: 'hsl(142 71% 95%)', color: 'hsl(142 71% 25%)' }}>
+                    Hi John, I understand you're looking to scale your sales operations...
+                  </div>
+                </motion.div>
 
-                  {/* Prospect message */}
-                  <motion.div
-                    className="flex justify-start"
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 2.5, duration: 0.5 }}
-                  >
-                    <div className="max-w-xs px-3 py-2 rounded-lg text-sm" style={{ backgroundColor: 'hsl(220 100% 95%)', color: 'hsl(220 100% 25%)' }}>
-                      Yes, exactly. We need a solution that can help us reach more qualified prospects.
-                    </div>
-                  </motion.div>
+                {/* Prospect message */}
+                <motion.div
+                  className="flex justify-start"
+                  initial={{ opacity: 0, x: -20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 2.5, duration: 0.5 }}
+                >
+                  <div className="max-w-xs px-3 py-2 rounded-lg text-sm bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700" style={{ backgroundColor: 'hsl(220 100% 95%)', color: 'hsl(220 100% 25%)' }}>
+                    Yes, exactly. We need a solution that can help us reach more qualified prospects.
+                  </div>
+                </motion.div>
 
-                  {/* Sales rep response */}
-                  <motion.div
-                    className="flex justify-end"
-                    initial={{ opacity: 0, x: 20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 4, duration: 0.5 }}
-                  >
-                    <div className="max-w-xs px-3 py-2 rounded-lg text-sm" style={{ backgroundColor: 'hsl(142 71% 95%)', color: 'hsl(142 71% 25%)' }}>
-                      Perfect! I'd love to show you how we can 3x your qualified meetings. Are you free for a brief demo next week?
-                    </div>
-                  </motion.div>
-                </div>
-              </motion.div>
+                {/* Sales rep response */}
+                <motion.div
+                  className="flex justify-end"
+                  initial={{ opacity: 0, x: 20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 4, duration: 0.5 }}
+                >
+                  <div className="max-w-xs px-3 py-2 rounded-lg text-sm bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700" style={{ backgroundColor: 'hsl(142 71% 95%)', color: 'hsl(142 71% 25%)' }}>
+                    Perfect! I'd love to show you how we can 3x your qualified meetings. Are you free for a brief demo next week?
+                  </div>
+                </motion.div>
+              </div>
             </div>
           )}
 
@@ -251,7 +248,7 @@ export default function ProcessAnimation() {
                 transition={{ delay: 1, type: "spring", stiffness: 120, damping: 15 }}
               >
                 {/* Calendar Grid Layout */}
-                <div className="bg-white dark:bg-gray-900 border-2 border-gray-200 dark:border-gray-700 rounded-lg p-4 w-64 h-48">
+                <div className="bg-white dark:bg-gray-900 border-2 border-gray-200 dark:border-gray-700 rounded-lg p-4 w-64 h-52">
                   {/* Calendar Header */}
                   <div className="text-center mb-3 text-sm font-medium text-gray-600 dark:text-gray-300">
                     Calendar
@@ -502,14 +499,29 @@ export default function ProcessAnimation() {
                         <span className="font-bold" style={{ color: 'hsl(25 95% 53%)' }}>$50,000</span>
                       </div>
 
-                      {/* Stage field that updates */}
+                      {/* Stage field that updates with click animation */}
                       <motion.div
-                        className="flex justify-between items-center p-2 rounded relative"
+                        className="flex justify-between items-center p-2 rounded relative cursor-pointer"
                         initial={{ backgroundColor: 'hsl(25 95% 95%)' }}
                         animate={{ backgroundColor: 'hsl(142 71% 95%)' }}
                         transition={{ delay: 1.5, duration: 1 }}
                       >
                         <span className="text-gray-600 dark:text-gray-400">Stage:</span>
+                        
+                        {/* Click animation on the field */}
+                        <motion.div
+                          className="absolute inset-0 border-2 border-blue-400 rounded bg-blue-50 dark:bg-blue-900/20"
+                          initial={{ opacity: 0, scale: 1 }}
+                          animate={{ 
+                            opacity: [0, 0.8, 0],
+                            scale: [1, 1.02, 1]
+                          }}
+                          transition={{ 
+                            delay: 1.0, 
+                            duration: 0.4,
+                            times: [0, 0.5, 1]
+                          }}
+                        />
                         
                         {/* Qualified Lead fades out */}
                         <motion.span
