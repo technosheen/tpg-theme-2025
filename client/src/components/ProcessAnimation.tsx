@@ -732,7 +732,7 @@ export default function ProcessAnimation() {
                       style={{ backgroundColor: 'hsl(25 95% 53%)' }}
                       initial={{ height: 0 }}
                       animate={{ height: 80 }}
-                      transition={{ delay: 0.3, duration: 0.5, ease: "easeOut" }}
+                      transition={{ delay: 0.3, duration: 0.8, ease: [0.25, 0.46, 0.45, 0.94] }}
                     />
                     {/* Achievement bar */}
                     <motion.div
@@ -740,7 +740,7 @@ export default function ProcessAnimation() {
                       style={{ backgroundColor: 'hsl(142 71% 45%)' }}
                       initial={{ height: 0 }}
                       animate={{ height: 95 }}
-                      transition={{ delay: 0.5, duration: 0.5, ease: "easeOut" }}
+                      transition={{ delay: 0.5, duration: 0.9, ease: [0.25, 0.46, 0.45, 0.94] }}
                     />
                   </div>
                   <div className="mt-2 text-center">
@@ -758,7 +758,7 @@ export default function ProcessAnimation() {
                       style={{ backgroundColor: 'hsl(25 95% 53%)' }}
                       initial={{ height: 0 }}
                       animate={{ height: 90 }}
-                      transition={{ delay: 0.6, duration: 0.5, ease: "easeOut" }}
+                      transition={{ delay: 0.6, duration: 0.8, ease: [0.25, 0.46, 0.45, 0.94] }}
                     />
                     {/* Achievement bar */}
                     <motion.div
@@ -766,7 +766,7 @@ export default function ProcessAnimation() {
                       style={{ backgroundColor: 'hsl(142 71% 45%)' }}
                       initial={{ height: 0 }}
                       animate={{ height: 110 }}
-                      transition={{ delay: 0.8, duration: 0.5, ease: "easeOut" }}
+                      transition={{ delay: 0.8, duration: 0.9, ease: [0.25, 0.46, 0.45, 0.94] }}
                     />
                   </div>
                   <div className="mt-2 text-center">
@@ -784,7 +784,7 @@ export default function ProcessAnimation() {
                       style={{ backgroundColor: 'hsl(25 95% 53%)' }}
                       initial={{ height: 0 }}
                       animate={{ height: 100 }}
-                      transition={{ delay: 0.9, duration: 0.5, ease: "easeOut" }}
+                      transition={{ delay: 0.9, duration: 0.8, ease: [0.25, 0.46, 0.45, 0.94] }}
                     />
                     {/* Achievement bar - with growth animation */}
                     <motion.div
@@ -792,7 +792,7 @@ export default function ProcessAnimation() {
                       style={{ backgroundColor: 'hsl(142 71% 45%)' }}
                       initial={{ height: 0 }}
                       animate={{ height: 130 }}
-                      transition={{ delay: 1.2, duration: 0.8, ease: "easeOut" }}
+                      transition={{ delay: 1.2, duration: 1.2, ease: [0.23, 1, 0.32, 1] }}
                     />
                   </div>
                   <div className="mt-2 text-center">
