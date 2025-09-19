@@ -9,8 +9,6 @@ export default function ProcessAnimation() {
   const [dateValue, setDateValue] = useState("Oct 15, 2025");
   const totalSteps = 5;
 
-  // Animation scope for slide 4
-  const [slide4Scope, slide4Animate] = useAnimate();
   
   // Keep these constants for other slides (not slide 4)
   const GREEN_START = 3.2;
@@ -35,77 +33,31 @@ export default function ProcessAnimation() {
     return () => clearTimeout(timeout);
   }, [currentStep]);
 
-  // Single orchestrated slide 4 animation timeline
+  // Simple slide 4 state management
   useEffect(() => {
     if (currentStep === 3) {
-      let cancelled = false;
+      // Reset to initial state
+      setStageText("Qualified Lead");
+      setDateLabel("Meeting Date:");
+      setDateValue("Oct 15, 2025");
       
-      const runSlide4Animation = async () => {
-        try {
-          // Phase 1: Reset and initialize
-          slide4Animate.set(".celebrate-bg", { backgroundColor: "hsl(25 95% 95%)" });
-          slide4Animate.set(".celebrate-border", { borderColor: "hsl(25 95% 53%)" });
-          slide4Animate.set(".celebrate-icon", { backgroundColor: "hsl(25 95% 53%)" });
-          slide4Animate.set(".building-icon", { opacity: 1 });
-          slide4Animate.set(".success-check", { opacity: 0 });
-          slide4Animate.set(".click-pulse", { opacity: 0, scale: 1 });
-          
-          setStageText("Qualified Lead");
-          setDateLabel("Meeting Date:");
-          setDateValue("Oct 15, 2025");
-          
-          // Phase 2: Date transformation (500ms delay)
-          await new Promise(resolve => setTimeout(resolve, 500));
-          if (cancelled) return;
-          setDateLabel("Close Date:");
-          setDateValue("Nov 15, 2025");
-          
-          // Phase 3: Click/bounce effect (1500ms total delay)
-          await new Promise(resolve => setTimeout(resolve, 1000));
-          if (cancelled) return;
-          
-          // Show pulse effect briefly
-          await slide4Animate(".click-pulse", 
-            { opacity: [0, 0.3, 0], scale: [1, 1.02, 1] }, 
-            { duration: 0.2 }
-          );
-          
-          // Bounce the stage field
-          await slide4Animate(".stage-field", 
-            { scale: [1, 0.94, 1.03, 1], y: [0, -4, 0] }, 
-            { duration: 0.35, ease: [0.2, 0.8, 0.2, 1] }
-          );
-          if (cancelled) return;
-          
-          // Phase 4: Text change to "Closed Won"
-          setStageText("Closed Won");
-          await new Promise(resolve => setTimeout(resolve, 100));
-          if (cancelled) return;
-          
-          // Phase 5: Green celebration - all elements together
-          await slide4Animate([
-            [".celebrate-bg", { backgroundColor: "hsl(142 71% 95%)" }, { duration: 0.3, ease: "easeOut" }],
-            [".celebrate-border", { borderColor: "hsl(142 71% 45%)" }, { duration: 0.3, ease: "easeOut" }],
-            [".celebrate-icon", { backgroundColor: "hsl(142 71% 45%)" }, { duration: 0.3, ease: "easeOut" }],
-            [".building-icon", { opacity: 0 }, { duration: 0.15, ease: "easeOut" }],
-            [".success-check", { opacity: 1 }, { duration: 0.15, ease: "easeOut", delay: 0.15 }]
-          ]);
-        } catch (error) {
-          // Animation was cancelled or failed
-        }
-      };
+      // Simple timing for state changes
+      const dateTimeout = setTimeout(() => {
+        setDateLabel("Close Date:");
+        setDateValue("Nov 15, 2025");
+      }, 1000);
       
-      runSlide4Animation();
+      const stageTimeout = setTimeout(() => {
+        setStageText("Closed Won");
+      }, 3000);
       
       return () => {
-        cancelled = true;
-        // Reset to initial state
+        clearTimeout(dateTimeout);
+        clearTimeout(stageTimeout);
         setStageText("Qualified Lead");
-        setDateLabel("Meeting Date:");
-        setDateValue("Oct 15, 2025");
       };
     }
-  }, [currentStep, slide4Animate]);
+  }, [currentStep]);
 
 
   return (
@@ -614,244 +566,127 @@ export default function ProcessAnimation() {
             </div>
           )}
 
-          {/* Step 4: Meeting Expands into Salesforce CRM Opportunity */}
+          {/* Step 4: Salesforce Opportunity Creation → Closed Won */}
           {currentStep === 3 && (
-            <div ref={slide4Scope} className="relative w-full h-full flex items-center justify-center">
+            <div className="relative w-full h-full flex items-center justify-center">
               
-              {/* Start with the calendar meeting (from previous step) */}
+              {/* Salesforce Opportunity Card */}
               <motion.div
                 className="relative"
-                initial={{ scale: 1, opacity: 1 }}
-                animate={{ scale: 1 }}
-                transition={{ delay: 0.5, duration: 1, ease: "easeOut" }}
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ delay: 0.2, duration: 0.4 }}
               >
-                {/* Calendar interface that expands */}
+                {/* CRM Opportunity Card */}
                 <motion.div
-                  className="bg-white dark:bg-gray-900 border-2 border-gray-200 dark:border-gray-700 rounded-lg p-4 relative"
-                  initial={{ width: '16rem', height: '12rem' }}
+                  className="bg-white dark:bg-gray-900 border-2 rounded-lg p-6 relative w-96 h-72"
+                  initial={{ borderColor: 'hsl(25 95% 53%)' }}
                   animate={{ 
-                    width: '24rem',
-                    height: '16rem'
+                    borderColor: stageText === 'Closed Won' ? 'hsl(142 71% 45%)' : 'hsl(25 95% 53%)'
                   }}
-                  transition={{ 
-                    delay: 0.3,
-                    duration: 0.5,
-                    ease: [0.25, 0.46, 0.45, 0.94]
-                  }}
+                  transition={{ duration: 0.3, delay: stageText === 'Closed Won' ? 0 : 0 }}
                 >
-                  {/* Meeting details that expand into opportunity fields */}
-                  <motion.div
-                    className="space-y-3"
-                    initial={{ opacity: 1 }}
-                    animate={{ opacity: [1, 0.8, 1] }}
-                    transition={{ delay: 0.8, duration: 1.0 }}
-                  >
-                    {/* Meeting title transforms to opportunity name */}
-                    <div className="font-bold text-center border-b pb-2 relative h-8">
-                      {/* Initial Meeting text fades out */}
-                      <motion.div
-                        className="absolute inset-0 flex items-center justify-center"
-                        style={{ color: 'hsl(25 95% 53%)' }}
-                        initial={{ opacity: 1 }}
-                        animate={{ opacity: 0 }}
-                        transition={{ delay: 0.4, duration: 0.15 }}
-                      >
-                        Initial Meeting
-                      </motion.div>
-                      
-                      {/* Sales Opportunity text fades in directly after Initial Meeting */}
-                      <motion.div
-                        className="absolute inset-0 flex items-center justify-center"
-                        initial={{ opacity: 0, color: 'hsl(25 95% 53%)' }}
-                        animate={{ 
-                          opacity: 1,
-                          color: ['hsl(25 95% 53%)', 'hsl(25 95% 53%)', 'hsl(142 71% 45%)']
-                        }}
-                        transition={{ 
-                          opacity: { delay: 0.6, duration: 0.2 },
-                          color: { delay: GREEN_START, duration: GREEN_DURATION, ease: GREEN_EASING }
-                        }}
-                      >
-                        Sales Opportunity
-                      </motion.div>
-                    </div>
+                  {/* Simple Salesforce Opportunity Header */}
+                  <div className="text-center border-b pb-3 mb-4">
+                    <h3 className="text-lg font-bold" style={{ color: 'hsl(25 95% 53%)' }}>
+                      Sales Opportunity
+                    </h3>
+                  </div>
 
-                    {/* Meeting details become opportunity fields */}
-                    <div className="space-y-2 text-sm">
-                      {/* Initial meeting contact info - appears first, then transforms */}
-                      <motion.div
-                        className="celebrate-bg flex justify-between items-center p-2 rounded"
-                        initial={{ 
-                          opacity: 0,
-                          y: 8,
-                          backgroundColor: 'hsl(25 95% 95%)'
-                        }}
-                        animate={{ 
-                          opacity: 1,
-                          y: 0
-                        }}
-                        transition={{ 
-                          delay: 0.8, 
-                          duration: 0.3,
-                          ease: "easeOut"
-                        }}
-                      >
-                        <div className="flex items-center space-x-2">
-                          <Users className="w-3 h-3 text-gray-600 dark:text-gray-400" />
-                          <span className="text-gray-600 dark:text-gray-400">Contact:</span>
-                        </div>
-                        <span className="font-medium">Sarah Johnson</span>
-                      </motion.div>
-
-                      {/* Date field that transforms from Meeting Date to Close Date */}
-                      <motion.div
-                        className="celebrate-bg flex justify-between items-center p-2 rounded"
-                        initial={{ 
-                          opacity: 0,
-                          y: 8,
-                          backgroundColor: 'hsl(25 95% 95%)'
-                        }}
-                        animate={{ 
-                          opacity: 1,
-                          y: 0
-                        }}
-                        transition={{ 
-                          delay: 1.0, 
-                          duration: 0.3,
-                          ease: "easeOut"
-                        }}
-                      >
-                        {/* Date label with smooth transitions */}
-                        <AnimatePresence mode="wait">
-                          <motion.span
-                            key={dateLabel}
-                            className="text-gray-600 dark:text-gray-400"
-                            initial={{ opacity: 0 }}
-                            animate={{ opacity: 1 }}
-                            exit={{ opacity: 0 }}
-                            transition={{ duration: 0.15, ease: "easeInOut" }}
-                          >
-                            {dateLabel}
-                          </motion.span>
-                        </AnimatePresence>
-                        
-                        {/* Date value with smooth transitions */}
-                        <AnimatePresence mode="wait">
-                          <motion.span
-                            key={dateValue}
-                            className="font-medium"
-                            initial={{ opacity: 0 }}
-                            animate={{ opacity: 1 }}
-                            exit={{ opacity: 0 }}
-                            transition={{ duration: 0.15, ease: "easeInOut" }}
-                          >
-                            {dateValue}
-                          </motion.span>
-                        </AnimatePresence>
-                      </motion.div>
-
-
-                      {/* New CRM fields appear smoothly */}
-                      <motion.div
-                        className="celebrate-bg flex justify-between items-center p-2 rounded"
-                        initial={{ 
-                          opacity: 0, 
-                          y: 8, 
-                          scale: 0.95,
-                          backgroundColor: 'hsl(25 95% 95%)'
-                        }}
-                        animate={{ 
-                          opacity: 1, 
-                          y: 0, 
-                          scale: 1
-                        }}
-                        transition={{ 
-                          delay: 1.2, 
-                          duration: 0.3, 
-                          ease: "easeOut"
-                        }}
-                      >
-                        <span className="text-gray-600 dark:text-gray-400">Value:</span>
-                        <span className="font-medium">$50,000</span>
-                      </motion.div>
-
-                      {/* Stage field that starts as Qualified Lead, then transitions to Closed Won */}
-                      <motion.div
-                        className="stage-field celebrate-bg flex justify-between items-center p-2 rounded relative cursor-pointer"
-                        style={{ 
-                          backgroundColor: 'hsl(25 95% 95%)',
-                          transformOrigin: '100% 50%',
-                          willChange: 'transform'
-                        }}
-                        initial={{ 
-                          opacity: 0, 
-                          y: 8, 
-                          scale: 0.95
-                        }}
-                        animate={{ 
-                          opacity: 1, 
-                          y: 0, 
-                          scale: 1
-                        }}
-                        transition={{ 
-                          delay: 1.4, 
-                          duration: 0.3, 
-                          ease: "easeOut"
-                        }}
-                      >
-                        <span className="text-gray-600 dark:text-gray-400">Stage:</span>
-                        
-                        {/* Single stage text with AnimatePresence for clean transitions */}
-                        <AnimatePresence mode="wait">
-                          <motion.span
-                            key={stageText}
-                            className={`absolute right-2 ${stageText === 'Closed Won' ? 'font-bold' : 'font-medium'}`}
-                            style={{ color: stageText === 'Closed Won' ? 'hsl(142 71% 45%)' : 'inherit' }}
-                            initial={{ opacity: 0 }}
-                            animate={{ opacity: 1 }}
-                            exit={{ opacity: 0 }}
-                            transition={{ duration: 0.15, ease: "easeInOut" }}
-                          >
-                            {stageText}
-                          </motion.span>
-                        </AnimatePresence>
-                      </motion.div>
-                    </div>
-                  </motion.div>
-
-                  {/* Salesforce CRM logo/indicator appears, then changes to success checkmark */}
-                  <motion.div
-                    className="celebrate-icon absolute -top-3 -right-3 w-10 h-10 rounded-lg flex items-center justify-center"
-                    initial={{ 
-                      scale: 0, 
-                      opacity: 0,
-                      backgroundColor: 'hsl(25 95% 53%)'
-                    }}
-                    animate={{ 
-                      scale: [0, 1, 1],
-                      opacity: [0, 1, 1]
-                    }}
-                    transition={{ 
-                      scale: { delay: 0.5, type: "spring", stiffness: 800, damping: 12 },
-                      opacity: { delay: 0.5, type: "spring", stiffness: 800, damping: 12 }
-                    }}
-                  >
-                    {/* Building icon shows initially */}
-                    <motion.div
-                      initial={{ opacity: 1 }}
-                      animate={{ opacity: 1 }}
-                    >
-                      <Building2 className="w-6 h-6 text-white" />
-                    </motion.div>
+                  {/* Opportunity Fields */}
+                  <div className="space-y-3 text-sm">
                     
-                    {/* Success checkmark hidden initially, shown by useAnimate */}
+                    {/* Contact Field */}
                     <motion.div
-                      className="absolute"
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 0 }}
+                      className="flex justify-between items-center p-3 rounded"
+                      style={{ 
+                        backgroundColor: stageText === 'Closed Won' ? 'hsl(142 71% 95%)' : 'hsl(25 95% 95%)'
+                      }}
+                      initial={{ opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: 0.5, duration: 0.3 }}
                     >
-                      <span className="text-white font-bold">✓</span>
+                      <div className="flex items-center space-x-2">
+                        <Users className="w-4 h-4 text-gray-600 dark:text-gray-400" />
+                        <span className="text-gray-600 dark:text-gray-400">Contact:</span>
+                      </div>
+                      <span className="font-medium">Sarah Johnson</span>
                     </motion.div>
+
+                    {/* Date Field */}
+                    <motion.div
+                      className="flex justify-between items-center p-3 rounded"
+                      style={{ 
+                        backgroundColor: stageText === 'Closed Won' ? 'hsl(142 71% 95%)' : 'hsl(25 95% 95%)'
+                      }}
+                      initial={{ opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: 0.7, duration: 0.3 }}
+                    >
+                      <span className="text-gray-600 dark:text-gray-400">{dateLabel}</span>
+                      <span className="font-medium">{dateValue}</span>
+                    </motion.div>
+
+                    {/* Value Field */}
+                    <motion.div
+                      className="flex justify-between items-center p-3 rounded"
+                      style={{ 
+                        backgroundColor: stageText === 'Closed Won' ? 'hsl(142 71% 95%)' : 'hsl(25 95% 95%)'
+                      }}
+                      initial={{ opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: 0.9, duration: 0.3 }}
+                    >
+                      <div className="flex items-center space-x-2">
+                        <DollarSign className="w-4 h-4 text-gray-600 dark:text-gray-400" />
+                        <span className="text-gray-600 dark:text-gray-400">Value:</span>
+                      </div>
+                      <span className="font-medium">$50,000</span>
+                    </motion.div>
+
+                    {/* Stage Field - The key field that changes */}
+                    <motion.div
+                      className="flex justify-between items-center p-3 rounded cursor-pointer"
+                      style={{ 
+                        backgroundColor: stageText === 'Closed Won' ? 'hsl(142 71% 95%)' : 'hsl(25 95% 95%)'
+                      }}
+                      initial={{ opacity: 0, y: 8 }}
+                      animate={{ 
+                        opacity: 1, 
+                        y: 0,
+                        scale: stageText === 'Closed Won' ? [1, 1.02, 1] : 1
+                      }}
+                      transition={{ 
+                        opacity: { delay: 1.1, duration: 0.3 },
+                        y: { delay: 1.1, duration: 0.3 },
+                        scale: { delay: 3, duration: 0.4, ease: "easeOut" }
+                      }}
+                    >
+                      <span className="text-gray-600 dark:text-gray-400">Stage:</span>
+                      <span 
+                        className={`font-medium ${stageText === 'Closed Won' ? 'font-bold' : ''}`}
+                        style={{ color: stageText === 'Closed Won' ? 'hsl(142 71% 45%)' : 'inherit' }}
+                      >
+                        {stageText}
+                      </span>
+                    </motion.div>
+                  </div>
+
+                  {/* CRM Icon Badge */}
+                  <motion.div
+                    className="absolute -top-3 -right-3 w-12 h-12 rounded-lg flex items-center justify-center"
+                    style={{ 
+                      backgroundColor: stageText === 'Closed Won' ? 'hsl(142 71% 45%)' : 'hsl(25 95% 53%)'
+                    }}
+                    initial={{ scale: 0, opacity: 0 }}
+                    animate={{ scale: 1, opacity: 1 }}
+                    transition={{ delay: 0.3, type: "spring", stiffness: 400, damping: 15 }}
+                  >
+                    {stageText === 'Closed Won' ? (
+                      <span className="text-white font-bold text-lg">✓</span>
+                    ) : (
+                      <Building2 className="w-6 h-6 text-white" />
+                    )}
                   </motion.div>
                 </motion.div>
 
