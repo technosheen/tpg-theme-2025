@@ -636,7 +636,7 @@ export default function ProcessAnimation() {
                         <span className="font-medium">Sarah Johnson</span>
                       </motion.div>
 
-                      {/* Close date field - simple like contact */}
+                      {/* Date field that transforms from Meeting Date to Close Date */}
                       <motion.div
                         className="flex justify-between items-center p-2 rounded"
                         initial={{ backgroundColor: 'hsl(25 95% 95%)' }}
@@ -647,8 +647,47 @@ export default function ProcessAnimation() {
                           backgroundColor: { delay: GREEN_START, duration: GREEN_DURATION, ease: GREEN_EASING }
                         }}
                       >
-                        <span className="text-gray-600 dark:text-gray-400">Close Date:</span>
-                        <span className="font-medium">Nov 15, 2025</span>
+                        {/* Date label that transforms */}
+                        <div className="text-gray-600 dark:text-gray-400 relative">
+                          {/* Meeting Date text fades out */}
+                          <motion.span
+                            initial={{ opacity: 1 }}
+                            animate={{ opacity: 0 }}
+                            transition={{ delay: 0.4, duration: 0.15 }}
+                          >
+                            Meeting Date:
+                          </motion.span>
+                          {/* Close Date text fades in */}
+                          <motion.span
+                            className="absolute left-0"
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            transition={{ delay: 0.6, duration: 0.2 }}
+                          >
+                            Close Date:
+                          </motion.span>
+                        </div>
+                        
+                        {/* Date value that transforms */}
+                        <div className="font-medium relative">
+                          {/* Oct 15 fades out */}
+                          <motion.span
+                            initial={{ opacity: 1 }}
+                            animate={{ opacity: 0 }}
+                            transition={{ delay: 0.4, duration: 0.15 }}
+                          >
+                            Oct 15, 2025
+                          </motion.span>
+                          {/* Nov 15 fades in */}
+                          <motion.span
+                            className="absolute right-0"
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            transition={{ delay: 0.6, duration: 0.2 }}
+                          >
+                            Nov 15, 2025
+                          </motion.span>
+                        </div>
                       </motion.div>
 
 
