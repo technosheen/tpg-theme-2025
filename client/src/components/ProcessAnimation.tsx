@@ -7,7 +7,7 @@ export default function ProcessAnimation() {
   const totalSteps = 5;
   
   // Proper duration for each step to allow animations to complete
-  const stepDurations = [5200, 5500, 5500, 6000, 6000]; // [AI Dialer, Conversation, Calendar, Meeting→CRM→ClosedWon, Sales Chart]
+  const stepDurations = [5200, 5500, 5500, 6500, 6000]; // [AI Dialer, Conversation, Calendar, Meeting→CRM→ClosedWon, Sales Chart]
 
   useEffect(() => {
     const timeout = setTimeout(() => {
@@ -396,7 +396,7 @@ export default function ProcessAnimation() {
                         style={{ color: 'hsl(25 95% 53%)' }}
                         initial={{ opacity: 0 }}
                         animate={{ opacity: [0, 1, 1, 0] }}
-                        transition={{ delay: 2.2, duration: 1.6, times: [0, 0.3, 0.7, 1] }}
+                        transition={{ delay: 1.8, duration: 1.2, times: [0, 0.4, 0.6, 1] }}
                       >
                         Create Opportunity
                       </motion.div>
@@ -407,7 +407,7 @@ export default function ProcessAnimation() {
                         style={{ color: 'hsl(25 95% 53%)' }}
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
-                        transition={{ delay: 4.0, duration: 0.6 }}
+                        transition={{ delay: 3.2, duration: 0.6 }}
                       >
                         Sales Opportunity
                       </motion.div>
@@ -460,10 +460,10 @@ export default function ProcessAnimation() {
                           backgroundColor: ['hsl(25 95% 95%)', 'hsl(25 95% 95%)', 'hsl(142 71% 95%)']
                         }}
                         transition={{ 
-                          opacity: { delay: 2.8, duration: 0.6, ease: "easeOut" },
-                          y: { delay: 2.8, duration: 0.6, ease: "easeOut" },
-                          scale: { delay: 2.8, duration: 0.6, ease: "easeOut" },
-                          backgroundColor: { delay: 4.6, duration: 0.8 }
+                          opacity: { delay: 2.4, duration: 0.6, ease: "easeOut" },
+                          y: { delay: 2.4, duration: 0.6, ease: "easeOut" },
+                          scale: { delay: 2.4, duration: 0.6, ease: "easeOut" },
+                          backgroundColor: { delay: 4.5, duration: 1.2 }
                         }}
                       >
                         <span className="text-gray-600 dark:text-gray-400">Stage:</span>
@@ -478,7 +478,7 @@ export default function ProcessAnimation() {
                           }}
                           transition={{ 
                             delay: 4.2, 
-                            duration: 0.4,
+                            duration: 0.5,
                             times: [0, 0.5, 1]
                           }}
                         />
@@ -488,18 +488,18 @@ export default function ProcessAnimation() {
                           className="font-medium absolute right-2"
                           initial={{ opacity: 0 }}
                           animate={{ opacity: [0, 1, 1, 0] }}
-                          transition={{ delay: 2.8, duration: 2.4, times: [0, 0.2, 0.8, 1] }}
+                          transition={{ delay: 2.4, duration: 2.5, times: [0, 0.2, 0.7, 1] }}
                         >
                           Qualified Lead
                         </motion.span>
                         
-                        {/* Closed Won fades in */}
+                        {/* Closed Won fades in and stays visible longer */}
                         <motion.span
                           className="font-bold absolute right-2"
                           style={{ color: 'hsl(142 71% 45%)' }}
                           initial={{ opacity: 0 }}
                           animate={{ opacity: 1 }}
-                          transition={{ delay: 4.8, duration: 0.6 }}
+                          transition={{ delay: 4.9, duration: 0.8 }}
                         >
                           Closed Won
                         </motion.span>
@@ -521,26 +521,26 @@ export default function ProcessAnimation() {
                       backgroundColor: ['hsl(25 95% 53%)', 'hsl(25 95% 53%)', 'hsl(142 71% 45%)']
                     }}
                     transition={{ 
-                      scale: { delay: 2.9, type: "spring", stiffness: 200 },
-                      opacity: { delay: 2.9, type: "spring", stiffness: 200 },
-                      backgroundColor: { delay: 5.0, duration: 0.6 }
+                      scale: { delay: 2.5, type: "spring", stiffness: 200 },
+                      opacity: { delay: 2.5, type: "spring", stiffness: 200 },
+                      backgroundColor: { delay: 5.2, duration: 1.0 }
                     }}
                   >
                     {/* Building icon fades out */}
                     <motion.div
                       initial={{ opacity: 1 }}
                       animate={{ opacity: 0 }}
-                      transition={{ delay: 5.0, duration: 0.3 }}
+                      transition={{ delay: 5.2, duration: 0.4 }}
                     >
                       <Building2 className="w-6 h-6 text-white" />
                     </motion.div>
                     
-                    {/* Success checkmark fades in */}
+                    {/* Success checkmark fades in and stays visible */}
                     <motion.div
                       className="absolute"
                       initial={{ opacity: 0 }}
                       animate={{ opacity: 1 }}
-                      transition={{ delay: 5.3, duration: 0.3 }}
+                      transition={{ delay: 5.6, duration: 0.6 }}
                     >
                       <span className="text-white font-bold">✓</span>
                     </motion.div>
