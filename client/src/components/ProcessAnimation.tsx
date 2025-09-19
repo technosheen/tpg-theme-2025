@@ -568,7 +568,7 @@ export default function ProcessAnimation() {
                             transition={{ 
                               delay: 2.4, 
                               duration: 1,
-                              color: { delay: GREEN_T, duration: GREEN_D, ease: GREEN_EASE }
+                              color: { delay: GREEN_T - 0.2, duration: GREEN_D, ease: GREEN_EASE }
                             }}
                           >
                             <Phone className="w-3 h-3" />
