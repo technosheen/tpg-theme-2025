@@ -621,10 +621,10 @@ export default function ProcessAnimation() {
             </div>
           )}
 
-          {/* Step 5: Simple Sales Achievement */}
+          {/* Step 5: Sales Achievement */}
           {currentStep === 4 && (
             <div className="relative w-full h-full flex items-center justify-center">
-              {/* Simple clean bar chart */}
+              {/* Clear bar chart visualization */}
               <motion.div
                 className="relative flex items-end space-x-8"
                 initial={{ opacity: 0, y: 20 }}
@@ -632,34 +632,38 @@ export default function ProcessAnimation() {
                 transition={{ delay: 0.3, duration: 0.8 }}
               >
                 {/* Target bar */}
-                <motion.div
-                  className="w-16 rounded-t-lg"
-                  style={{ backgroundColor: 'hsl(25 95% 53%)' }}
-                  initial={{ height: 0 }}
-                  animate={{ height: 120 }}
-                  transition={{ delay: 0.5, duration: 0.8, ease: "easeOut" }}
-                />
-
-                {/* Achievement bar with success glow */}
-                <motion.div
-                  className="w-16 rounded-t-lg relative"
-                  style={{ backgroundColor: 'hsl(142 71% 45%)' }}
-                  initial={{ height: 0 }}
-                  animate={{ height: 150 }}
-                  transition={{ delay: 0.8, duration: 1.0, ease: "easeOut" }}
-                >
-                  {/* Success glow effect */}
+                <div className="flex flex-col items-center">
                   <motion.div
-                    className="absolute inset-0 rounded-t-lg"
-                    style={{ 
-                      background: 'radial-gradient(ellipse at center, hsl(142 71% 55% / 0.4) 0%, transparent 70%)',
-                      filter: 'blur(8px)'
-                    }}
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: [0, 1, 0.7] }}
-                    transition={{ delay: 1.8, duration: 1.5, repeat: Infinity, repeatType: "reverse" }}
+                    className="w-16 rounded-t-lg"
+                    style={{ backgroundColor: 'hsl(25 95% 53%)' }}
+                    initial={{ height: 0 }}
+                    animate={{ height: 120 }}
+                    transition={{ delay: 0.3, duration: 0.6, ease: "easeOut" }}
                   />
-                </motion.div>
+                  <div className="mt-3 text-center">
+                    <div className="w-4 h-4 rounded-full mx-auto mb-1" style={{ backgroundColor: 'hsl(25 95% 53%)' }} />
+                    <div className="text-sm font-bold" style={{ color: 'hsl(25 95% 53%)' }}>Target</div>
+                    <div className="text-xs font-bold text-gray-600 dark:text-gray-400">$200K</div>
+                  </div>
+                </div>
+
+                {/* Achievement bar */}
+                <div className="flex flex-col items-center">
+                  <motion.div
+                    className="w-16 rounded-t-lg relative"
+                    style={{ backgroundColor: 'hsl(142 71% 45%)' }}
+                    initial={{ height: 0 }}
+                    animate={{ height: 150 }}
+                    transition={{ delay: 0.8, duration: 0.8, ease: "easeOut" }}
+                  >
+                  </motion.div>
+                  <div className="mt-3 text-center">
+                    <div className="w-4 h-4 rounded-full mx-auto mb-1" style={{ backgroundColor: 'hsl(142 71% 45%)' }} />
+                    <div className="text-sm font-bold" style={{ color: 'hsl(142 71% 45%)' }}>Achieved</div>
+                    <div className="text-xs font-bold text-gray-600 dark:text-gray-400">$250K</div>
+                  </div>
+                </div>
+
               </motion.div>
             </div>
           )}
