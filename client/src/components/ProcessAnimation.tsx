@@ -610,14 +610,12 @@ export default function ProcessAnimation() {
                   initial={{ width: '16rem', height: '12rem' }}
                   animate={{ 
                     width: '24rem',
-                    height: '16rem',
-                    borderColor: ['hsl(25 95% 53%)', 'hsl(25 95% 53%)', 'hsl(142 71% 45%)']
+                    height: '16rem'
                   }}
                   transition={{ 
                     delay: 0.3,
                     duration: 0.5,
-                    ease: [0.25, 0.46, 0.45, 0.94],
-                    borderColor: { delay: GREEN_START, duration: GREEN_DURATION, ease: GREEN_EASING }
+                    ease: [0.25, 0.46, 0.45, 0.94]
                   }}
                 >
                   {/* Meeting details that expand into opportunity fields */}
@@ -662,12 +660,19 @@ export default function ProcessAnimation() {
                       {/* Initial meeting contact info - appears first, then transforms */}
                       <motion.div
                         className="celebrate-bg flex justify-between items-center p-2 rounded"
-                        initial={{ backgroundColor: 'hsl(25 95% 95%)' }}
-                        animate={{ backgroundColor: ['hsl(25 95% 95%)', 'hsl(25 95% 95%)', 'hsl(142 71% 95%)'] }}
+                        initial={{ 
+                          opacity: 0,
+                          y: 8,
+                          backgroundColor: 'hsl(25 95% 95%)'
+                        }}
+                        animate={{ 
+                          opacity: 1,
+                          y: 0
+                        }}
                         transition={{ 
                           delay: 0.8, 
-                          duration: 0.6,
-                          backgroundColor: { delay: GREEN_START, duration: GREEN_DURATION, ease: GREEN_EASING }
+                          duration: 0.3,
+                          ease: "easeOut"
                         }}
                       >
                         <div className="flex items-center space-x-2">
@@ -680,12 +685,19 @@ export default function ProcessAnimation() {
                       {/* Date field that transforms from Meeting Date to Close Date */}
                       <motion.div
                         className="celebrate-bg flex justify-between items-center p-2 rounded"
-                        initial={{ backgroundColor: 'hsl(25 95% 95%)' }}
-                        animate={{ backgroundColor: ['hsl(25 95% 95%)', 'hsl(25 95% 95%)', 'hsl(142 71% 95%)'] }}
+                        initial={{ 
+                          opacity: 0,
+                          y: 8,
+                          backgroundColor: 'hsl(25 95% 95%)'
+                        }}
+                        animate={{ 
+                          opacity: 1,
+                          y: 0
+                        }}
                         transition={{ 
                           delay: 1.0, 
-                          duration: 0.6,
-                          backgroundColor: { delay: GREEN_START, duration: GREEN_DURATION, ease: GREEN_EASING }
+                          duration: 0.3,
+                          ease: "easeOut"
                         }}
                       >
                         {/* Date label with smooth transitions */}
@@ -730,14 +742,12 @@ export default function ProcessAnimation() {
                         animate={{ 
                           opacity: 1, 
                           y: 0, 
-                          scale: 1,
-                          backgroundColor: ['hsl(25 95% 95%)', 'hsl(25 95% 95%)', 'hsl(142 71% 95%)']
+                          scale: 1
                         }}
                         transition={{ 
-                          opacity: { delay: 1.2, duration: 0.3, ease: "easeOut" },
-                          y: { delay: 1.2, duration: 0.3, ease: "easeOut" },
-                          scale: { delay: 1.2, duration: 0.3, ease: "easeOut" },
-                          backgroundColor: { delay: GREEN_START, duration: GREEN_DURATION, ease: GREEN_EASING }
+                          delay: 1.2, 
+                          duration: 0.3, 
+                          ease: "easeOut"
                         }}
                       >
                         <span className="text-gray-600 dark:text-gray-400">Value:</span>
@@ -752,18 +762,20 @@ export default function ProcessAnimation() {
                           transformOrigin: '100% 50%',
                           willChange: 'transform'
                         }}
-                        initial={{ opacity: 0, y: 8, scale: 0.95 }}
+                        initial={{ 
+                          opacity: 0, 
+                          y: 8, 
+                          scale: 0.95
+                        }}
                         animate={{ 
                           opacity: 1, 
-                          y: [0, 0, -4, 0], 
-                          scale: [1, 1, 0.94, 1.03, 1],
-                          backgroundColor: ['hsl(25 95% 95%)', 'hsl(25 95% 95%)', 'hsl(142 71% 95%)']
+                          y: 0, 
+                          scale: 1
                         }}
                         transition={{ 
-                          opacity: { delay: 1.4, duration: 0.3, ease: "easeOut" },
-                          y: { delay: BOUNCE_S, duration: 0.7, ease: [0.22, 0.61, 0.36, 1] },
-                          scale: { delay: BOUNCE_S, duration: 0.7, ease: [0.22, 0.61, 0.36, 1] },
-                          backgroundColor: { delay: GREEN_START, duration: GREEN_DURATION, ease: GREEN_EASING }
+                          delay: 1.4, 
+                          duration: 0.3, 
+                          ease: "easeOut"
                         }}
                       >
                         <span className="text-gray-600 dark:text-gray-400">Stage:</span>
@@ -796,30 +808,26 @@ export default function ProcessAnimation() {
                     }}
                     animate={{ 
                       scale: [0, 1, 1],
-                      opacity: [0, 1, 1],
-                      backgroundColor: ['hsl(25 95% 53%)', 'hsl(25 95% 53%)', 'hsl(142 71% 45%)']
+                      opacity: [0, 1, 1]
                     }}
                     transition={{ 
                       scale: { delay: 0.5, type: "spring", stiffness: 800, damping: 12 },
-                      opacity: { delay: 0.5, type: "spring", stiffness: 800, damping: 12 },
-                      backgroundColor: { delay: GREEN_START, duration: GREEN_DURATION, ease: GREEN_EASING }
+                      opacity: { delay: 0.5, type: "spring", stiffness: 800, damping: 12 }
                     }}
                   >
-                    {/* Building icon disappears instantly */}
+                    {/* Building icon shows initially */}
                     <motion.div
                       initial={{ opacity: 1 }}
-                      animate={{ opacity: 0 }}
-                      transition={{ delay: GREEN_START, duration: GREEN_DURATION, ease: GREEN_EASING }}
+                      animate={{ opacity: 1 }}
                     >
                       <Building2 className="w-6 h-6 text-white" />
                     </motion.div>
                     
-                    {/* Success checkmark appears instantly with closed won */}
+                    {/* Success checkmark hidden initially, shown by useAnimate */}
                     <motion.div
                       className="absolute"
                       initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                      transition={{ delay: GREEN_START, duration: GREEN_DURATION, ease: GREEN_EASING }}
+                      animate={{ opacity: 0 }}
                     >
                       <span className="text-white font-bold">✓</span>
                     </motion.div>
