@@ -10,7 +10,7 @@ export default function ProcessAnimation() {
   const BOUNCE_S = 4.2;
   
   // Unified green transition timing - ALL elements turn green together
-  const GREEN_START = 4.6; // When everything turns green simultaneously  
+  const GREEN_START = 3.2; // When everything turns green simultaneously - faster closed won
   const GREEN_DURATION = 0.3; // Fast, crisp transition
   const GREEN_EASING = "easeOut"; // Simple, clean easing
   
