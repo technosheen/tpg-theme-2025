@@ -7,7 +7,7 @@ export default function ProcessAnimation() {
   const totalSteps = 5;
   
   // Proper duration for each step to allow animations to complete
-  const stepDurations = [4800, 4800, 3500, 7000, 6000]; // [AI Dialer, Conversation, Calendar, Meeting→CRM→ClosedWon, Sales Chart]
+  const stepDurations = [4800, 5200, 3500, 7000, 6000]; // [AI Dialer, Conversation, Calendar, Meeting→CRM→ClosedWon, Sales Chart]
 
   useEffect(() => {
     const timeout = setTimeout(() => {
@@ -238,7 +238,7 @@ export default function ProcessAnimation() {
                   className="flex items-center justify-center mb-4"
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
-                  transition={{ delay: 0.3 }}
+                  transition={{ delay: 0.1 }}
                 >
                   <div className="w-2 h-2 rounded-full mr-2" style={{ backgroundColor: 'hsl(142 71% 45%)' }} />
                   <span className="text-xs font-medium text-gray-600 dark:text-gray-400">Live Call</span>
@@ -255,7 +255,7 @@ export default function ProcessAnimation() {
                   className="flex justify-end"
                   initial={{ opacity: 0, x: 20 }}
                   animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 1, duration: 0.5 }}
+                  transition={{ delay: 0.4, duration: 0.5 }}
                 >
                   <div className="max-w-xs px-3 py-2 rounded-lg text-sm bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700" style={{ backgroundColor: 'hsl(142 71% 95%)', color: 'hsl(142 71% 25%)' }}>
                     Hi Sarah! We help cybersecurity companies scale. How's sales going?
@@ -267,7 +267,7 @@ export default function ProcessAnimation() {
                   className="flex justify-start"
                   initial={{ opacity: 0, x: -20 }}
                   animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 1.8, duration: 0.4 }}
+                  transition={{ delay: 1.0, duration: 0.4 }}
                 >
                   <div className="max-w-xs px-3 py-2 rounded-lg text-sm bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700" style={{ backgroundColor: 'hsl(220 100% 95%)', color: 'hsl(220 100% 25%)' }}>
                     Struggling to reach CISOs and security directors.
@@ -279,7 +279,7 @@ export default function ProcessAnimation() {
                   className="flex justify-end"
                   initial={{ opacity: 0, x: 20 }}
                   animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 2.8, duration: 0.4 }}
+                  transition={{ delay: 1.8, duration: 0.4 }}
                 >
                   <div className="max-w-xs px-3 py-2 rounded-lg text-sm bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700" style={{ backgroundColor: 'hsl(142 71% 95%)', color: 'hsl(142 71% 25%)' }}>
                     We 3x demo bookings. Quick demo next week?
@@ -498,7 +498,7 @@ export default function ProcessAnimation() {
                         style={{ backgroundColor: 'hsl(25 95% 95%)' }}
                         initial={{ opacity: 0, y: 8, scale: 0.95 }}
                         animate={{ opacity: 1, y: 0, scale: 1 }}
-                        transition={{ delay: 2.8, duration: 0.6, ease: "easeOut" }}
+                        transition={{ delay: 2.2, duration: 0.4, ease: "easeOut" }}
                       >
                         <span className="text-gray-600 dark:text-gray-400">Value:</span>
                         <span className="font-bold" style={{ color: 'hsl(25 95% 53%)' }}>$50,000</span>
@@ -516,7 +516,7 @@ export default function ProcessAnimation() {
                           backgroundColor: ['hsl(25 95% 95%)', 'hsl(25 95% 95%)', 'hsl(142 71% 95%)']
                         }}
                         transition={{ 
-                          opacity: { delay: 2.4, duration: 0.6, ease: "easeOut" },
+                          opacity: { delay: 2.0, duration: 0.4, ease: "easeOut" },
                           y: { delay: 4.8, duration: 0.25, times: [0, 0.15, 0.45, 0.75, 1] },
                           scale: { delay: 4.8, duration: 0.25, times: [0, 0.15, 0.45, 0.75, 1] },
                           backgroundColor: { delay: 4.8, duration: 0.1 }
@@ -593,17 +593,17 @@ export default function ProcessAnimation() {
                     <motion.div
                       initial={{ opacity: 1 }}
                       animate={{ opacity: 0 }}
-                      transition={{ delay: 5.2, duration: 0.4 }}
+                      transition={{ delay: 4.8, duration: 0.1 }}
                     >
                       <Building2 className="w-6 h-6 text-white" />
                     </motion.div>
                     
-                    {/* Success checkmark fades in and stays visible */}
+                    {/* Success checkmark snaps in with closed won */}
                     <motion.div
                       className="absolute"
                       initial={{ opacity: 0 }}
                       animate={{ opacity: 1 }}
-                      transition={{ delay: 5.6, duration: 0.6 }}
+                      transition={{ delay: 4.8, duration: 0.1 }}
                     >
                       <span className="text-white font-bold">✓</span>
                     </motion.div>
