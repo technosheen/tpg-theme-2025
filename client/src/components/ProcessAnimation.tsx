@@ -70,7 +70,7 @@ export default function ProcessAnimation() {
                             transition={{ 
                               duration: index === 1 ? 2.8 : 1.8, 
                               delay: index * 0.4,  // Slightly faster progression
-                              times: index === 1 ? [0, 0.3, 0.6, 0.85, 1] : [0, 0.4, 0.8, 1],
+                              times: index === 1 ? [0, 0.3, 0.6, 0.75, 1] : [0, 0.4, 0.8, 1],
                               repeat: 0
                             }}
                           >
@@ -105,7 +105,7 @@ export default function ProcessAnimation() {
                                 transition={{ 
                                   duration: index === 1 ? 2.8 : 0,
                                   delay: index === 1 ? index * 0.4 : 0,
-                                  times: index === 1 ? [0, 0.85, 1] : undefined
+                                  times: index === 1 ? [0, 0.75, 1] : undefined
                                 }}
                               >
                                 <Phone className="w-3 h-3" />
