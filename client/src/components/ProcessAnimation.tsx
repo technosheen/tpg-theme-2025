@@ -527,9 +527,9 @@ export default function ProcessAnimation() {
                         }}
                         transition={{ 
                           opacity: { delay: 2.0, duration: 0.4, ease: "easeOut" },
-                          scale: { delay: 4.8, type: "spring", stiffness: 180, damping: 24 },
-                          y: { delay: 4.8, type: "spring", stiffness: 180, damping: 24 },
-                          backgroundColor: { delay: 4.8, duration: 0.2, ease: "easeOut" }
+                          y: { delay: 4.8, duration: 0.5, ease: [0.25, 0.46, 0.45, 0.94] },
+                          scale: { delay: 4.8, duration: 0.5, ease: [0.25, 0.46, 0.45, 0.94] },
+                          backgroundColor: { delay: 4.8, duration: 0.1 }
                         }}
                       >
                         <span className="text-gray-600 dark:text-gray-400">Stage:</span>
