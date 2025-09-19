@@ -51,25 +51,21 @@ export default function ProcessAnimation() {
                             className="flex items-center justify-between p-1 rounded text-xs"
                             initial={{ backgroundColor: 'hsl(0 0% 100% / 0)' }}
                             animate={{ 
-                              backgroundColor: index === 0 ? [
+                              backgroundColor: index === 1 ? [
                                 'hsl(0 0% 100% / 0)', 
                                 'hsl(220 100% 95%)', 
-                                'hsl(142 71% 95%)'
-                              ] : index === 1 ? [
-                                'hsl(0 0% 100% / 0)', 
-                                'hsl(220 100% 95%)', 
-                                'hsl(25 95% 90%)'  // Orange for connected
+                                'hsl(25 95% 90%)',  // Orange for dialing
+                                'hsl(142 71% 95%)'  // Then green for connected
                               ] : [
                                 'hsl(0 0% 100% / 0)', 
                                 'hsl(220 100% 95%)', 
-                                'hsl(0 0% 100% / 0)'
+                                'hsl(25 95% 90%)'   // All others turn orange for dialing
                               ]
                             }}
                             transition={{ 
-                              duration: index === 0 ? 8 : index === 1 ? 6 : 5, 
+                              duration: index === 1 ? 8 : 6, 
                               delay: index * 0.8,
-                              repeat: index <= 1 ? 0 : Infinity,
-                              repeatDelay: 4
+                              repeat: 0
                             }}
                           >
                             <div className="flex-1">
@@ -83,17 +79,16 @@ export default function ProcessAnimation() {
                             <motion.div
                               initial={{ scale: 0, opacity: 0 }}
                               animate={{ 
-                                scale: index === 0 ? [0, 1, 1] : index === 1 ? [0, 1, 1] : [0, 1, 1, 0],
-                                opacity: index === 0 ? [0, 1, 1] : index === 1 ? [0, 1, 1] : [0, 1, 1, 0]
+                                scale: [0, 1, 1],
+                                opacity: [0, 1, 1]
                               }}
                               transition={{ 
-                                duration: index === 0 ? 8 : index === 1 ? 6 : 4, 
+                                duration: 6, 
                                 delay: index * 0.8 + 1,
-                                repeat: index <= 1 ? 0 : Infinity,
-                                repeatDelay: 5
+                                repeat: 0
                               }}
                             >
-                              <Phone className="w-3 h-3" style={{ color: index === 1 ? 'hsl(25 95% 53%)' : 'hsl(220 100% 50%)' }} />
+                              <Phone className="w-3 h-3" style={{ color: 'hsl(25 95% 53%)' }} />
                             </motion.div>
                           </motion.div>
                         ))}
@@ -277,24 +272,6 @@ export default function ProcessAnimation() {
           {/* Step 3: Calendar Booking */}
           {currentStep === 2 && (
             <div className="relative w-full h-full flex items-center justify-center">
-              {/* Conversation flowing out to the left */}
-              <motion.div
-                className="absolute left-0"
-                initial={{ opacity: 1, x: 0, scale: 1 }}
-                animate={{ opacity: 0.3, x: -150, scale: 0.6 }}
-                transition={{ duration: 2, ease: "easeInOut" }}
-              >
-                <div className="flex items-center space-x-4">
-                  <div className="w-12 h-12 rounded-full flex items-center justify-center border-2" 
-                       style={{ 
-                         backgroundColor: 'hsl(142 71% 95%)', 
-                         borderColor: 'hsl(142 71% 45%)'
-                       }}>
-                    <Users className="w-6 h-6" style={{ color: 'hsl(142 71% 45%)' }} />
-                  </div>
-                  <div className="text-xs text-gray-600 dark:text-gray-300">Connected</div>
-                </div>
-              </motion.div>
 
               <motion.div
                 className="relative"
@@ -493,25 +470,33 @@ export default function ProcessAnimation() {
             </div>
           )}
 
-          {/* Step 5: Opportunity Explodes to Money */}
+          {/* Step 5: Opportunity Morphs to Money */}
           {currentStep === 4 && (
             <div className="relative w-full h-full flex items-center justify-center">
               {/* Center Stage */}
               <div className="relative">
-                {/* CRM Opportunity appears and then explodes */}
+                {/* CRM Opportunity moves to center and stays */}
                 <motion.div
                   className="relative"
-                  initial={{ scale: 0 }}
-                  animate={{ scale: [0, 1.2, 0] }}
-                  transition={{ delay: 1, duration: 2, ease: "easeInOut" }}
+                  initial={{ scale: 0.8, x: -150 }}
+                  animate={{ 
+                    scale: [0.8, 1.2, 1.2, 0],
+                    x: [-150, 0, 0, 0]
+                  }}
+                  transition={{ 
+                    delay: 0.5, 
+                    duration: 4,
+                    times: [0, 0.3, 0.7, 1], 
+                    ease: "easeInOut" 
+                  }}
                 >
                   <Building2 className="w-24 h-24" style={{ color: 'hsl(25 95% 53%)' }} />
                   <motion.div
                     className="absolute -top-3 -right-3 w-8 h-8 rounded-sm flex items-center justify-center"
                     style={{ backgroundColor: 'hsl(25 95% 53%)' }}
                     initial={{ scale: 0 }}
-                    animate={{ scale: [0, 1, 2, 0] }}
-                    transition={{ delay: 1.5, duration: 1.5 }}
+                    animate={{ scale: [0, 1, 1, 0] }}
+                    transition={{ delay: 1, duration: 3.5 }}
                   >
                     <span className="text-white text-sm font-bold">$</span>
                   </motion.div>
@@ -519,74 +504,34 @@ export default function ProcessAnimation() {
                     className="absolute -bottom-8 left-1/2 transform -translate-x-1/2 text-lg font-bold whitespace-nowrap"
                     style={{ color: 'hsl(25 95% 53%)' }}
                     initial={{ opacity: 0 }}
-                    animate={{ opacity: [0, 1, 0] }}
-                    transition={{ delay: 1.2, duration: 1.8 }}
+                    animate={{ opacity: [0, 1, 1, 0] }}
+                    transition={{ delay: 1.5, duration: 3 }}
                   >
                     Deal&nbsp;Closed!
                   </motion.div>
                 </motion.div>
 
-                {/* Dollars exploding outward and then gathering at center */}
-                {[...Array(16)].map((_, index) => (
-                  <motion.div
-                    key={index}
-                    className="absolute"
-                    initial={{ 
-                      scale: 0, 
-                      x: 0, 
-                      y: 0,
-                      rotate: 0 
-                    }}
-                    animate={{ 
-                      scale: [0, 0, 1.5, 1],
-                      x: [
-                        0, 
-                        Math.cos(index * 22.5 * Math.PI / 180) * 150,
-                        Math.cos(index * 22.5 * Math.PI / 180) * 120,
-                        Math.cos(index * 22.5 * Math.PI / 180) * 30
-                      ],
-                      y: [
-                        0,
-                        Math.sin(index * 22.5 * Math.PI / 180) * 150,
-                        Math.sin(index * 22.5 * Math.PI / 180) * 120,
-                        Math.sin(index * 22.5 * Math.PI / 180) * 30
-                      ],
-                      rotate: [0, 180, 360, 720]
-                    }}
-                    transition={{ 
-                      delay: 2.5 + index * 0.05, 
-                      duration: 3,
-                      ease: "easeInOut"
-                    }}
-                  >
-                    <DollarSign 
-                      className="w-8 h-8" 
-                      style={{ color: 'hsl(142 71% 45%)' }} 
-                    />
-                  </motion.div>
-                ))}
-
-                {/* Final celebration - big dollars at center */}
+                {/* Three dollar signs appear after opportunity disappears */}
                 <motion.div
                   className="absolute inset-0 flex items-center justify-center"
                   initial={{ scale: 0, opacity: 0 }}
                   animate={{ scale: 1, opacity: 1 }}
-                  transition={{ delay: 5, duration: 1.5, type: "spring", stiffness: 100 }}
+                  transition={{ delay: 4.5, duration: 1, type: "spring", stiffness: 150 }}
                 >
-                  <div className="flex space-x-4">
-                    {[0, 1, 2, 3].map((index) => (
+                  <div className="flex space-x-6">
+                    {[0, 1, 2].map((index) => (
                       <motion.div
                         key={index}
-                        initial={{ scale: 0, y: 100 }}
-                        animate={{ scale: 1, y: 0 }}
+                        initial={{ scale: 0, y: 50, rotate: -180 }}
+                        animate={{ scale: 1, y: 0, rotate: 0 }}
                         transition={{ 
-                          delay: 5.5 + index * 0.15, 
+                          delay: 5 + index * 0.2, 
                           type: "spring",
                           stiffness: 200,
                           damping: 8
                         }}
                       >
-                        <DollarSign className="w-16 h-16" style={{ color: 'hsl(142 71% 45%)' }} />
+                        <DollarSign className="w-20 h-20" style={{ color: 'hsl(142 71% 45%)' }} />
                       </motion.div>
                     ))}
                   </div>
@@ -598,7 +543,7 @@ export default function ProcessAnimation() {
                   style={{ color: 'hsl(142 71% 45%)' }}
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 6.5, duration: 1 }}
+                  transition={{ delay: 6, duration: 1 }}
                 >
                   Revenue Generated!
                 </motion.div>
