@@ -177,24 +177,17 @@ export default function ProcessAnimation() {
                     xDR
                   </motion.div>
                   
-                  {/* xDR's Microphone - appears when speaking */}
+                  {/* xDR's Microphone - always visible */}
                   <motion.div
                     className="absolute -right-8 top-4"
                     initial={{ scale: 0, opacity: 0 }}
-                    animate={{ 
-                      scale: [0, 1, 1, 0],
-                      opacity: [0, 1, 1, 0]
-                    }}
-                    transition={{ 
-                      times: [0, 0.1, 0.8, 1],
-                      duration: 2.5,
-                      delay: 1.2
-                    }}
+                    animate={{ scale: 1, opacity: 1 }}
+                    transition={{ delay: 1.2, type: "spring", stiffness: 200 }}
                   >
                     <div className="relative">
                       <Mic className="w-6 h-6" style={{ color: 'hsl(142 71% 45%)' }} />
                       
-                      {/* Sound waves from xDR's microphone */}
+                      {/* Sound waves from xDR's microphone - only when xDR is speaking */}
                       {[0, 1, 2].map((index) => (
                         <motion.div
                           key={`xdr-wave-${index}`}
@@ -208,16 +201,15 @@ export default function ProcessAnimation() {
                             transformOrigin: 'center',
                             transform: 'translateY(-50%)'
                           }}
-                          initial={{ scaleY: 0.3, opacity: 0.4 }}
+                          initial={{ scaleY: 0.1, opacity: 0 }}
                           animate={{ 
-                            scaleY: [0.3, 1.8, 0.5, 1.2, 0.3],
-                            opacity: [0.4, 1, 0.6, 1, 0.4]
+                            scaleY: [0.1, 1.8, 0.5, 1.2, 0.1],
+                            opacity: [0, 1, 0.6, 1, 0]
                           }}
                           transition={{ 
                             duration: 0.8,
-                            delay: index * 0.1,
-                            repeat: Infinity,
-                            repeatDelay: 0.3,
+                            delay: 1.5 + index * 0.1,
+                            times: [0, 0.3, 0.6, 0.8, 1],
                             ease: "easeInOut"
                           }}
                         />
@@ -275,24 +267,17 @@ export default function ProcessAnimation() {
                     Prospect
                   </motion.div>
                   
-                  {/* Prospect's Microphone - appears after xDR is done speaking */}
+                  {/* Prospect's Microphone - always visible */}
                   <motion.div
                     className="absolute -left-8 top-4"
                     initial={{ scale: 0, opacity: 0 }}
-                    animate={{ 
-                      scale: [0, 1, 1, 0],
-                      opacity: [0, 1, 1, 0]
-                    }}
-                    transition={{ 
-                      times: [0, 0.1, 0.8, 1],
-                      duration: 2,
-                      delay: 4
-                    }}
+                    animate={{ scale: 1, opacity: 1 }}
+                    transition={{ delay: 1.5, type: "spring", stiffness: 200 }}
                   >
                     <div className="relative">
                       <Mic className="w-6 h-6" style={{ color: 'hsl(220 100% 50%)' }} />
                       
-                      {/* Sound waves from prospect's microphone */}
+                      {/* Sound waves from prospect's microphone - only when prospect is speaking */}
                       {[0, 1, 2].map((index) => (
                         <motion.div
                           key={`prospect-wave-${index}`}
@@ -306,16 +291,15 @@ export default function ProcessAnimation() {
                             transformOrigin: 'center',
                             transform: 'translateY(-50%)'
                           }}
-                          initial={{ scaleY: 0.3, opacity: 0.4 }}
+                          initial={{ scaleY: 0.1, opacity: 0 }}
                           animate={{ 
-                            scaleY: [0.3, 1.5, 0.4, 1, 0.3],
-                            opacity: [0.4, 1, 0.5, 1, 0.4]
+                            scaleY: [0.1, 1.5, 0.4, 1, 0.1],
+                            opacity: [0, 1, 0.5, 1, 0]
                           }}
                           transition={{ 
-                            duration: 0.7,
-                            delay: index * 0.08,
-                            repeat: Infinity,
-                            repeatDelay: 0.4,
+                            duration: 1.5,
+                            delay: 3.5 + index * 0.08,
+                            times: [0, 0.2, 0.5, 0.8, 1],
                             ease: "easeInOut"
                           }}
                         />
