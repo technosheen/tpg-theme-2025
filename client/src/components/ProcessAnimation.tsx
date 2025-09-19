@@ -537,16 +537,6 @@ export default function ProcessAnimation() {
                   </motion.div>
                 </motion.div>
 
-                {/* "Opportunity Created" badge */}
-                <motion.div
-                  className="absolute -bottom-8 left-1/2 transform -translate-x-1/2 px-4 py-2 rounded-full text-sm font-bold text-white"
-                  style={{ backgroundColor: 'hsl(25 95% 53%)' }}
-                  initial={{ scale: 0, opacity: 0 }}
-                  animate={{ scale: 1, opacity: 1 }}
-                  transition={{ delay: 3.5, type: "spring", stiffness: 200 }}
-                >
-                  Opportunity Created in CRM
-                </motion.div>
               </motion.div>
             </div>
           )}
@@ -668,15 +658,6 @@ export default function ProcessAnimation() {
                     animate={{ height: 150 }}
                     transition={{ delay: 1.5, duration: 1.5, ease: "easeOut" }}
                   >
-                    {/* Sparkle effect at top */}
-                    <motion.div
-                      className="absolute -top-2 left-1/2 transform -translate-x-1/2"
-                      initial={{ scale: 0, opacity: 0 }}
-                      animate={{ scale: [0, 1.5, 1], opacity: [0, 1, 1] }}
-                      transition={{ delay: 2.8, duration: 0.8 }}
-                    >
-                      <div className="w-4 h-4 text-yellow-400">✨</div>
-                    </motion.div>
                   </motion.div>
                   <div className="mt-3 text-center">
                     <div className="w-4 h-4 rounded-full mx-auto mb-1" style={{ backgroundColor: 'hsl(142 71% 45%)' }} />
