@@ -1,6 +1,6 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { useState, useEffect } from "react";
-import { Phone, Users, Calendar, Building2, DollarSign, Mic } from "lucide-react";
+import { Phone, Users, Calendar, Building2, DollarSign, Mic, MousePointerClick } from "lucide-react";
 
 export default function ProcessAnimation() {
   const [currentStep, setCurrentStep] = useState(0);
@@ -409,7 +409,7 @@ export default function ProcessAnimation() {
               >
                 {/* Calendar interface that expands */}
                 <motion.div
-                  className="bg-white dark:bg-gray-900 border-2 border-gray-200 dark:border-gray-700 rounded-lg p-4"
+                  className="bg-white dark:bg-gray-900 border-2 border-gray-200 dark:border-gray-700 rounded-lg p-4 relative"
                   initial={{ width: '16rem', height: '12rem' }}
                   animate={{ 
                     width: '24rem',
@@ -423,6 +423,15 @@ export default function ProcessAnimation() {
                     borderColor: { delay: 4.8, duration: 0.1, times: [0, 0.7, 1] }
                   }}
                 >
+                  {/* Simulated cursor that moves to click Stage field */}
+                  <motion.div 
+                    className="absolute z-50"
+                    initial={{ x: -20, y: 60, opacity: 0 }}
+                    animate={{ x: 290, y: 118, opacity: [0, 1, 1, 0] }}
+                    transition={{ delay: 4.55, duration: 0.5, times: [0, 0.3, 0.85, 1] }}
+                  >
+                    <MousePointerClick className="w-4 h-4 text-gray-700 dark:text-gray-200 rotate-[-15deg]" />
+                  </motion.div>
                   {/* Meeting details that expand into opportunity fields */}
                   <motion.div
                     className="space-y-3"
@@ -502,17 +511,24 @@ export default function ProcessAnimation() {
                         initial={{ opacity: 0, y: 8, scale: 0.95 }}
                         animate={{ 
                           opacity: 1, 
-                          y: 0, 
-                          scale: 1,
+                          y: [0, 0, 1, -1, 0], 
+                          scale: [1, 1, 0.96, 1.02, 1],
                           backgroundColor: ['hsl(25 95% 95%)', 'hsl(25 95% 95%)', 'hsl(142 71% 95%)']
                         }}
                         transition={{ 
                           opacity: { delay: 2.4, duration: 0.6, ease: "easeOut" },
-                          y: { delay: 2.4, duration: 0.6, ease: "easeOut" },
-                          scale: { delay: 2.4, duration: 0.6, ease: "easeOut" },
+                          y: { delay: 4.8, duration: 0.25, times: [0, 0.15, 0.45, 0.75, 1] },
+                          scale: { delay: 4.8, duration: 0.25, times: [0, 0.15, 0.45, 0.75, 1] },
                           backgroundColor: { delay: 4.8, duration: 0.1 }
                         }}
                       >
+                        {/* Click ripple effect */}
+                        <motion.span 
+                          className="absolute right-8 top-1/2 -translate-y-1/2 rounded-full border-2 border-green-500 w-2 h-2 pointer-events-none"
+                          initial={{ opacity: 0, scale: 0 }}
+                          animate={{ opacity: [0, 1, 0], scale: [0, 1.6, 1.9] }}
+                          transition={{ delay: 4.8, duration: 0.35, times: [0, 0.5, 1] }}
+                        />
                         <span className="text-gray-600 dark:text-gray-400">Stage:</span>
                         
                         {/* Click animation on the field */}
@@ -530,23 +546,23 @@ export default function ProcessAnimation() {
                           }}
                         />
                         
-                        {/* Qualified Lead shows initially, then fades out */}
+                        {/* Qualified Lead shows initially, then disappears instantly */}
                         <motion.span
                           className="font-medium absolute right-2"
                           initial={{ opacity: 0 }}
                           animate={{ opacity: [0, 1, 1, 0] }}
-                          transition={{ delay: 2.4, duration: 2.0, times: [0, 0.2, 0.6, 1] }}
+                          transition={{ delay: 2.4, duration: 2.3, times: [0, 0.2, 0.85, 1] }}
                         >
                           Qualified Lead
                         </motion.span>
                         
-                        {/* Closed Won snaps in instantly */}
+                        {/* Closed Won pops in with click animation */}
                         <motion.span
                           className="font-bold absolute right-2"
                           style={{ color: 'hsl(142 71% 45%)' }}
-                          initial={{ opacity: 0 }}
-                          animate={{ opacity: 1 }}
-                          transition={{ delay: 4.8, duration: 0.1 }}
+                          initial={{ opacity: 0, scale: 0.96 }}
+                          animate={{ opacity: 1, scale: [0.96, 1.05, 1] }}
+                          transition={{ delay: 4.8, duration: 0.18, times: [0, 0.6, 1] }}
                         >
                           Closed Won
                         </motion.span>
