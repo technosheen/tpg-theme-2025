@@ -132,14 +132,41 @@ export default function ProcessAnimation() {
                         <div className="text-xs font-bold text-gray-600 dark:text-gray-300">
                           Dialer
                         </div>
-                        {/* Active call counter */}
+                        {/* Active call counter that transitions */}
                         <motion.div
-                          className="text-xs mt-1"
-                          style={{ color: 'hsl(220 100% 50%)' }}
-                          animate={{ opacity: [0.5, 1, 0.5] }}
-                          transition={{ duration: 2.5, repeat: Infinity }}
+                          className="text-xs mt-1 relative h-4"
+                          initial={{ opacity: 0 }}
+                          animate={{ opacity: 1 }}
+                          transition={{ delay: 1 }}
                         >
-                          5 Active Calls
+                          {/* Initial "5 Active Calls" text */}
+                          <motion.div
+                            className="absolute inset-0 flex items-center justify-center"
+                            style={{ color: 'hsl(220 100% 50%)' }}
+                            initial={{ opacity: 1 }}
+                            animate={{ opacity: [0.5, 1, 0.5, 1, 0] }}
+                            transition={{ duration: 4, times: [0, 0.3, 0.6, 0.8, 1] }}
+                          >
+                            5 Active Calls
+                          </motion.div>
+                          
+                          {/* "Live Conversation" text with green dot */}
+                          <motion.div
+                            className="absolute inset-0 flex items-center justify-center"
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            transition={{ delay: 4.2, duration: 0.5 }}
+                          >
+                            <div className="flex items-center space-x-1">
+                              <motion.div
+                                className="w-1.5 h-1.5 rounded-full"
+                                style={{ backgroundColor: 'hsl(142 71% 45%)' }}
+                                animate={{ opacity: [0.6, 1, 0.6] }}
+                                transition={{ duration: 2, repeat: Infinity }}
+                              />
+                              <div className="text-xs font-medium" style={{ color: 'hsl(142 71% 45%)' }}>Live Conversation</div>
+                            </div>
+                          </motion.div>
                         </motion.div>
                       </div>
                     </div>
@@ -152,9 +179,9 @@ export default function ProcessAnimation() {
           {/* Step 2: Live Conversation */}
           {currentStep === 1 && (
             <div className="relative w-full h-full flex items-center justify-center">
-              {/* Clean conversation interface - positioned well above dots */}
+              {/* Clean conversation interface - positioned above dots */}
               <motion.div
-                className="bg-white dark:bg-gray-900 border-2 border-gray-200 dark:border-gray-700 rounded-lg p-4 w-72 -mt-12"
+                className="bg-white dark:bg-gray-900 border-2 border-gray-200 dark:border-gray-700 rounded-lg p-4 w-72 -mt-6"
                 initial={{ scale: 0.9, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
                 transition={{ delay: 0.3, duration: 0.6 }}
