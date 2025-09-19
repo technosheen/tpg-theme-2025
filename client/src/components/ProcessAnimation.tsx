@@ -493,7 +493,7 @@ export default function ProcessAnimation() {
                         }}
                         transition={{ 
                           opacity: { delay: 0.9, duration: 0.3 },
-                          color: { delay: 4.2, duration: 0.2, ease: "easeOut" }
+                          color: { delay: BOUNCE_S, duration: 0.1, ease: "easeOut" }
                         }}
                       >
                         Sales Opportunity
@@ -533,7 +533,7 @@ export default function ProcessAnimation() {
 
                       {/* New CRM fields appear smoothly */}
                       <motion.div
-                        className="flex justify-between items-center p-2 rounded"
+                        className="flex justify-between items-center p-2 rounded transition-colors duration-1000"
                         initial={{ 
                           opacity: 0, 
                           y: 8, 
