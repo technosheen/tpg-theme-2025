@@ -7,7 +7,7 @@ export default function ProcessAnimation() {
   const totalSteps = 5;
   
   // Proper duration for each step to allow animations to complete
-  const stepDurations = [5200, 5500, 5500, 7000, 6000]; // [AI Dialer, Conversation, Calendar, Meeting→CRM→ClosedWon, Sales Chart]
+  const stepDurations = [5200, 4800, 5500, 7000, 6000]; // [AI Dialer, Conversation, Calendar, Meeting→CRM→ClosedWon, Sales Chart]
 
   useEffect(() => {
     const timeout = setTimeout(() => {
@@ -215,7 +215,7 @@ export default function ProcessAnimation() {
                   className="flex justify-start"
                   initial={{ opacity: 0, x: -20 }}
                   animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 2.5, duration: 0.5 }}
+                  transition={{ delay: 1.8, duration: 0.4 }}
                 >
                   <div className="max-w-xs px-3 py-2 rounded-lg text-sm bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700" style={{ backgroundColor: 'hsl(220 100% 95%)', color: 'hsl(220 100% 25%)' }}>
                     Struggling to reach CISOs and security directors.
@@ -227,7 +227,7 @@ export default function ProcessAnimation() {
                   className="flex justify-end"
                   initial={{ opacity: 0, x: 20 }}
                   animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 4, duration: 0.5 }}
+                  transition={{ delay: 2.8, duration: 0.4 }}
                 >
                   <div className="max-w-xs px-3 py-2 rounded-lg text-sm bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700" style={{ backgroundColor: 'hsl(142 71% 95%)', color: 'hsl(142 71% 25%)' }}>
                     We 3x demo bookings. Quick demo next week?
