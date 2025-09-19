@@ -21,7 +21,7 @@ export default function ProcessAnimation() {
   const LIVE_CALL_DELAY = SARAH_INDEX * DIAL_ROW_DELAY + SARAH_BG_DURATION; // 2.8s - exactly when Sarah turns green
   
   // Proper duration for each step to allow animations to complete
-  const stepDurations = [4800, 3800, 3500, 7000, 6000]; // [AI Dialer, Conversation, Calendar, Meeting→CRM→ClosedWon, Sales Chart]
+  const stepDurations = [3500, 3800, 3500, 7000, 6000]; // [AI Dialer, Conversation, Calendar, Meeting→CRM→ClosedWon, Sales Chart]
 
   useEffect(() => {
     const timeout = setTimeout(() => {
