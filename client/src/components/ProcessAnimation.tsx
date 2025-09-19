@@ -7,7 +7,7 @@ export default function ProcessAnimation() {
   const [stageText, setStageText] = useState("Qualified Lead");
   const totalSteps = 5;
 
-  const BOUNCE_S = 4.8;
+  const BOUNCE_S = 4.2;
   
   // Proper duration for each step to allow animations to complete
   const stepDurations = [4800, 5200, 3500, 7000, 6000]; // [AI Dialer, Conversation, Calendar, Meeting→CRM→ClosedWon, Sales Chart]
