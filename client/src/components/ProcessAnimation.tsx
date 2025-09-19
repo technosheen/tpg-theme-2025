@@ -551,16 +551,18 @@ export default function ProcessAnimation() {
 
                       <motion.div
                         className="flex justify-between items-center p-2 rounded"
-                        initial={{ backgroundColor: 'hsl(25 95% 95%)', color: 'hsl(25 95% 53%)' }}
+                        style={{ 
+                          color: "hsl(var(--cw))", 
+                          backgroundColor: "hsl(var(--cw) / 0.15)" 
+                        }}
+                        initial={{ "--cw": "25 95% 53%" }}
                         animate={{ 
-                          backgroundColor: ['hsl(25 95% 95%)', 'hsl(25 95% 95%)', 'hsl(142 71% 95%)'],
-                          color: ['hsl(25 95% 53%)', 'hsl(25 95% 53%)', 'hsl(142 71% 45%)']
+                          "--cw": ["25 95% 53%", "25 95% 53%", "142 71% 45%"]
                         }}
                         transition={{ 
                           delay: 2.4, 
                           duration: 1,
-                          backgroundColor: { delay: GREEN_T, duration: GREEN_D, ease: GREEN_EASE },
-                          color: { delay: GREEN_T, duration: GREEN_D, ease: GREEN_EASE }
+                          "--cw": { delay: GREEN_T, duration: GREEN_D, ease: GREEN_EASE }
                         }}
                       >
                         <div className="flex items-center space-x-2">
