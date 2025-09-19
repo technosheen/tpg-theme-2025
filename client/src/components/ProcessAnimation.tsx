@@ -20,10 +20,17 @@ export default function ProcessAnimation() {
     return () => clearTimeout(timeout);
   }, [currentStep]);
 
-  // Reset stage text when entering step 3
+  // Reset stage text when entering step 3, then transition to Closed Won at bounce
   useEffect(() => {
     if (currentStep === 3) {
       setStageText("Qualified Lead");
+      
+      // Switch to "Closed Won" exactly at BOUNCE_S timing
+      const timeout = setTimeout(() => {
+        setStageText("Closed Won");
+      }, BOUNCE_S * 1000); // Convert to milliseconds
+      
+      return () => clearTimeout(timeout);
     }
   }, [currentStep]);
 
@@ -545,27 +552,20 @@ export default function ProcessAnimation() {
                       >
                         <span className="text-gray-600 dark:text-gray-400">Stage:</span>
                         
-                        
-                        {/* Qualified Lead fades out smoothly at bottom of bounce */}
-                        <motion.span
-                          className="font-medium absolute right-2"
-                          initial={{ opacity: 0 }}
-                          animate={{ opacity: [0, 1, 1, 0] }}
-                          transition={{ delay: 2.4, duration: 2.85, times: [0, 0.17, 0.985, 1] }}
-                        >
-                          Qualified Lead
-                        </motion.span>
-                        
-                        {/* Closed Won fades in smoothly at bottom of bounce */}
-                        <motion.span
-                          className="font-bold absolute right-2"
-                          style={{ color: 'hsl(142 71% 45%)' }}
-                          initial={{ opacity: 0 }}
-                          animate={{ opacity: 1 }}
-                          transition={{ delay: BOUNCE_S + 0.35, duration: 0.3, ease: "easeOut" }}
-                        >
-                          Closed Won
-                        </motion.span>
+                        {/* Single stage text with AnimatePresence for clean transitions */}
+                        <AnimatePresence mode="wait">
+                          <motion.span
+                            key={stageText}
+                            className={`absolute right-2 ${stageText === 'Closed Won' ? 'font-bold' : 'font-medium'}`}
+                            style={{ color: stageText === 'Closed Won' ? 'hsl(142 71% 45%)' : 'inherit' }}
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            exit={{ opacity: 0 }}
+                            transition={{ duration: 0.15, ease: "easeInOut" }}
+                          >
+                            {stageText}
+                          </motion.span>
+                        </AnimatePresence>
                       </motion.div>
                     </div>
                   </motion.div>
