@@ -7,7 +7,7 @@ export default function ProcessAnimation() {
   const totalSteps = 5;
   
   // Proper duration for each step to allow animations to complete
-  const stepDurations = [5200, 4800, 3500, 7000, 6000]; // [AI Dialer, Conversation, Calendar, Meeting→CRM→ClosedWon, Sales Chart]
+  const stepDurations = [4800, 4800, 3500, 7000, 6000]; // [AI Dialer, Conversation, Calendar, Meeting→CRM→ClosedWon, Sales Chart]
 
   useEffect(() => {
     const timeout = setTimeout(() => {
@@ -68,8 +68,8 @@ export default function ProcessAnimation() {
                               ]
                             }}
                             transition={{ 
-                              duration: index === 1 ? 3 : 2, 
-                              delay: index * 0.5,  // Faster progression to fit in 3 seconds
+                              duration: index === 1 ? 2.8 : 1.8, 
+                              delay: index * 0.4,  // Slightly faster progression
                               times: index === 1 ? [0, 0.3, 0.6, 0.85, 1] : [0, 0.4, 0.8, 1],
                               repeat: 0
                             }}
@@ -107,7 +107,7 @@ export default function ProcessAnimation() {
                     className="relative"
                     initial={{ scale: 0 }}
                     animate={{ scale: 1 }}
-                    transition={{ delay: 0.5, type: "spring", stiffness: 200 }}
+                    transition={{ delay: 0.3, type: "spring", stiffness: 200 }}
                   >
                     <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl p-6 w-40 shadow-lg">
                       <div className="text-center">
@@ -188,7 +188,7 @@ export default function ProcessAnimation() {
                           className="relative h-5"
                           initial={{ opacity: 0 }}
                           animate={{ opacity: 1 }}
-                          transition={{ delay: 1 }}
+                          transition={{ delay: 0.8 }}
                         >
                           {/* Initial "5 Active Calls" text */}
                           <motion.div
