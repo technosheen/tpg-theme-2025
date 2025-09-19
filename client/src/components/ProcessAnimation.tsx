@@ -418,75 +418,126 @@ export default function ProcessAnimation() {
             </div>
           )}
 
-          {/* Step 4: Meeting Flows to CRM Opportunity */}
+          {/* Step 4: Meeting Expands into Salesforce CRM Opportunity */}
           {currentStep === 3 && (
             <div className="relative w-full h-full flex items-center justify-center">
-              {/* Single centered container for clean alignment */}
-              <div className="relative flex items-center justify-center">
-                
-                {/* Initial Meeting - perfectly centered */}
+              
+              {/* Start with the calendar meeting (from previous step) */}
+              <motion.div
+                className="relative"
+                initial={{ scale: 1, opacity: 1 }}
+                animate={{ scale: [1, 1.1, 1] }}
+                transition={{ delay: 0.5, duration: 1, ease: "easeInOut" }}
+              >
+                {/* Calendar interface that expands */}
                 <motion.div
-                  className="flex flex-col items-center"
+                  className="bg-white dark:bg-gray-900 border-2 border-gray-200 dark:border-gray-700 rounded-lg p-4"
+                  initial={{ width: '16rem', height: '12rem' }}
+                  animate={{ 
+                    width: ['16rem', '20rem', '24rem'],
+                    height: ['12rem', '14rem', '16rem'],
+                    borderColor: ['hsl(142 71% 45%)', 'hsl(142 71% 45%)', 'hsl(25 95% 53%)']
+                  }}
+                  transition={{ 
+                    delay: 1,
+                    duration: 2,
+                    times: [0, 0.6, 1],
+                    ease: "easeInOut"
+                  }}
+                >
+                  {/* Meeting details that expand into opportunity fields */}
+                  <motion.div
+                    className="space-y-3"
+                    initial={{ opacity: 1 }}
+                    animate={{ opacity: [1, 0.8, 1] }}
+                    transition={{ delay: 1.5, duration: 1.5 }}
+                  >
+                    {/* Meeting title transforms to opportunity name */}
+                    <motion.div
+                      className="font-bold text-center border-b pb-2"
+                      initial={{ color: 'hsl(142 71% 45%)' }}
+                      animate={{ color: 'hsl(25 95% 53%)' }}
+                      transition={{ delay: 2, duration: 1 }}
+                    >
+                      <motion.span
+                        initial={{ opacity: 1 }}
+                        animate={{ opacity: [1, 0, 1] }}
+                        transition={{ delay: 2, duration: 1.5, times: [0, 0.5, 1] }}
+                      >
+                        Initial Meeting → Sales Opportunity
+                      </motion.span>
+                    </motion.div>
+
+                    {/* Meeting details become opportunity fields */}
+                    <div className="space-y-2 text-sm">
+                      <motion.div
+                        className="flex justify-between items-center p-2 rounded"
+                        initial={{ backgroundColor: 'hsl(142 71% 95%)' }}
+                        animate={{ backgroundColor: 'hsl(25 95% 95%)' }}
+                        transition={{ delay: 2.2, duration: 0.8 }}
+                      >
+                        <span className="text-gray-600 dark:text-gray-400">Date:</span>
+                        <span className="font-medium">Dec 15, 2024</span>
+                      </motion.div>
+
+                      <motion.div
+                        className="flex justify-between items-center p-2 rounded"
+                        initial={{ backgroundColor: 'hsl(142 71% 95%)' }}
+                        animate={{ backgroundColor: 'hsl(25 95% 95%)' }}
+                        transition={{ delay: 2.4, duration: 0.8 }}
+                      >
+                        <span className="text-gray-600 dark:text-gray-400">Contact:</span>
+                        <span className="font-medium">John Smith</span>
+                      </motion.div>
+
+                      {/* New CRM fields appear */}
+                      <motion.div
+                        className="flex justify-between items-center p-2 rounded"
+                        style={{ backgroundColor: 'hsl(25 95% 95%)' }}
+                        initial={{ opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: 2.6, duration: 0.6 }}
+                      >
+                        <span className="text-gray-600 dark:text-gray-400">Value:</span>
+                        <span className="font-bold" style={{ color: 'hsl(25 95% 53%)' }}>$50,000</span>
+                      </motion.div>
+
+                      <motion.div
+                        className="flex justify-between items-center p-2 rounded"
+                        style={{ backgroundColor: 'hsl(25 95% 95%)' }}
+                        initial={{ opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: 2.8, duration: 0.6 }}
+                      >
+                        <span className="text-gray-600 dark:text-gray-400">Stage:</span>
+                        <span className="font-medium">Qualified Lead</span>
+                      </motion.div>
+                    </div>
+                  </motion.div>
+
+                  {/* Salesforce CRM logo/indicator appears */}
+                  <motion.div
+                    className="absolute -top-3 -right-3 w-10 h-10 rounded-lg flex items-center justify-center"
+                    style={{ backgroundColor: 'hsl(25 95% 53%)' }}
+                    initial={{ scale: 0, opacity: 0 }}
+                    animate={{ scale: 1, opacity: 1 }}
+                    transition={{ delay: 3.2, type: "spring", stiffness: 200 }}
+                  >
+                    <Building2 className="w-6 h-6 text-white" />
+                  </motion.div>
+                </motion.div>
+
+                {/* "Opportunity Created" badge */}
+                <motion.div
+                  className="absolute -bottom-8 left-1/2 transform -translate-x-1/2 px-4 py-2 rounded-full text-sm font-bold text-white"
+                  style={{ backgroundColor: 'hsl(25 95% 53%)' }}
                   initial={{ scale: 0, opacity: 0 }}
                   animate={{ scale: 1, opacity: 1 }}
-                  transition={{ delay: 0.3, type: "spring", stiffness: 200, damping: 15 }}
+                  transition={{ delay: 3.5, type: "spring", stiffness: 200 }}
                 >
-                  <Calendar className="w-16 h-16" style={{ color: 'hsl(142 71% 45%)' }} />
-                  <motion.div
-                    className="text-sm font-bold mt-2"
-                    style={{ color: 'hsl(142 71% 45%)' }}
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ delay: 0.6 }}
-                  >
-                    Initial Meeting
-                  </motion.div>
+                  Opportunity Created in CRM
                 </motion.div>
-
-                {/* Clean transition: Meeting fades out */}
-                <motion.div
-                  className="absolute flex flex-col items-center"
-                  initial={{ opacity: 1 }}
-                  animate={{ opacity: 0 }}
-                  transition={{ delay: 2, duration: 0.5 }}
-                >
-                  <Calendar className="w-16 h-16" style={{ color: 'hsl(142 71% 45%)' }} />
-                  <div className="text-sm font-bold mt-2" style={{ color: 'hsl(142 71% 45%)' }}>
-                    Initial Meeting
-                  </div>
-                </motion.div>
-
-                {/* Clean transition: Opportunity fades in */}
-                <motion.div
-                  className="absolute flex flex-col items-center"
-                  initial={{ scale: 0.8, opacity: 0 }}
-                  animate={{ scale: 1, opacity: 1 }}
-                  transition={{ delay: 2.5, type: "spring", stiffness: 150, damping: 15 }}
-                >
-                  <div className="relative">
-                    <Building2 className="w-20 h-20" style={{ color: 'hsl(25 95% 53%)' }} />
-                    <motion.div
-                      className="absolute -top-2 -right-2 w-6 h-6 rounded-sm flex items-center justify-center"
-                      style={{ backgroundColor: 'hsl(25 95% 53%)' }}
-                      initial={{ scale: 0 }}
-                      animate={{ scale: 1 }}
-                      transition={{ delay: 3, type: "spring", stiffness: 200 }}
-                    >
-                      <span className="text-white text-xs font-bold">$</span>
-                    </motion.div>
-                  </div>
-                  <motion.div
-                    className="text-sm font-bold mt-2"
-                    style={{ color: 'hsl(25 95% 53%)' }}
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ delay: 3.2 }}
-                  >
-                    Opportunity
-                  </motion.div>
-                </motion.div>
-
-              </div>
+              </motion.div>
             </div>
           )}
 
