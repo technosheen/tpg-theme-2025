@@ -11,7 +11,7 @@ export default function HeroSection() {
               <h1 className="lg:text-6xl font-semibold text-[55px] text-[#000000]" data-testid="text-hero-headline">
                 We Help Companies Build <span style={{ color: 'hsl(25 95% 53%)' }}>Predictable Pipeline</span>
               </h1>
-              <p className="text-lg text-muted-foreground leading-relaxed" data-testid="text-hero-subhead">Our SDR-as-a-Service model combines AI-enabled SDR teams, with 10+ layers of support functions, 28+ data sources and a full GTM tech stack so our clients can focus on selling.</p>
+              <p className="text-lg text-muted-foreground leading-relaxed" data-testid="text-hero-subhead">We partner AI, deep expertise, and proven sales execution to generate predictable pipeline for over 125 growth-minded clients.</p>
             </div>
             <div className="flex flex-col sm:flex-row gap-4">
               <Button size="lg" data-testid="button-talk-to-tpg-hero">
