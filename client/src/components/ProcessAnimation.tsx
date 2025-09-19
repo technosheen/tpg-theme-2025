@@ -763,7 +763,7 @@ export default function ProcessAnimation() {
                   </div>
                   <div className="flex items-center space-x-2">
                     <div className="w-3 h-3 rounded-full" style={{ backgroundColor: 'hsl(142 71% 45%)' }} />
-                    <div className="text-xs font-bold" style={{ color: 'hsl(142 71% 45%)' }}>Achieved</div>
+                    <div className="text-xs font-bold" style={{ color: 'hsl(142 71% 45%)' }}>The Pipeline Group</div>
                   </div>
                 </div>
 
