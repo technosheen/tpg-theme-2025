@@ -536,7 +536,7 @@ export default function ProcessAnimation() {
                           className="font-medium absolute right-2"
                           initial={{ opacity: 0 }}
                           animate={{ opacity: [0, 1, 1, 0] }}
-                          transition={{ delay: 2.4, duration: 2.4, times: [0, 0.2, 0.95, 1] }}
+                          transition={{ delay: 2.4, duration: 2.4, times: [0, 0.2, 0.99, 1] }}
                         >
                           Qualified Lead
                         </motion.span>
