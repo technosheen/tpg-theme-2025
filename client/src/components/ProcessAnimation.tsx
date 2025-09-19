@@ -371,7 +371,7 @@ export default function ProcessAnimation() {
 
                     {/* 11am slot - Busy */}
                     <motion.div
-                      className="flex items-center h-8"
+                      className="flex items-center h-7"
                       initial={{ opacity: 0 }}
                       animate={{ opacity: 1 }}
                       transition={{ delay: 0.5, duration: 0.4 }}
