@@ -70,80 +70,111 @@ export default function ProcessAnimation() {
                 <div className="relative flex items-center justify-center">
                   {/* Prospect List */}
                   <div className="relative mr-12">
-                    <div className="bg-white dark:bg-gray-900 border-2 border-gray-200 dark:border-gray-700 rounded-lg p-3 w-48">
-                      <div className="text-xs font-bold text-gray-600 dark:text-gray-300 mb-2 text-center">
-                        Prospect List
+                    <div className="bg-white dark:bg-gray-900 border-2 border-gray-200 dark:border-gray-700 rounded-lg p-4 w-60">
+                      <div className="text-xs font-bold text-gray-600 dark:text-gray-300 mb-3 text-center">
+                        AI Outreach Network
                       </div>
-                      <div className="space-y-1">
+                      <div className="space-y-2">
                         {[
-                          { name: "John Smith", company: "TechCorp" },
-                          { name: "Sarah Johnson", company: "InnovateCo" },
-                          { name: "Mike Wilson", company: "DataFlow" },
-                          { name: "Lisa Chen", company: "CloudTech" },
-                          { name: "David Brown", company: "StartupX" }
+                          { name: "John Smith", title: "CISO, TechCorp", state: "dialing" },
+                          { name: "Sarah Johnson", title: "Security Director", state: "connected" },
+                          { name: "Mike Wilson", title: "IT Manager", state: "dialing" },
+                          { name: "Lisa Chen", title: "VP Security", state: "dialing" }
                         ].map((prospect, index) => (
                           <motion.div
                             key={index}
-                            className="flex items-center justify-between p-1 rounded text-xs"
-                            initial={{ backgroundColor: 'hsl(0 0% 100% / 0)' }}
-                            animate={{ 
-                              backgroundColor: index === 1 ? [
-                                'hsl(0 0% 100% / 0)', 
-                                'hsl(220 100% 95%)', 
-                                'hsl(25 95% 90%)',  // Orange for dialing
-                                'hsl(25 95% 90%)',  // Stay orange briefly
-                                'hsl(142 71% 95%)'  // Then green for connected
-                              ] : [
-                                'hsl(0 0% 100% / 0)', 
-                                'hsl(220 100% 95%)', 
-                                'hsl(25 95% 90%)',   // All others turn orange for dialing
-                                'hsl(25 95% 90%)'    // Stay orange
-                              ]
-                            }}
-                            transition={{ 
-                              duration: index === 1 ? 2.5 : 1.2, 
-                              delay: index * 0.3,  // All follow sequence initially
-                              times: index === 1 ? [0, 0.2, 0.4, 0.7, 1] : [0, 0.3, 0.7, 1],
-                              repeat: 0
-                            }}
+                            className="relative"
+                            data-testid={`prospect-card-${index}`}
                           >
-                            <div className="flex-1">
-                              <div className="font-medium text-gray-800 dark:text-gray-200">
-                                {prospect.name}
-                              </div>
-                              <div className="text-gray-500 dark:text-gray-400 text-xs">
-                                {prospect.company}
-                              </div>
-                            </div>
+                            {/* Connection line to AI hub */}
                             <motion.div
-                              initial={{ scale: 0, opacity: 0 }}
-                              animate={{ 
-                                scale: [0, 1, 1],
-                                opacity: [0, 1, 1]
+                              className="absolute right-full top-1/2 w-8 h-0.5"
+                              style={{
+                                background: index === 1 ? 'hsl(142 71% 60%)' : 'hsl(220 10% 70%)',
+                                transformOrigin: 'left center'
                               }}
-                              transition={{ 
-                                duration: 1.5, 
-                                delay: index * 0.3 + 0.5,  // Match background color timing
-                                repeat: 0
-                              }}
+                              initial={{ scaleX: 0 }}
+                              animate={{ scaleX: 1 }}
+                              transition={{ delay: 0.5 + index * 0.2, duration: 0.4 }}
                             >
+                              {/* Pulse indicator */}
                               <motion.div
-                                animate={{ 
-                                  color: index === 1 ? [
-                                    'hsl(25 95% 53%)',  // Start orange
-                                    'hsl(25 95% 53%)',  // Stay orange
-                                    'hsl(142 71% 45%)'  // Turn green on connect
-                                  ] : 'hsl(25 95% 53%)'  // Others stay orange
+                                className="absolute -right-1 -top-1 w-2 h-2 rounded-full"
+                                style={{ backgroundColor: index === 1 ? 'hsl(142 71% 60%)' : 'hsl(25 95% 60%)' }}
+                                animate={{
+                                  scale: [1, 1.4, 1],
+                                  opacity: [0.6, 1, 0.6]
                                 }}
-                                transition={{ 
-                                  duration: index === 1 ? GREEN_D : 0,  // Smooth change for Sarah
-                                  delay: index === 1 ? LIVE_CALL_DELAY : 0,  // Match when Sarah goes green
-                                  ease: index === 1 ? GREEN_EASE : undefined,
-                                  times: index === 1 ? [0, 1] : undefined
+                                transition={{
+                                  duration: 1.8,
+                                  repeat: Infinity,
+                                  delay: index * 0.3
                                 }}
-                              >
-                                <Phone className="w-3 h-3" />
-                              </motion.div>
+                              />
+                            </motion.div>
+                            
+                            <motion.div
+                              className="flex items-center justify-between p-2 rounded-lg transition-all duration-500"
+                              style={{
+                                backgroundColor: index === 1 ? 'hsl(142 71% 95%)' : 'hsl(220 10% 98%)',
+                                borderLeft: index === 1 ? '3px solid hsl(142 71% 60%)' : '3px solid transparent'
+                              }}
+                              initial={{ opacity: 0, x: -10 }}
+                              animate={{ opacity: 1, x: 0 }}
+                              transition={{ delay: index * 0.1 + 0.3, duration: 0.4 }}
+                            >
+                              <div className="flex items-center space-x-2">
+                                <motion.div
+                                  className="w-6 h-6 rounded-full border-2 flex items-center justify-center"
+                                  style={{
+                                    borderColor: index === 1 ? 'hsl(142 71% 70%)' : 'hsl(220 10% 70%)',
+                                    backgroundColor: index === 1 ? 'hsl(142 71% 90%)' : 'hsl(220 10% 95%)'
+                                  }}
+                                >
+                                  <Users className="w-3 h-3" style={{ color: index === 1 ? 'hsl(142 71% 50%)' : 'hsl(220 10% 50%)' }} />
+                                </motion.div>
+                                
+                                <div className="text-xs">
+                                  <div className="font-medium text-gray-800 dark:text-gray-200">
+                                    {prospect.name}
+                                  </div>
+                                  <div className="text-gray-500 dark:text-gray-400">
+                                    {prospect.title}
+                                  </div>
+                                </div>
+                              </div>
+                              
+                              {/* Connected indicator */}
+                              {index === 1 && (
+                                <motion.div
+                                  className="flex items-center space-x-1 bg-green-50 dark:bg-green-900/30 px-1.5 py-0.5 rounded-full"
+                                  initial={{ opacity: 0, scale: 0.8 }}
+                                  animate={{ opacity: 1, scale: 1 }}
+                                  transition={{ delay: LIVE_CALL_DELAY, duration: 0.3, ease: "backOut" }}
+                                  data-testid="connected-indicator"
+                                >
+                                  {/* Live waveform */}
+                                  <div className="flex items-center space-x-0.5">
+                                    {[...Array(3)].map((_, i) => (
+                                      <motion.div
+                                        key={i}
+                                        className="w-0.5 bg-green-600 dark:bg-green-400 rounded-full"
+                                        style={{ height: '6px' }}
+                                        animate={{
+                                          scaleY: [1, 2, 0.5, 1.5, 1],
+                                          opacity: [0.6, 1, 0.7, 1, 0.6]
+                                        }}
+                                        transition={{
+                                          duration: 1,
+                                          repeat: Infinity,
+                                          delay: i * 0.1
+                                        }}
+                                      />
+                                    ))}
+                                  </div>
+                                  <span className="text-xs font-medium text-green-600 dark:text-green-400">Live</span>
+                                </motion.div>
+                              )}
                             </motion.div>
                           </motion.div>
                         ))}
@@ -190,9 +221,9 @@ export default function ProcessAnimation() {
                             }}
                           />
                           
-                          {/* Central AI text with phone icon */}
+                          {/* Central AI Hub */}
                           <motion.div 
-                            className="flex items-center space-x-1 z-10"
+                            className="flex flex-col items-center space-y-2 z-10"
                             animate={{ 
                               filter: [
                                 'drop-shadow(0 0 5px rgba(255,255,255,0.5))',
@@ -201,9 +232,20 @@ export default function ProcessAnimation() {
                               ]
                             }}
                             transition={{ duration: 2, repeat: Infinity }}
+                            data-testid="ai-hub"
                           >
-                            <Phone className="w-4 h-4 opacity-80" />
-                            <span className="font-bold text-3xl tracking-wider">AI</span>
+                            <motion.div
+                              className="w-16 h-16 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center shadow-lg"
+                              animate={{
+                                scale: [1, 1.05, 1]
+                              }}
+                              transition={{ duration: 2, repeat: Infinity }}
+                            >
+                              <span className="font-bold text-2xl text-white tracking-wider">AI</span>
+                            </motion.div>
+                            <div className="text-sm font-medium text-gray-600 dark:text-gray-300">
+                              Outreach Engine
+                            </div>
                           </motion.div>
                           
                           {/* Animated data streams */}
@@ -561,7 +603,7 @@ export default function ProcessAnimation() {
                         transition={{ delay: 2.4, duration: 0.4, ease: "easeOut" }}
                       >
                         <div className="flex items-center space-x-2">
-                          <Phone className="w-3 h-3 text-gray-600 dark:text-gray-400" />
+                          <Users className="w-3 h-3 text-gray-600 dark:text-gray-400" />
                           <span className="text-gray-600 dark:text-gray-400">Contact:</span>
                           {currentStep >= 4 && (
                             <motion.div
