@@ -435,7 +435,7 @@ export default function ProcessAnimation() {
                       {/* Initial Meeting text fades out */}
                       <motion.div
                         className="absolute inset-0 flex items-center justify-center"
-                        style={{ color: 'hsl(142 71% 45%)' }}
+                        style={{ color: 'hsl(25 95% 53%)' }}
                         initial={{ opacity: 1 }}
                         animate={{ opacity: 0 }}
                         transition={{ delay: 1.2, duration: 0.4 }}
