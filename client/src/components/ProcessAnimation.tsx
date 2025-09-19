@@ -551,85 +551,161 @@ export default function ProcessAnimation() {
             </div>
           )}
 
-          {/* Step 5: Opportunity Morphs to Money */}
+          {/* Step 5: Deal Closes and Sales Target Achievement */}
           {currentStep === 4 && (
             <div className="relative w-full h-full flex items-center justify-center">
-              {/* Center Stage */}
-              <div className="relative">
-                {/* CRM Opportunity pans to center, rumbles, then explodes */}
+              
+              {/* CRM Interface starts in center, shows stage update */}
+              <motion.div
+                className="relative z-10"
+                initial={{ scale: 1, opacity: 1 }}
+                animate={{ scale: [1, 1.05, 1] }}
+                transition={{ delay: 0.5, duration: 1 }}
+              >
+                {/* CRM interface showing stage update */}
                 <motion.div
-                  className="relative"
-                  initial={{ scale: 1, x: -150 }}
-                  animate={{ 
-                    scale: [1, 1.1, 1.1, 1.2, 1.2, 0],
-                    x: [-150, 0, 0, 0, 0, 0],
-                    rotate: [0, 0, 0, -2, 2, -2, 2, 0]  // Rumble effect
-                  }}
-                  transition={{ 
-                    delay: 0.5, 
-                    duration: 5,
-                    times: [0, 0.3, 0.6, 0.7, 0.8, 1], 
-                    ease: "easeInOut" 
-                  }}
+                  className="bg-white dark:bg-gray-900 border-2 rounded-lg p-4 w-80"
+                  initial={{ borderColor: 'hsl(25 95% 53%)' }}
+                  animate={{ borderColor: 'hsl(142 71% 45%)' }}
+                  transition={{ delay: 2, duration: 1 }}
                 >
-                  <Building2 className="w-24 h-24" style={{ color: 'hsl(25 95% 53%)' }} />
-                  <motion.div
-                    className="absolute -top-3 -right-3 w-8 h-8 rounded-sm flex items-center justify-center"
-                    style={{ backgroundColor: 'hsl(25 95% 53%)' }}
-                    initial={{ scale: 0 }}
-                    animate={{ scale: [0, 1, 1, 1.2, 0] }}
-                    transition={{ delay: 1, duration: 7, times: [0, 0.2, 0.6, 0.8, 1] }}
-                  >
-                    <span className="text-white text-sm font-bold">$</span>
-                  </motion.div>
-                  <motion.div
-                    className="absolute -bottom-8 left-1/2 transform -translate-x-1/2 text-lg font-bold whitespace-nowrap"
-                    style={{ color: 'hsl(25 95% 53%)' }}
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: [0, 1, 1, 1, 0] }}
-                    transition={{ delay: 1.5, duration: 6.5, times: [0, 0.3, 0.6, 0.8, 1] }}
-                  >
-                    Deal&nbsp;Closed!
-                  </motion.div>
-                </motion.div>
+                  <div className="space-y-3">
+                    <div className="font-bold text-center border-b pb-2" style={{ color: 'hsl(25 95% 53%)' }}>
+                      Sales Opportunity
+                    </div>
 
-                {/* Three dollar signs appear after opportunity disappears */}
-                <motion.div
-                  className="absolute inset-0 flex items-center justify-center"
-                  initial={{ scale: 0, opacity: 0 }}
-                  animate={{ scale: 1, opacity: 1 }}
-                  transition={{ delay: 5.5, duration: 1, type: "spring", stiffness: 150 }}
-                >
-                  <div className="flex space-x-6">
-                    {[0, 1, 2].map((index) => (
+                    <div className="space-y-2 text-sm">
+                      <div className="flex justify-between items-center p-2 rounded" style={{ backgroundColor: 'hsl(25 95% 95%)' }}>
+                        <span className="text-gray-600 dark:text-gray-400">Contact:</span>
+                        <span className="font-medium">John Smith</span>
+                      </div>
+                      
+                      <div className="flex justify-between items-center p-2 rounded" style={{ backgroundColor: 'hsl(25 95% 95%)' }}>
+                        <span className="text-gray-600 dark:text-gray-400">Value:</span>
+                        <span className="font-bold" style={{ color: 'hsl(25 95% 53%)' }}>$50,000</span>
+                      </div>
+
+                      {/* Stage field that updates */}
                       <motion.div
-                        key={index}
-                        initial={{ scale: 0, y: 50, rotate: -180 }}
-                        animate={{ scale: 1, y: 0, rotate: 0 }}
-                        transition={{ 
-                          delay: 6 + index * 0.2, 
-                          type: "spring",
-                          stiffness: 200,
-                          damping: 8
-                        }}
+                        className="flex justify-between items-center p-2 rounded relative"
+                        initial={{ backgroundColor: 'hsl(25 95% 95%)' }}
+                        animate={{ backgroundColor: 'hsl(142 71% 95%)' }}
+                        transition={{ delay: 1.5, duration: 1 }}
                       >
-                        <DollarSign className="w-20 h-20" style={{ color: 'hsl(142 71% 45%)' }} />
+                        <span className="text-gray-600 dark:text-gray-400">Stage:</span>
+                        
+                        {/* Qualified Lead fades out */}
+                        <motion.span
+                          className="font-medium absolute right-2"
+                          initial={{ opacity: 1 }}
+                          animate={{ opacity: 0 }}
+                          transition={{ delay: 1.2, duration: 0.6 }}
+                        >
+                          Qualified Lead
+                        </motion.span>
+                        
+                        {/* Closed Won fades in */}
+                        <motion.span
+                          className="font-bold absolute right-2"
+                          style={{ color: 'hsl(142 71% 45%)' }}
+                          initial={{ opacity: 0 }}
+                          animate={{ opacity: 1 }}
+                          transition={{ delay: 1.8, duration: 0.6 }}
+                        >
+                          Closed Won
+                        </motion.span>
                       </motion.div>
-                    ))}
+                    </div>
                   </div>
-                </motion.div>
 
-                {/* Revenue Generated Text */}
-                <motion.div
-                  className="absolute -bottom-16 left-1/2 transform -translate-x-1/2 text-xl font-bold whitespace-nowrap"
-                  style={{ color: 'hsl(142 71% 45%)' }}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 7, duration: 1 }}
-                >
-                  Revenue Generated!
+                  {/* Success checkmark */}
+                  <motion.div
+                    className="absolute -top-3 -right-3 w-10 h-10 rounded-full flex items-center justify-center"
+                    style={{ backgroundColor: 'hsl(142 71% 45%)' }}
+                    initial={{ scale: 0, opacity: 0 }}
+                    animate={{ scale: 1, opacity: 1 }}
+                    transition={{ delay: 2.5, type: "spring", stiffness: 200 }}
+                  >
+                    <span className="text-white font-bold">✓</span>
+                  </motion.div>
                 </motion.div>
-              </div>
+              </motion.div>
+
+              {/* CRM interface slides away to reveal chart behind */}
+              <motion.div
+                className="absolute inset-0 z-10"
+                initial={{ x: 0, opacity: 1 }}
+                animate={{ x: '100%', opacity: 0 }}
+                transition={{ delay: 3.5, duration: 1, ease: "easeInOut" }}
+              >
+                <div className="w-full h-full bg-white dark:bg-gray-900" />
+              </motion.div>
+
+              {/* Sales Performance Chart revealed behind */}
+              <motion.div
+                className="absolute inset-0 flex items-center justify-center"
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ delay: 4, duration: 1, ease: "easeOut" }}
+              >
+                <div className="bg-white dark:bg-gray-900 rounded-lg border-2 p-6 w-96" style={{ borderColor: 'hsl(142 71% 45%)' }}>
+                  <div className="text-center mb-6">
+                    <h3 className="text-lg font-bold" style={{ color: 'hsl(142 71% 45%)' }}>Sales Performance</h3>
+                    <p className="text-sm text-gray-600 dark:text-gray-400">Monthly Target Achievement</p>
+                  </div>
+
+                  {/* Progress bar showing target exceeded */}
+                  <div className="space-y-4">
+                    <div className="flex justify-between text-sm">
+                      <span className="text-gray-600 dark:text-gray-400">Target: $200,000</span>
+                      <span className="font-bold" style={{ color: 'hsl(142 71% 45%)' }}>$250,000</span>
+                    </div>
+
+                    {/* Animated progress bar */}
+                    <div className="relative">
+                      <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-8">
+                        {/* Target line */}
+                        <div className="absolute top-0 right-1/5 w-1 h-8 bg-gray-400 rounded-sm" />
+                        <div className="absolute top-10 right-1/5 text-xs text-gray-500 transform -translate-x-1/2">Target</div>
+                        
+                        {/* Progress fill animation */}
+                        <motion.div
+                          className="h-8 rounded-full flex items-center justify-end pr-2"
+                          style={{ background: 'linear-gradient(90deg, hsl(25 95% 53%), hsl(142 71% 45%))' }}
+                          initial={{ width: '60%' }}
+                          animate={{ width: '125%' }}
+                          transition={{ delay: 4.5, duration: 2, ease: "easeOut" }}
+                        >
+                          <motion.span
+                            className="text-white font-bold text-sm"
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            transition={{ delay: 5.5 }}
+                          >
+                            125%
+                          </motion.span>
+                        </motion.div>
+                      </div>
+                    </div>
+
+                    {/* Achievement badge */}
+                    <motion.div
+                      className="text-center py-3 px-4 rounded-lg"
+                      style={{ backgroundColor: 'hsl(142 71% 95%)' }}
+                      initial={{ scale: 0, opacity: 0 }}
+                      animate={{ scale: 1, opacity: 1 }}
+                      transition={{ delay: 6, type: "spring", stiffness: 200 }}
+                    >
+                      <div className="font-bold" style={{ color: 'hsl(142 71% 45%)' }}>
+                        🎯 Target Exceeded!
+                      </div>
+                      <div className="text-sm text-gray-600 dark:text-gray-400">
+                        +$50,000 above quota
+                      </div>
+                    </motion.div>
+                  </div>
+                </div>
+              </motion.div>
             </div>
           )}
 
