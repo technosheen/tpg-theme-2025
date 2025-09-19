@@ -5,6 +5,7 @@ import { Phone, Users, Calendar, Building2, DollarSign, Mic, MousePointerClick }
 export default function ProcessAnimation() {
   const [currentStep, setCurrentStep] = useState(0);
   const [stageText, setStageText] = useState("Qualified Lead");
+  const [activeCalls, setActiveCalls] = useState(0);
   const totalSteps = 5;
 
   const BOUNCE_S = 4.8;
@@ -24,6 +25,26 @@ export default function ProcessAnimation() {
   useEffect(() => {
     if (currentStep === 3) {
       setStageText("Qualified Lead");
+    }
+  }, [currentStep]);
+
+  // Handle active calls counter for step 1
+  useEffect(() => {
+    if (currentStep === 0) {
+      setActiveCalls(0);
+      
+      // Increment counter as each call starts (every 400ms)
+      const timeouts: NodeJS.Timeout[] = [];
+      for (let i = 0; i < 5; i++) {
+        const timeout = setTimeout(() => {
+          setActiveCalls(i + 1);
+        }, i * 400 + 800); // Start after initial 800ms delay when calls begin
+        timeouts.push(timeout);
+      }
+
+      return () => {
+        timeouts.forEach(timeout => clearTimeout(timeout));
+      };
     }
   }, [currentStep]);
 
@@ -215,15 +236,23 @@ export default function ProcessAnimation() {
                           animate={{ opacity: 1 }}
                           transition={{ delay: 0.8 }}
                         >
-                          {/* Initial "5 Active Calls" text */}
+                          {/* Dynamic Active Calls counter */}
                           <motion.div
                             className="absolute inset-0 flex items-center justify-center"
                             initial={{ opacity: 1 }}
-                            animate={{ opacity: [0.7, 1, 0.7, 1, 0] }}
+                            animate={{ opacity: activeCalls > 0 ? [0.7, 1, 0.7, 1, 0] : 0 }}
                             transition={{ duration: 4, times: [0, 0.3, 0.6, 0.8, 1] }}
                           >
                             <div className="bg-blue-50 dark:bg-blue-900/30 px-2 py-1 rounded-full">
-                              <span className="text-xs font-medium text-blue-600 dark:text-blue-400">5 Active Calls</span>
+                              <motion.span 
+                                className="text-xs font-medium text-blue-600 dark:text-blue-400"
+                                key={activeCalls}
+                                initial={{ scale: 0.8 }}
+                                animate={{ scale: 1 }}
+                                transition={{ type: "spring", stiffness: 200, damping: 10 }}
+                              >
+                                {activeCalls > 0 ? `${activeCalls} Active Call${activeCalls > 1 ? 's' : ''}` : ''}
+                              </motion.span>
                             </div>
                           </motion.div>
                           
