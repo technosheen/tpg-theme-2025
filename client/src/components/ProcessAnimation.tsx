@@ -561,13 +561,14 @@ export default function ProcessAnimation() {
                       >
                         <div className="flex items-center space-x-2">
                           <motion.div
+                            initial={{ color: 'hsl(25 95% 53%)' }}
                             animate={{
                               color: ['hsl(25 95% 53%)', 'hsl(25 95% 53%)', 'hsl(142 71% 45%)']
                             }}
                             transition={{ 
-                              delay: GREEN_T, 
-                              duration: GREEN_D, 
-                              ease: GREEN_EASE 
+                              delay: 2.4, 
+                              duration: 1,
+                              color: { delay: GREEN_T, duration: GREEN_D, ease: GREEN_EASE }
                             }}
                           >
                             <Phone className="w-3 h-3" />
