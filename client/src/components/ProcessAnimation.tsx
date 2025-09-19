@@ -596,9 +596,9 @@ export default function ProcessAnimation() {
                   }}
                   transition={{ 
                     borderColor: { duration: 0.3 },
-                    boxShadow: { duration: 1.5, delay: stageText === 'Closed Won' ? 0.2 : 0 },
-                    scale: { delay: stageText === 'Closed Won' ? 0.4 : 0, duration: 0.6, ease: "easeOut" },
-                    y: { delay: stageText === 'Closed Won' ? 0.4 : 0, duration: 0.6, ease: "easeOut" }
+                    boxShadow: { duration: 1.5, delay: stageText === 'Closed Won' ? 0.1 : 0 },
+                    scale: { delay: 0, duration: 0.6, ease: "easeOut" },
+                    y: { delay: 0, duration: 0.6, ease: "easeOut" }
                   }}
                 >
                   {/* Simple Salesforce Opportunity Header */}
