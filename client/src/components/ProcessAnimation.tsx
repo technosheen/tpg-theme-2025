@@ -206,7 +206,7 @@ export default function ProcessAnimation() {
                   transition={{ delay: 1, duration: 0.5 }}
                 >
                   <div className="max-w-xs px-3 py-2 rounded-lg text-sm bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700" style={{ backgroundColor: 'hsl(142 71% 95%)', color: 'hsl(142 71% 25%)' }}>
-                    Hi Sarah! I help cybersecurity companies scale revenue. How's your current sales process?
+                    Hi Sarah! We help cybersecurity companies scale. How's sales going?
                   </div>
                 </motion.div>
 
@@ -218,7 +218,7 @@ export default function ProcessAnimation() {
                   transition={{ delay: 2.5, duration: 0.5 }}
                 >
                   <div className="max-w-xs px-3 py-2 rounded-lg text-sm bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700" style={{ backgroundColor: 'hsl(220 100% 95%)', color: 'hsl(220 100% 25%)' }}>
-                    Cybersecurity is competitive. We're struggling to reach CISOs and security directors.
+                    Struggling to reach CISOs and security directors.
                   </div>
                 </motion.div>
 
@@ -230,7 +230,7 @@ export default function ProcessAnimation() {
                   transition={{ delay: 4, duration: 0.5 }}
                 >
                   <div className="max-w-xs px-3 py-2 rounded-lg text-sm bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700" style={{ backgroundColor: 'hsl(142 71% 95%)', color: 'hsl(142 71% 25%)' }}>
-                    Perfect! We 3x cybersecurity demo bookings by reaching the right decision makers. Free for a quick demo next week?
+                    We 3x demo bookings. Quick demo next week?
                   </div>
                 </motion.div>
               </div>
