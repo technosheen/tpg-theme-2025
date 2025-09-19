@@ -5,6 +5,8 @@ import { Phone, Users, Calendar, Building2, DollarSign, Mic, MousePointerClick }
 export default function ProcessAnimation() {
   const [currentStep, setCurrentStep] = useState(0);
   const [stageText, setStageText] = useState("Qualified Lead");
+  const [dateLabel, setDateLabel] = useState("Meeting Date:");
+  const [dateValue, setDateValue] = useState("Oct 15, 2025");
   const totalSteps = 5;
 
   const BOUNCE_S = 3.1;
@@ -34,14 +36,26 @@ export default function ProcessAnimation() {
   // Reset stage text when entering step 3, then transition to Closed Won at bounce
   useEffect(() => {
     if (currentStep === 3) {
+      // Reset initial values for meeting
       setStageText("Qualified Lead");
+      setDateLabel("Meeting Date:");
+      setDateValue("Oct 15, 2025");
+      
+      // Transform date during meeting to opportunity transition
+      const dateTimeout = setTimeout(() => {
+        setDateLabel("Close Date:");
+        setDateValue("Nov 15, 2025");
+      }, 500); // Change date when title changes
       
       // Switch to "Closed Won" right when green transition starts
-      const timeout = setTimeout(() => {
+      const stageTimeout = setTimeout(() => {
         setStageText("Closed Won");
       }, GREEN_START * 1000); // Exactly when green transition starts
       
-      return () => clearTimeout(timeout);
+      return () => {
+        clearTimeout(dateTimeout);
+        clearTimeout(stageTimeout);
+      };
     }
   }, [currentStep]);
 
@@ -647,47 +661,33 @@ export default function ProcessAnimation() {
                           backgroundColor: { delay: GREEN_START, duration: GREEN_DURATION, ease: GREEN_EASING }
                         }}
                       >
-                        {/* Date label that transforms */}
-                        <div className="text-gray-600 dark:text-gray-400 relative">
-                          {/* Meeting Date text fades out */}
+                        {/* Date label with smooth transitions */}
+                        <AnimatePresence mode="wait">
                           <motion.span
-                            initial={{ opacity: 1 }}
-                            animate={{ opacity: 0 }}
-                            transition={{ delay: 0.4, duration: 0.15 }}
-                          >
-                            Meeting Date:
-                          </motion.span>
-                          {/* Close Date text fades in */}
-                          <motion.span
-                            className="absolute left-0"
+                            key={dateLabel}
+                            className="text-gray-600 dark:text-gray-400"
                             initial={{ opacity: 0 }}
                             animate={{ opacity: 1 }}
-                            transition={{ delay: 0.6, duration: 0.2 }}
+                            exit={{ opacity: 0 }}
+                            transition={{ duration: 0.15, ease: "easeInOut" }}
                           >
-                            Close Date:
+                            {dateLabel}
                           </motion.span>
-                        </div>
+                        </AnimatePresence>
                         
-                        {/* Date value that transforms */}
-                        <div className="font-medium relative">
-                          {/* Oct 15 fades out */}
+                        {/* Date value with smooth transitions */}
+                        <AnimatePresence mode="wait">
                           <motion.span
-                            initial={{ opacity: 1 }}
-                            animate={{ opacity: 0 }}
-                            transition={{ delay: 0.4, duration: 0.15 }}
-                          >
-                            Oct 15, 2025
-                          </motion.span>
-                          {/* Nov 15 fades in */}
-                          <motion.span
-                            className="absolute right-0"
+                            key={dateValue}
+                            className="font-medium"
                             initial={{ opacity: 0 }}
                             animate={{ opacity: 1 }}
-                            transition={{ delay: 0.6, duration: 0.2 }}
+                            exit={{ opacity: 0 }}
+                            transition={{ duration: 0.15, ease: "easeInOut" }}
                           >
-                            Nov 15, 2025
+                            {dateValue}
                           </motion.span>
-                        </div>
+                        </AnimatePresence>
                       </motion.div>
 
 
