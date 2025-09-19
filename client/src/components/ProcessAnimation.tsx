@@ -573,8 +573,8 @@ export default function ProcessAnimation() {
                     borderColor: ['hsl(25 95% 53%)', 'hsl(25 95% 53%)', 'hsl(142 71% 45%)']
                   }}
                   transition={{ 
-                    delay: 0.8,
-                    duration: 0.8,
+                    delay: 0.3,
+                    duration: 0.5,
                     ease: [0.25, 0.46, 0.45, 0.94],
                     borderColor: { delay: GREEN_START, duration: GREEN_DURATION, ease: GREEN_EASING }
                   }}
@@ -584,7 +584,7 @@ export default function ProcessAnimation() {
                     className="space-y-3"
                     initial={{ opacity: 1 }}
                     animate={{ opacity: [1, 0.8, 1] }}
-                    transition={{ delay: 1.5, duration: 1.5 }}
+                    transition={{ delay: 0.8, duration: 1.0 }}
                   >
                     {/* Meeting title transforms to opportunity name */}
                     <div className="font-bold text-center border-b pb-2 relative h-8">
@@ -594,7 +594,7 @@ export default function ProcessAnimation() {
                         style={{ color: 'hsl(25 95% 53%)' }}
                         initial={{ opacity: 1 }}
                         animate={{ opacity: 0 }}
-                        transition={{ delay: 0.6, duration: 0.2 }}
+                        transition={{ delay: 0.4, duration: 0.15 }}
                       >
                         Initial Meeting
                       </motion.div>
@@ -608,7 +608,7 @@ export default function ProcessAnimation() {
                           color: ['hsl(25 95% 53%)', 'hsl(25 95% 53%)', 'hsl(142 71% 45%)']
                         }}
                         transition={{ 
-                          opacity: { delay: 0.9, duration: 0.3 },
+                          opacity: { delay: 0.6, duration: 0.2 },
                           color: { delay: GREEN_START, duration: GREEN_DURATION, ease: GREEN_EASING }
                         }}
                       >
@@ -624,8 +624,8 @@ export default function ProcessAnimation() {
                         initial={{ backgroundColor: 'hsl(25 95% 95%)' }}
                         animate={{ backgroundColor: ['hsl(25 95% 95%)', 'hsl(25 95% 95%)', 'hsl(142 71% 95%)'] }}
                         transition={{ 
-                          delay: 1.0, 
-                          duration: 1,
+                          delay: 0.8, 
+                          duration: 0.6,
                           backgroundColor: { delay: GREEN_START, duration: GREEN_DURATION, ease: GREEN_EASING }
                         }}
                       >
@@ -642,8 +642,8 @@ export default function ProcessAnimation() {
                         initial={{ backgroundColor: 'hsl(25 95% 95%)' }}
                         animate={{ backgroundColor: ['hsl(25 95% 95%)', 'hsl(25 95% 95%)', 'hsl(142 71% 95%)'] }}
                         transition={{ 
-                          delay: 1.2, 
-                          duration: 1,
+                          delay: 1.0, 
+                          duration: 0.6,
                           backgroundColor: { delay: GREEN_START, duration: GREEN_DURATION, ease: GREEN_EASING }
                         }}
                       >
@@ -668,9 +668,9 @@ export default function ProcessAnimation() {
                           backgroundColor: ['hsl(25 95% 95%)', 'hsl(25 95% 95%)', 'hsl(142 71% 95%)']
                         }}
                         transition={{ 
-                          opacity: { delay: 2.2, duration: 0.4, ease: "easeOut" },
-                          y: { delay: 2.2, duration: 0.4, ease: "easeOut" },
-                          scale: { delay: 2.2, duration: 0.4, ease: "easeOut" },
+                          opacity: { delay: 1.2, duration: 0.3, ease: "easeOut" },
+                          y: { delay: 1.2, duration: 0.3, ease: "easeOut" },
+                          scale: { delay: 1.2, duration: 0.3, ease: "easeOut" },
                           backgroundColor: { delay: GREEN_START, duration: GREEN_DURATION, ease: GREEN_EASING }
                         }}
                       >
@@ -694,7 +694,7 @@ export default function ProcessAnimation() {
                           backgroundColor: ['hsl(25 95% 95%)', 'hsl(25 95% 95%)', 'hsl(142 71% 95%)']
                         }}
                         transition={{ 
-                          opacity: { delay: 2.0, duration: 0.4, ease: "easeOut" },
+                          opacity: { delay: 1.4, duration: 0.3, ease: "easeOut" },
                           y: { delay: BOUNCE_S, duration: 0.7, ease: [0.22, 0.61, 0.36, 1] },
                           scale: { delay: BOUNCE_S, duration: 0.7, ease: [0.22, 0.61, 0.36, 1] },
                           backgroundColor: { delay: GREEN_START, duration: GREEN_DURATION, ease: GREEN_EASING }
