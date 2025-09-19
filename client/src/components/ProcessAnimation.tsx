@@ -531,35 +531,39 @@ export default function ProcessAnimation() {
                         initial={{ opacity: 0, y: 8, scale: 0.95 }}
                         animate={{ 
                           opacity: 1, 
-                          y: [0, 0, -2, 0], 
-                          scale: [1, 1, 0.97, 1],
+                          y: [0, 0, -4, 0], 
+                          scale: [1, 1, 0.94, 1.03, 1],
                           backgroundColor: ['hsl(25 95% 95%)', 'hsl(25 95% 95%)', 'hsl(142 71% 95%)']
                         }}
                         transition={{ 
                           opacity: { delay: 2.0, duration: 0.4, ease: "easeOut" },
-                          y: { delay: BOUNCE_S, duration: 0.38, ease: [0.22, 0.61, 0.36, 1] },
-                          scale: { delay: BOUNCE_S, duration: 0.38, ease: [0.22, 0.61, 0.36, 1] },
-                          backgroundColor: { delay: BOUNCE_S + 0.04, duration: 0.16, ease: "easeOut" }
-                        }}
-                        onAnimationStart={(definition) => {
-                          // Only change text when the bounce animation starts (y or scale)
-                          if (definition === "y" || definition === "scale") {
-                            setStageText("Closed Won");
-                          }
+                          y: { delay: BOUNCE_S, duration: 0.5, ease: [0.22, 0.61, 0.36, 1] },
+                          scale: { delay: BOUNCE_S, duration: 0.5, ease: [0.22, 0.61, 0.36, 1] },
+                          backgroundColor: { delay: BOUNCE_S, duration: 0.1, ease: "easeOut" }
                         }}
                       >
                         <span className="text-gray-600 dark:text-gray-400">Stage:</span>
                         
                         
-                        {/* Stage text controlled by state */}
+                        {/* Qualified Lead disappears at bounce time */}
                         <motion.span
-                          className={`absolute right-2 ${stageText === "Closed Won" ? "font-bold" : "font-medium"}`}
-                          style={{ color: stageText === "Closed Won" ? 'hsl(142 71% 45%)' : 'inherit' }}
+                          className="font-medium absolute right-2"
+                          initial={{ opacity: 0 }}
+                          animate={{ opacity: [0, 1, 1, 0] }}
+                          transition={{ delay: 2.4, duration: 2.4, times: [0, 0.2, 0.999, 1] }}
+                        >
+                          Qualified Lead
+                        </motion.span>
+                        
+                        {/* Closed Won appears at bounce time */}
+                        <motion.span
+                          className="font-bold absolute right-2"
+                          style={{ color: 'hsl(142 71% 45%)' }}
                           initial={{ opacity: 0 }}
                           animate={{ opacity: 1 }}
-                          transition={{ delay: 2.4, duration: 0.1 }}
+                          transition={{ delay: BOUNCE_S, duration: 0.1 }}
                         >
-                          {stageText}
+                          Closed Won
                         </motion.span>
                       </motion.div>
                     </div>
