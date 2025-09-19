@@ -550,20 +550,27 @@ export default function ProcessAnimation() {
 
                       <motion.div
                         className="flex justify-between items-center p-2 rounded"
-                        initial={{ backgroundColor: 'hsl(25 95% 95%)', color: 'hsl(25 95% 53%)' }}
-                        animate={{ 
-                          backgroundColor: ['hsl(25 95% 95%)', 'hsl(25 95% 95%)', 'hsl(142 71% 95%)'],
-                          color: ['hsl(25 95% 53%)', 'hsl(25 95% 53%)', 'hsl(142 71% 45%)']
-                        }}
+                        initial={{ backgroundColor: 'hsl(25 95% 95%)' }}
+                        animate={{ backgroundColor: ['hsl(25 95% 95%)', 'hsl(25 95% 95%)', 'hsl(142 71% 95%)'] }}
                         transition={{ 
                           delay: 2.4, 
                           duration: 1,
-                          backgroundColor: { delay: getGreenDelay(3), duration: GREEN_D, ease: GREEN_EASE },
-                          color: { delay: getGreenDelay(3), duration: GREEN_D, ease: GREEN_EASE }
+                          backgroundColor: { delay: getGreenDelay(3), duration: GREEN_D, ease: GREEN_EASE }
                         }}
                       >
                         <div className="flex items-center space-x-2">
-                          <Phone className="w-3 h-3" />
+                          <motion.div
+                            animate={{
+                              color: ['hsl(25 95% 53%)', 'hsl(25 95% 53%)', 'hsl(142 71% 45%)']
+                            }}
+                            transition={{ 
+                              delay: getGreenDelay(3), 
+                              duration: GREEN_D, 
+                              ease: GREEN_EASE 
+                            }}
+                          >
+                            <Phone className="w-3 h-3" />
+                          </motion.div>
                           <span className="text-gray-600 dark:text-gray-400">Contact:</span>
                         </div>
                         <span className="font-medium">Sarah Johnson</span>
