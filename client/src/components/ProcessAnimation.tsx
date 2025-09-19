@@ -336,7 +336,7 @@ export default function ProcessAnimation() {
                   style={{ backgroundColor: 'hsl(142 71% 45%)' }}
                   initial={{ scale: 0, opacity: 0 }}
                   animate={{ scale: 1, opacity: 1 }}
-                  transition={{ delay: 3.5, type: "spring", stiffness: 200 }}
+                  transition={{ delay: 2.0, type: "spring", stiffness: 400, damping: 20 }}
                 >
                   <span className="text-white font-bold text-sm">✓</span>
                 </motion.div>
@@ -489,7 +489,7 @@ export default function ProcessAnimation() {
                           className="font-medium absolute right-2"
                           initial={{ opacity: 0 }}
                           animate={{ opacity: [0, 1, 1, 0] }}
-                          transition={{ delay: 2.4, duration: 2.5, times: [0, 0.2, 0.7, 1] }}
+                          transition={{ delay: 2.4, duration: 2.0, times: [0, 0.2, 0.6, 1] }}
                         >
                           Qualified Lead
                         </motion.span>
@@ -500,7 +500,7 @@ export default function ProcessAnimation() {
                           style={{ color: 'hsl(142 71% 45%)' }}
                           initial={{ opacity: 0 }}
                           animate={{ opacity: 1 }}
-                          transition={{ delay: 4.9, duration: 0.8 }}
+                          transition={{ delay: 4.2, duration: 0.6 }}
                         >
                           Closed Won
                         </motion.span>
@@ -522,8 +522,8 @@ export default function ProcessAnimation() {
                       backgroundColor: ['hsl(25 95% 53%)', 'hsl(25 95% 53%)', 'hsl(142 71% 45%)']
                     }}
                     transition={{ 
-                      scale: { delay: 1.8, type: "spring", stiffness: 600, damping: 15 },
-                      opacity: { delay: 1.8, type: "spring", stiffness: 600, damping: 15 },
+                      scale: { delay: 1.4, type: "spring", stiffness: 800, damping: 12 },
+                      opacity: { delay: 1.4, type: "spring", stiffness: 800, damping: 12 },
                       backgroundColor: { delay: 5.2, duration: 1.0 }
                     }}
                   >
