@@ -7,24 +7,27 @@ export default function HeroSection() {
       <div className="max-w-6xl mx-auto">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           <div className="space-y-8">
-            <div className="space-y-4">
-              <h1 className="lg:text-6xl font-semibold text-[55px] text-[#000000]" data-testid="text-hero-headline">
-                We Help Companies Build <span style={{ color: 'hsl(25 95% 53%)' }}>Predictable Pipeline</span>
+            <div className="space-y-6">
+              <h1 className="font-semibold text-[#000000] leading-tight" data-testid="text-hero-headline">
+                <div className="text-4xl lg:text-5xl">We Help Companies Build</div>
+                <div className="text-6xl lg:text-7xl mt-2" style={{ color: 'hsl(25 95% 53%)' }}>Predictable Pipeline</div>
               </h1>
               <p className="text-lg text-muted-foreground leading-relaxed" data-testid="text-hero-subhead">We partner AI, deep expertise, and proven sales execution to generate predictable pipeline for over 125 growth-minded clients.</p>
-            </div>
-            <div className="flex flex-col sm:flex-row gap-4">
-              <Button size="lg" data-testid="button-talk-to-tpg-hero">
-                Talk to TPG
-              </Button>
-              <Button variant="outline" size="lg" data-testid="button-see-how-it-works">
-                See How It Works
-              </Button>
             </div>
           </div>
           <div className="relative">
             <ProcessAnimation />
           </div>
+        </div>
+        
+        {/* Centered CTAs under the hero section */}
+        <div className="mt-12 flex flex-col sm:flex-row gap-4 justify-center">
+          <Button size="lg" data-testid="button-talk-to-tpg-hero">
+            Talk to TPG
+          </Button>
+          <Button variant="outline" size="lg" data-testid="button-see-how-it-works">
+            See How It Works
+          </Button>
         </div>
       </div>
     </section>
