@@ -435,7 +435,7 @@ export default function ProcessAnimation() {
                     delay: 0.8,
                     duration: 0.8,
                     ease: [0.25, 0.46, 0.45, 0.94],
-                    borderColor: { delay: 4.8, duration: 0.1, times: [0, 0.7, 1] }
+                    borderColor: { delay: 4.8, duration: 0.05, times: [0, 0.7, 1] }
                   }}
                 >
                   {/* Meeting details that expand into opportunity fields */}
@@ -468,7 +468,7 @@ export default function ProcessAnimation() {
                         }}
                         transition={{ 
                           opacity: { delay: 1.8, duration: 0.6 },
-                          color: { delay: 4.8, duration: 0.1, times: [0, 0.7, 1] }
+                          color: { delay: 4.8, duration: 0.05, times: [0, 0.7, 1] }
                         }}
                       >
                         Sales Opportunity
@@ -525,7 +525,7 @@ export default function ProcessAnimation() {
                           opacity: { delay: 2.0, duration: 0.4, ease: "easeOut" },
                           y: { delay: 4.8, duration: 0.25, times: [0, 0.15, 0.45, 0.75, 1] },
                           scale: { delay: 4.8, duration: 0.25, times: [0, 0.15, 0.45, 0.75, 1] },
-                          backgroundColor: { delay: 4.8, duration: 0.1 }
+                          backgroundColor: { delay: 4.8, duration: 0.05 }
                         }}
                       >
                         <span className="text-gray-600 dark:text-gray-400">Stage:</span>
@@ -541,13 +541,13 @@ export default function ProcessAnimation() {
                           Qualified Lead
                         </motion.span>
                         
-                        {/* Closed Won pops in with click animation */}
+                        {/* Closed Won appears instantly with click */}
                         <motion.span
                           className="font-bold absolute right-2"
                           style={{ color: 'hsl(142 71% 45%)' }}
-                          initial={{ opacity: 0, scale: 0.96 }}
-                          animate={{ opacity: 1, scale: [0.96, 1.05, 1] }}
-                          transition={{ delay: 4.8, duration: 0.18, times: [0, 0.6, 1] }}
+                          initial={{ opacity: 0, scale: 1 }}
+                          animate={{ opacity: 1, scale: 1 }}
+                          transition={{ delay: 4.8, duration: 0.05 }}
                         >
                           Closed Won
                         </motion.span>
@@ -574,21 +574,21 @@ export default function ProcessAnimation() {
                       backgroundColor: { delay: 5.2, duration: 1.0 }
                     }}
                   >
-                    {/* Building icon fades out */}
+                    {/* Building icon disappears instantly */}
                     <motion.div
                       initial={{ opacity: 1 }}
                       animate={{ opacity: 0 }}
-                      transition={{ delay: 4.8, duration: 0.1 }}
+                      transition={{ delay: 4.8, duration: 0.05 }}
                     >
                       <Building2 className="w-6 h-6 text-white" />
                     </motion.div>
                     
-                    {/* Success checkmark snaps in with closed won */}
+                    {/* Success checkmark appears instantly with closed won */}
                     <motion.div
                       className="absolute"
                       initial={{ opacity: 0 }}
                       animate={{ opacity: 1 }}
-                      transition={{ delay: 4.8, duration: 0.1 }}
+                      transition={{ delay: 4.8, duration: 0.05 }}
                     >
                       <span className="text-white font-bold">✓</span>
                     </motion.div>
