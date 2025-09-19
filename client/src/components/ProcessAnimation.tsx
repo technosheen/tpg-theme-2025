@@ -554,7 +554,14 @@ export default function ProcessAnimation() {
                         }}
                       >
                         <span className="text-gray-600 dark:text-gray-400">Value:</span>
-                        <span className="font-bold" style={{ color: 'hsl(25 95% 53%)' }}>$50,000</span>
+                        <motion.span 
+                          className="font-bold"
+                          initial={{ color: 'hsl(25 95% 53%)' }}
+                          animate={{ color: ['hsl(25 95% 53%)', 'hsl(25 95% 53%)', 'hsl(142 71% 45%)'] }}
+                          transition={{ delay: BOUNCE_S, duration: 0.1, ease: "easeOut" }}
+                        >
+                          $50,000
+                        </motion.span>
                       </motion.div>
 
                       {/* Stage field that starts as Qualified Lead, then transitions to Closed Won */}
