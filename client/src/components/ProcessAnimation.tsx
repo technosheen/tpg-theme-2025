@@ -474,7 +474,7 @@ export default function ProcessAnimation() {
                       transition={{ delay: 0.4, duration: 0.4 }}
                     >
                       <div className="w-12 text-xs text-gray-500 dark:text-gray-400">10am</div>
-                      <div className="flex-1 rounded text-white text-xs px-2 py-1 font-medium" style={{ backgroundColor: 'hsl(25 95% 53%)' }}>
+                      <div className="flex-1 rounded text-white text-xs px-2 py-1 font-medium" style={{ backgroundColor: 'hsl(142 71% 45%)' }}>
                         Busy
                       </div>
                     </motion.div>
@@ -487,7 +487,7 @@ export default function ProcessAnimation() {
                       transition={{ delay: 0.5, duration: 0.4 }}
                     >
                       <div className="w-12 text-xs text-gray-500 dark:text-gray-400">11am</div>
-                      <div className="flex-1 rounded text-white text-xs px-2 py-1 font-medium" style={{ backgroundColor: 'hsl(25 95% 53%)' }}>
+                      <div className="flex-1 rounded text-white text-xs px-2 py-1 font-medium" style={{ backgroundColor: 'hsl(142 71% 45%)' }}>
                         Busy
                       </div>
                     </motion.div>
@@ -503,7 +503,7 @@ export default function ProcessAnimation() {
                       <motion.div
                         className="flex-1 rounded text-white text-xs px-2 py-1 font-medium relative overflow-hidden"
                         initial={{ backgroundColor: 'hsl(0 0% 100% / 0)', border: '1px dashed #d1d5db' }}
-                        animate={{ backgroundColor: 'hsl(142 71% 45%)' }}
+                        animate={{ backgroundColor: 'hsl(25 95% 53%)' }}
                         transition={{ delay: 1.2, duration: 0.8, ease: "easeOut" }}
                       >
                         <motion.span
@@ -892,7 +892,7 @@ export default function ProcessAnimation() {
             key={index}
             className="w-2 h-2 rounded-full"
             style={{
-              backgroundColor: index === currentStep ? 'hsl(220 100% 50%)' : 'hsl(220 8% 60%)'
+              backgroundColor: index === currentStep ? 'hsl(25 95% 53%)' : 'hsl(220 8% 60%)'
             }}
             animate={{
               scale: index === currentStep ? 1.5 : 1,
