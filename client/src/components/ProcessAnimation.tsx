@@ -50,7 +50,7 @@ export default function ProcessAnimation() {
       // Switch to "Closed Won" right after bounce, before green transition
       const stageTimeout = setTimeout(() => {
         setStageText("Closed Won");
-      }, (BOUNCE_S + 0.1) * 1000); // Right after bounce completes
+      }, (BOUNCE_S + 0.3) * 1000); // Clear delay after bounce completes
       
       return () => {
         clearTimeout(dateTimeout);
