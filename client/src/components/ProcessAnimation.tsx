@@ -265,9 +265,9 @@ export default function ProcessAnimation() {
                           }}
                           animate={{ 
                             boxShadow: [
-                              '0 0 0 0 hsla(220, 100%, 50%, 0.3)',
-                              '0 0 0 20px hsla(220, 100%, 50%, 0)',
-                              '0 0 0 0 hsla(220, 100%, 50%, 0)'
+                              '0 0 0 0 hsla(25, 95%, 53%, 0.3)',
+                              '0 0 0 20px hsla(25, 95%, 53%, 0)',
+                              '0 0 0 0 hsla(25, 95%, 53%, 0)'
                             ]
                           }}
                           transition={{ duration: 3, repeat: Infinity, ease: "easeOut" }}
@@ -289,7 +289,8 @@ export default function ProcessAnimation() {
                           
                           {/* Central AI Circle - properly centered */}
                           <motion.div 
-                            className="w-12 h-12 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center shadow-lg z-10"
+                            className="w-12 h-12 rounded-full flex items-center justify-center shadow-lg z-10"
+                            style={{ background: 'linear-gradient(to bottom right, hsl(25 95% 53%), hsl(30 85% 45%))' }}
                             animate={{
                               scale: [1, 1.05, 1],
                               filter: [
