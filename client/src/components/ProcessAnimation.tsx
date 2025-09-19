@@ -86,47 +86,103 @@ export default function ProcessAnimation() {
             </div>
           )}
 
-          {/* Step 2: Connection Made */}
+          {/* Step 2: Human Conversation Flow */}
           {currentStep === 1 && (
             <div className="relative w-full h-full flex items-center justify-center">
-              <motion.div
-                className="relative"
-                initial={{ scale: 0, rotate: -180 }}
-                animate={{ scale: 1, rotate: 0 }}
-                transition={{ type: "spring", stiffness: 150, damping: 12 }}
-              >
-                <div className="w-24 h-24 rounded-full flex items-center justify-center border-4" 
-                     style={{ 
-                       backgroundColor: 'hsl(142 71% 95%)', 
-                       borderColor: 'hsl(142 71% 45%)'
-                     }}>
-                  <Users className="w-12 h-12" style={{ color: 'hsl(142 71% 45%)' }} />
-                </div>
+              <div className="flex items-center space-x-12">
+                {/* Seller (xDR) */}
                 <motion.div
-                  className="absolute -top-3 -right-3 w-8 h-8 rounded-full flex items-center justify-center"
-                  style={{ backgroundColor: 'hsl(142 71% 45%)' }}
-                  initial={{ scale: 0 }}
-                  animate={{ scale: 1 }}
-                  transition={{ delay: 0.5, type: "spring", stiffness: 300 }}
+                  className="relative"
+                  initial={{ scale: 0, x: -50 }}
+                  animate={{ scale: 1, x: 0 }}
+                  transition={{ type: "spring", stiffness: 150, damping: 12 }}
                 >
-                  <span className="text-white font-bold">✓</span>
-                </motion.div>
-                {/* Success particles */}
-                {[...Array(8)].map((_, index) => (
+                  <div className="w-20 h-20 rounded-full flex items-center justify-center border-4" 
+                       style={{ 
+                         backgroundColor: 'hsl(142 71% 95%)', 
+                         borderColor: 'hsl(142 71% 45%)'
+                       }}>
+                    <Users className="w-10 h-10" style={{ color: 'hsl(142 71% 45%)' }} />
+                  </div>
                   <motion.div
-                    key={index}
-                    className="absolute w-3 h-3 rounded-full"
-                    style={{ backgroundColor: 'hsl(142 71% 45%)' }}
-                    initial={{ scale: 0, x: 0, y: 0 }}
-                    animate={{ 
-                      scale: [0, 1, 0],
-                      x: Math.cos(index * 45 * Math.PI / 180) * 40,
-                      y: Math.sin(index * 45 * Math.PI / 180) * 40
-                    }}
-                    transition={{ delay: 0.8, duration: 1 }}
-                  />
-                ))}
-              </motion.div>
+                    className="absolute -bottom-2 left-1/2 transform -translate-x-1/2 text-xs font-medium"
+                    style={{ color: 'hsl(142 71% 45%)' }}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ delay: 0.5 }}
+                  >
+                    xDR
+                  </motion.div>
+                </motion.div>
+
+                {/* Conversation Flow Lines */}
+                <div className="relative flex-1 max-w-32">
+                  {[0, 1, 2].map((index) => (
+                    <motion.div
+                      key={index}
+                      className="absolute w-full h-1 rounded-full"
+                      style={{ 
+                        backgroundColor: 'hsl(142 71% 45%)', 
+                        top: `${index * 8 + 8}px`,
+                        opacity: 0.6 + index * 0.2
+                      }}
+                      initial={{ scaleX: 0 }}
+                      animate={{ scaleX: [0, 1, 0] }}
+                      transition={{ 
+                        delay: 0.8 + index * 0.3, 
+                        duration: 1.5,
+                        repeat: Infinity,
+                        repeatDelay: 2
+                      }}
+                    />
+                  ))}
+                  {[0, 1].map((index) => (
+                    <motion.div
+                      key={`return-${index}`}
+                      className="absolute w-full h-1 rounded-full"
+                      style={{ 
+                        backgroundColor: 'hsl(220 100% 50%)', 
+                        top: `${index * 8 + 32}px`,
+                        opacity: 0.7
+                      }}
+                      initial={{ scaleX: 0 }}
+                      animate={{ scaleX: [0, -1, 0] }}
+                      transition={{ 
+                        delay: 1.5 + index * 0.4, 
+                        duration: 1.5,
+                        repeat: Infinity,
+                        repeatDelay: 2
+                      }}
+                      style={{ transformOrigin: 'right' }}
+                    />
+                  ))}
+                </div>
+
+                {/* Prospect */}
+                <motion.div
+                  className="relative"
+                  initial={{ scale: 0, x: 50 }}
+                  animate={{ scale: 1, x: 0 }}
+                  transition={{ delay: 0.3, type: "spring", stiffness: 150, damping: 12 }}
+                >
+                  <div className="w-20 h-20 rounded-full flex items-center justify-center border-4" 
+                       style={{ 
+                         backgroundColor: 'hsl(220 100% 95%)', 
+                         borderColor: 'hsl(220 100% 50%)'
+                       }}>
+                    <Users className="w-10 h-10" style={{ color: 'hsl(220 100% 50%)' }} />
+                  </div>
+                  <motion.div
+                    className="absolute -bottom-2 left-1/2 transform -translate-x-1/2 text-xs font-medium"
+                    style={{ color: 'hsl(220 100% 50%)' }}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ delay: 0.8 }}
+                  >
+                    Prospect
+                  </motion.div>
+                </motion.div>
+              </div>
             </div>
           )}
 
@@ -139,117 +195,300 @@ export default function ProcessAnimation() {
                 animate={{ scale: 1, y: 0 }}
                 transition={{ type: "spring", stiffness: 120, damping: 15 }}
               >
-                <Calendar className="w-20 h-20" style={{ color: 'hsl(262 83% 58%)' }} />
-                {/* Calendar slots filling */}
-                {[
-                  { top: 16, left: 16, delay: 0.5 },
-                  { top: 24, left: 16, delay: 0.7 },
-                  { top: 32, left: 16, delay: 0.9 },
-                ].map((slot, index) => (
-                  <motion.div
-                    key={index}
-                    className="absolute rounded-sm"
-                    style={{ 
-                      top: `${slot.top}px`, 
-                      left: `${slot.left}px`,
-                      width: index === 1 ? '32px' : '8px',
-                      height: '4px',
-                      backgroundColor: 'hsl(262 83% 58%)'
-                    }}
-                    initial={{ scaleX: 0, opacity: 0 }}
-                    animate={{ scaleX: 1, opacity: 1 }}
-                    transition={{ delay: slot.delay, duration: 0.6 }}
-                  />
-                ))}
-                {/* Meeting confirmation pulse */}
+                {/* Calendar Grid Layout */}
+                <div className="bg-white dark:bg-gray-900 border-2 border-gray-200 dark:border-gray-700 rounded-lg p-4 w-64 h-48">
+                  {/* Calendar Header */}
+                  <div className="text-center mb-3 text-sm font-medium text-gray-600 dark:text-gray-300">
+                    Calendar
+                  </div>
+                  
+                  {/* Time Slots */}
+                  <div className="space-y-1">
+                    {/* 10am slot - Busy */}
+                    <motion.div
+                      className="flex items-center h-6"
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      transition={{ delay: 0.3 }}
+                    >
+                      <div className="w-12 text-xs text-gray-500 dark:text-gray-400">10am</div>
+                      <div className="flex-1 bg-orange-500 rounded text-white text-xs px-2 py-1 font-medium">
+                        Busy
+                      </div>
+                    </motion.div>
+
+                    {/* 11am slot - Busy */}
+                    <motion.div
+                      className="flex items-center h-8"
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      transition={{ delay: 0.4 }}
+                    >
+                      <div className="w-12 text-xs text-gray-500 dark:text-gray-400">11am</div>
+                      <div className="flex-1 bg-orange-500 rounded text-white text-xs px-2 py-1 font-medium">
+                        Busy<br/>11 - 11:45am
+                      </div>
+                    </motion.div>
+
+                    {/* 12pm slot - Available, then fills with meeting */}
+                    <motion.div
+                      className="flex items-center h-6"
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      transition={{ delay: 0.5 }}
+                    >
+                      <div className="w-12 text-xs text-gray-500 dark:text-gray-400">12pm</div>
+                      <motion.div
+                        className="flex-1 rounded text-white text-xs px-2 py-1 font-medium"
+                        initial={{ backgroundColor: 'transparent', border: '1px dashed #d1d5db' }}
+                        animate={{ backgroundColor: 'hsl(142 71% 45%)' }}
+                        transition={{ delay: 1, duration: 0.8 }}
+                      >
+                        <motion.span
+                          initial={{ opacity: 0 }}
+                          animate={{ opacity: 1 }}
+                          transition={{ delay: 1.5 }}
+                        >
+                          Initial Meeting
+                        </motion.span>
+                      </motion.div>
+                    </motion.div>
+
+                    {/* 1pm slot - Available */}
+                    <motion.div
+                      className="flex items-center h-6"
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      transition={{ delay: 0.6 }}
+                    >
+                      <div className="w-12 text-xs text-gray-500 dark:text-gray-400">1pm</div>
+                      <div className="flex-1 border border-dashed border-gray-300 dark:border-gray-600 rounded h-full"></div>
+                    </motion.div>
+
+                    {/* 2pm slot - Available */}
+                    <motion.div
+                      className="flex items-center h-6"
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      transition={{ delay: 0.7 }}
+                    >
+                      <div className="w-12 text-xs text-gray-500 dark:text-gray-400">2pm</div>
+                      <div className="flex-1 border border-dashed border-gray-300 dark:border-gray-600 rounded h-full"></div>
+                    </motion.div>
+                  </div>
+                </div>
+
+                {/* Booking confirmation animation */}
                 <motion.div
-                  className="absolute inset-0 border-3 rounded-lg"
-                  style={{ borderColor: 'hsl(262 83% 58%)' }}
-                  animate={{ scale: [1, 1.1, 1], opacity: [0.8, 0.3, 0.8] }}
-                  transition={{ delay: 1.2, duration: 1.5, repeat: Infinity }}
-                />
+                  className="absolute -top-4 -right-4 w-8 h-8 rounded-full flex items-center justify-center"
+                  style={{ backgroundColor: 'hsl(142 71% 45%)' }}
+                  initial={{ scale: 0, opacity: 0 }}
+                  animate={{ scale: 1, opacity: 1 }}
+                  transition={{ delay: 2, type: "spring", stiffness: 200 }}
+                >
+                  <span className="text-white font-bold text-sm">✓</span>
+                </motion.div>
               </motion.div>
             </div>
           )}
 
-          {/* Step 4: Salesforce Opportunity */}
+          {/* Step 4: Meeting Flows to CRM Opportunity */}
           {currentStep === 3 && (
             <div className="relative w-full h-full flex items-center justify-center">
-              <motion.div
-                className="relative"
-                initial={{ scale: 0, x: -100, opacity: 0 }}
-                animate={{ scale: 1, x: 0, opacity: 1 }}
-                transition={{ type: "spring", stiffness: 100, damping: 12 }}
-              >
-                <Building2 className="w-20 h-20" style={{ color: 'hsl(25 95% 53%)' }} />
+              <div className="flex items-center space-x-16">
+                {/* Calendar/Meeting */}
                 <motion.div
-                  className="absolute -top-2 -right-2 w-6 h-6 rounded-sm flex items-center justify-center"
-                  style={{ backgroundColor: 'hsl(25 95% 53%)' }}
-                  initial={{ scale: 0, rotate: -90 }}
-                  animate={{ scale: 1, rotate: 0 }}
-                  transition={{ delay: 0.5, type: "spring", stiffness: 200 }}
+                  className="relative"
+                  initial={{ scale: 0, x: -50 }}
+                  animate={{ scale: 1, x: 0 }}
+                  transition={{ type: "spring", stiffness: 150, damping: 12 }}
                 >
-                  <span className="text-white text-xs font-bold">$</span>
+                  <Calendar className="w-16 h-16" style={{ color: 'hsl(142 71% 45%)' }} />
+                  <motion.div
+                    className="absolute -bottom-2 left-1/2 transform -translate-x-1/2 text-xs font-medium whitespace-nowrap"
+                    style={{ color: 'hsl(142 71% 45%)' }}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ delay: 0.3 }}
+                  >
+                    Initial Meeting
+                  </motion.div>
                 </motion.div>
-                {/* Data flow lines */}
-                <svg className="absolute -inset-8 w-32 h-32" viewBox="0 0 128 128">
-                  <motion.circle
-                    cx="64" cy="64" r="50"
-                    stroke="hsl(25 95% 53%)"
-                    strokeWidth="2"
-                    fill="none"
-                    strokeDasharray="8 4"
-                    initial={{ rotate: 0, opacity: 0 }}
-                    animate={{ rotate: 360, opacity: 0.6 }}
-                    transition={{ delay: 0.8, duration: 2, repeat: Infinity, ease: "linear" }}
-                  />
-                </svg>
-              </motion.div>
+
+                {/* Flow Arrow */}
+                <motion.div
+                  className="relative"
+                  initial={{ scaleX: 0, opacity: 0 }}
+                  animate={{ scaleX: 1, opacity: 1 }}
+                  transition={{ delay: 0.8, duration: 1 }}
+                >
+                  <svg width="80" height="20" viewBox="0 0 80 20">
+                    <defs>
+                      <linearGradient id="flowArrowGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" style={{stopColor: "hsl(142 71% 45%)", stopOpacity: 0.3}} />
+                        <stop offset="70%" style={{stopColor: "hsl(25 95% 53%)", stopOpacity: 0.8}} />
+                        <stop offset="100%" style={{stopColor: "hsl(25 95% 53%)", stopOpacity: 1}} />
+                      </linearGradient>
+                    </defs>
+                    <motion.path
+                      d="M 5 10 L 65 10 L 60 5 M 65 10 L 60 15"
+                      stroke="url(#flowArrowGradient)"
+                      strokeWidth="3"
+                      fill="none"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      initial={{ pathLength: 0 }}
+                      animate={{ pathLength: 1 }}
+                      transition={{ delay: 1, duration: 0.8 }}
+                    />
+                  </svg>
+                </motion.div>
+
+                {/* CRM/Salesforce */}
+                <motion.div
+                  className="relative"
+                  initial={{ scale: 0, x: 50 }}
+                  animate={{ scale: 1, x: 0 }}
+                  transition={{ delay: 1.2, type: "spring", stiffness: 150, damping: 12 }}
+                >
+                  <Building2 className="w-20 h-20" style={{ color: 'hsl(25 95% 53%)' }} />
+                  <motion.div
+                    className="absolute -top-2 -right-2 w-6 h-6 rounded-sm flex items-center justify-center"
+                    style={{ backgroundColor: 'hsl(25 95% 53%)' }}
+                    initial={{ scale: 0, rotate: -90 }}
+                    animate={{ scale: 1, rotate: 0 }}
+                    transition={{ delay: 1.5, type: "spring", stiffness: 200 }}
+                  >
+                    <span className="text-white text-xs font-bold">O</span>
+                  </motion.div>
+                  <motion.div
+                    className="absolute -bottom-2 left-1/2 transform -translate-x-1/2 text-xs font-medium"
+                    style={{ color: 'hsl(25 95% 53%)' }}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ delay: 1.7 }}
+                  >
+                    Opportunity
+                  </motion.div>
+                </motion.div>
+              </div>
             </div>
           )}
 
-          {/* Step 5: Money Generated */}
+          {/* Step 5: Opportunity Flows to Money */}
           {currentStep === 4 && (
             <div className="relative w-full h-full flex items-center justify-center">
-              <motion.div
-                className="relative"
-                initial={{ scale: 0 }}
-                animate={{ scale: 1 }}
-                transition={{ type: "spring", stiffness: 150, damping: 10 }}
-              >
-                <div className="flex space-x-2">
-                  {[0, 1, 2].map((index) => (
+              <div className="flex items-center space-x-16">
+                {/* CRM Opportunity */}
+                <motion.div
+                  className="relative"
+                  initial={{ scale: 0, x: -50 }}
+                  animate={{ scale: 1, x: 0 }}
+                  transition={{ type: "spring", stiffness: 150, damping: 12 }}
+                >
+                  <Building2 className="w-16 h-16" style={{ color: 'hsl(25 95% 53%)' }} />
+                  <motion.div
+                    className="absolute -bottom-2 left-1/2 transform -translate-x-1/2 text-xs font-medium"
+                    style={{ color: 'hsl(25 95% 53%)' }}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ delay: 0.3 }}
+                  >
+                    Deal Closed
+                  </motion.div>
+                </motion.div>
+
+                {/* Flow Arrow with $ symbols */}
+                <motion.div
+                  className="relative"
+                  initial={{ scaleX: 0, opacity: 0 }}
+                  animate={{ scaleX: 1, opacity: 1 }}
+                  transition={{ delay: 0.8, duration: 1 }}
+                >
+                  <svg width="100" height="40" viewBox="0 0 100 40">
+                    <defs>
+                      <linearGradient id="moneyFlowGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" style={{stopColor: "hsl(25 95% 53%)", stopOpacity: 0.3}} />
+                        <stop offset="70%" style={{stopColor: "hsl(142 71% 45%)", stopOpacity: 0.8}} />
+                        <stop offset="100%" style={{stopColor: "hsl(142 71% 45%)", stopOpacity: 1}} />
+                      </linearGradient>
+                    </defs>
+                    <motion.path
+                      d="M 5 20 L 85 20 L 80 15 M 85 20 L 80 25"
+                      stroke="url(#moneyFlowGradient)"
+                      strokeWidth="4"
+                      fill="none"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      initial={{ pathLength: 0 }}
+                      animate={{ pathLength: 1 }}
+                      transition={{ delay: 1, duration: 0.8 }}
+                    />
+                    {/* Flowing $ symbols */}
+                    {[0, 1, 2].map((index) => (
+                      <motion.text
+                        key={index}
+                        x="30"
+                        y="25"
+                        fontSize="12"
+                        fill="hsl(142 71% 45%)"
+                        fontWeight="bold"
+                        initial={{ x: 10, opacity: 0 }}
+                        animate={{ x: 80, opacity: [0, 1, 0] }}
+                        transition={{ 
+                          delay: 1.2 + index * 0.3, 
+                          duration: 1.5,
+                          repeat: Infinity,
+                          repeatDelay: 2
+                        }}
+                      >
+                        $
+                      </motion.text>
+                    ))}
+                  </svg>
+                </motion.div>
+
+                {/* Money Celebration */}
+                <motion.div
+                  className="relative"
+                  initial={{ scale: 0 }}
+                  animate={{ scale: 1 }}
+                  transition={{ delay: 1.2, type: "spring", stiffness: 150, damping: 10 }}
+                >
+                  <div className="flex space-x-2">
+                    {[0, 1, 2].map((index) => (
+                      <motion.div
+                        key={index}
+                        initial={{ scale: 0, y: 50, rotate: -180 }}
+                        animate={{ scale: 1, y: 0, rotate: 0 }}
+                        transition={{ 
+                          delay: 1.5 + index * 0.15, 
+                          type: "spring",
+                          stiffness: 200,
+                          damping: 8
+                        }}
+                      >
+                        <DollarSign className="w-12 h-12" style={{ color: 'hsl(142 71% 45%)' }} />
+                      </motion.div>
+                    ))}
+                  </div>
+                  {/* Money burst animation */}
+                  {[...Array(12)].map((_, index) => (
                     <motion.div
                       key={index}
-                      initial={{ scale: 0, y: 50, rotate: -180 }}
-                      animate={{ scale: 1, y: 0, rotate: 0 }}
-                      transition={{ 
-                        delay: index * 0.15, 
-                        type: "spring",
-                        stiffness: 200,
-                        damping: 8
+                      className="absolute w-2 h-2 rounded-full"
+                      style={{ backgroundColor: 'hsl(142 71% 45%)' }}
+                      initial={{ scale: 0, x: 0, y: 0 }}
+                      animate={{ 
+                        scale: [0, 1.5, 0],
+                        x: Math.cos(index * 30 * Math.PI / 180) * 60,
+                        y: Math.sin(index * 30 * Math.PI / 180) * 60
                       }}
-                    >
-                      <DollarSign className="w-12 h-12" style={{ color: 'hsl(142 71% 45%)' }} />
-                    </motion.div>
+                      transition={{ delay: 2 + index * 0.05, duration: 1.2 }}
+                    />
                   ))}
-                </div>
-                {/* Money burst animation */}
-                {[...Array(12)].map((_, index) => (
-                  <motion.div
-                    key={index}
-                    className="absolute w-2 h-2 rounded-full"
-                    style={{ backgroundColor: 'hsl(142 71% 45%)' }}
-                    initial={{ scale: 0, x: 0, y: 0 }}
-                    animate={{ 
-                      scale: [0, 1.5, 0],
-                      x: Math.cos(index * 30 * Math.PI / 180) * 60,
-                      y: Math.sin(index * 30 * Math.PI / 180) * 60
-                    }}
-                    transition={{ delay: 0.8 + index * 0.05, duration: 1.2 }}
-                  />
-                ))}
-              </motion.div>
+                </motion.div>
+              </div>
             </div>
           )}
 
