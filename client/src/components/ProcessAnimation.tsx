@@ -1,6 +1,6 @@
 import { motion, AnimatePresence, useAnimate } from "framer-motion";
 import { useState, useEffect } from "react";
-import { Phone, Users, Calendar, Building2, DollarSign, Mic, MousePointerClick, ChevronRight } from "lucide-react";
+import { Phone, Users, Calendar, Building2, DollarSign, Mic, MousePointerClick } from "lucide-react";
 
 export default function ProcessAnimation() {
   const [currentStep, setCurrentStep] = useState(0);
@@ -614,113 +614,248 @@ export default function ProcessAnimation() {
             </div>
           )}
 
-          {/* Step 4: Sales Process Completion */}
+          {/* Step 4: Meeting Expands into Salesforce CRM Opportunity */}
           {currentStep === 3 && (
-            <div className="relative w-full h-full flex items-center justify-center">
+            <div ref={slide4Scope} className="relative w-full h-full flex items-center justify-center">
               
-              {/* Three-step progression: Meeting → Opportunity → Closed Won */}
-              <div className="flex items-center space-x-8">
-                
-                {/* Step 1: Meeting Card */}
+              {/* Start with the calendar meeting (from previous step) */}
+              <motion.div
+                className="relative"
+                initial={{ scale: 1, opacity: 1 }}
+                animate={{ scale: 1 }}
+                transition={{ delay: 0.5, duration: 1, ease: "easeOut" }}
+              >
+                {/* Calendar interface that expands */}
                 <motion.div
-                  className="bg-white dark:bg-gray-900 border-2 rounded-lg p-4 w-48 h-32 flex flex-col justify-center items-center"
-                  style={{ borderColor: 'hsl(25 95% 53%)' }}
-                  initial={{ opacity: 0, scale: 0.8 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ delay: 0.2, duration: 0.4 }}
-                >
-                  <Calendar className="w-8 h-8 mb-2" style={{ color: 'hsl(25 95% 53%)' }} />
-                  <div className="text-center">
-                    <div className="font-medium text-sm">Initial Meeting</div>
-                    <div className="text-xs text-gray-600 dark:text-gray-400">Oct 15, 2025</div>
-                  </div>
-                </motion.div>
-
-                {/* Arrow 1 */}
-                <motion.div
-                  initial={{ opacity: 0, x: -10 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.8, duration: 0.3 }}
-                >
-                  <ChevronRight className="w-6 h-6 text-gray-400" />
-                </motion.div>
-
-                {/* Step 2: Opportunity Card */}
-                <motion.div
-                  className="bg-white dark:bg-gray-900 border-2 rounded-lg p-4 w-48 h-32 flex flex-col justify-center items-center"
-                  style={{ borderColor: 'hsl(25 95% 53%)' }}
-                  initial={{ opacity: 0, scale: 0.8 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ delay: 1.2, duration: 0.4 }}
-                >
-                  <Building2 className="w-8 h-8 mb-2" style={{ color: 'hsl(25 95% 53%)' }} />
-                  <div className="text-center">
-                    <div className="font-medium text-sm">Sales Opportunity</div>
-                    <div className="text-xs text-gray-600 dark:text-gray-400">$50,000 Value</div>
-                  </div>
-                </motion.div>
-
-                {/* Arrow 2 */}
-                <motion.div
-                  initial={{ opacity: 0, x: -10 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 1.8, duration: 0.3 }}
-                >
-                  <ChevronRight className="w-6 h-6 text-gray-400" />
-                </motion.div>
-
-                {/* Step 3: Closed Won Card */}
-                <motion.div
-                  className="bg-white dark:bg-gray-900 border-2 rounded-lg p-4 w-48 h-32 flex flex-col justify-center items-center"
-                  initial={{ 
-                    opacity: 0, 
-                    scale: 0.8,
-                    borderColor: 'hsl(25 95% 53%)',
-                    backgroundColor: 'white'
-                  }}
+                  className="bg-white dark:bg-gray-900 border-2 border-gray-200 dark:border-gray-700 rounded-lg p-4 relative"
+                  initial={{ width: '16rem', height: '12rem' }}
                   animate={{ 
-                    opacity: 1, 
-                    scale: [0.8, 1.1, 1],
-                    borderColor: 'hsl(142 71% 45%)',
-                    backgroundColor: 'hsl(142 71% 95%)'
+                    width: '24rem',
+                    height: '16rem'
                   }}
                   transition={{ 
-                    opacity: { delay: 2.4, duration: 0.4 },
-                    scale: { delay: 2.4, duration: 0.6, ease: [0.25, 0.46, 0.45, 0.94] },
-                    borderColor: { delay: 2.8, duration: 0.4 },
-                    backgroundColor: { delay: 2.8, duration: 0.4 }
+                    delay: 0.3,
+                    duration: 0.5,
+                    ease: [0.25, 0.46, 0.45, 0.94]
                   }}
                 >
+                  {/* Meeting details that expand into opportunity fields */}
                   <motion.div
-                    initial={{ scale: 0, rotate: -180 }}
-                    animate={{ scale: 1, rotate: 0 }}
-                    transition={{ delay: 3.0, type: "spring", stiffness: 400, damping: 15 }}
-                    className="w-8 h-8 mb-2 bg-green-500 rounded-full flex items-center justify-center"
+                    className="space-y-3"
+                    initial={{ opacity: 1 }}
+                    animate={{ opacity: [1, 0.8, 1] }}
+                    transition={{ delay: 0.8, duration: 1.0 }}
                   >
-                    <span className="text-white font-bold">✓</span>
+                    {/* Meeting title transforms to opportunity name */}
+                    <div className="font-bold text-center border-b pb-2 relative h-8">
+                      {/* Initial Meeting text fades out */}
+                      <motion.div
+                        className="absolute inset-0 flex items-center justify-center"
+                        style={{ color: 'hsl(25 95% 53%)' }}
+                        initial={{ opacity: 1 }}
+                        animate={{ opacity: 0 }}
+                        transition={{ delay: 0.4, duration: 0.15 }}
+                      >
+                        Initial Meeting
+                      </motion.div>
+                      
+                      {/* Sales Opportunity text fades in directly after Initial Meeting */}
+                      <motion.div
+                        className="absolute inset-0 flex items-center justify-center"
+                        initial={{ opacity: 0, color: 'hsl(25 95% 53%)' }}
+                        animate={{ 
+                          opacity: 1,
+                          color: ['hsl(25 95% 53%)', 'hsl(25 95% 53%)', 'hsl(142 71% 45%)']
+                        }}
+                        transition={{ 
+                          opacity: { delay: 0.6, duration: 0.2 },
+                          color: { delay: GREEN_START, duration: GREEN_DURATION, ease: GREEN_EASING }
+                        }}
+                      >
+                        Sales Opportunity
+                      </motion.div>
+                    </div>
+
+                    {/* Meeting details become opportunity fields */}
+                    <div className="space-y-2 text-sm">
+                      {/* Initial meeting contact info - appears first, then transforms */}
+                      <motion.div
+                        className="celebrate-bg flex justify-between items-center p-2 rounded"
+                        initial={{ 
+                          opacity: 0,
+                          y: 8,
+                          backgroundColor: 'hsl(25 95% 95%)'
+                        }}
+                        animate={{ 
+                          opacity: 1,
+                          y: 0
+                        }}
+                        transition={{ 
+                          delay: 0.8, 
+                          duration: 0.3,
+                          ease: "easeOut"
+                        }}
+                      >
+                        <div className="flex items-center space-x-2">
+                          <Users className="w-3 h-3 text-gray-600 dark:text-gray-400" />
+                          <span className="text-gray-600 dark:text-gray-400">Contact:</span>
+                        </div>
+                        <span className="font-medium">Sarah Johnson</span>
+                      </motion.div>
+
+                      {/* Date field that transforms from Meeting Date to Close Date */}
+                      <motion.div
+                        className="celebrate-bg flex justify-between items-center p-2 rounded"
+                        initial={{ 
+                          opacity: 0,
+                          y: 8,
+                          backgroundColor: 'hsl(25 95% 95%)'
+                        }}
+                        animate={{ 
+                          opacity: 1,
+                          y: 0
+                        }}
+                        transition={{ 
+                          delay: 1.0, 
+                          duration: 0.3,
+                          ease: "easeOut"
+                        }}
+                      >
+                        {/* Date label with smooth transitions */}
+                        <AnimatePresence mode="wait">
+                          <motion.span
+                            key={dateLabel}
+                            className="text-gray-600 dark:text-gray-400"
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            exit={{ opacity: 0 }}
+                            transition={{ duration: 0.15, ease: "easeInOut" }}
+                          >
+                            {dateLabel}
+                          </motion.span>
+                        </AnimatePresence>
+                        
+                        {/* Date value with smooth transitions */}
+                        <AnimatePresence mode="wait">
+                          <motion.span
+                            key={dateValue}
+                            className="font-medium"
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            exit={{ opacity: 0 }}
+                            transition={{ duration: 0.15, ease: "easeInOut" }}
+                          >
+                            {dateValue}
+                          </motion.span>
+                        </AnimatePresence>
+                      </motion.div>
+
+
+                      {/* New CRM fields appear smoothly */}
+                      <motion.div
+                        className="celebrate-bg flex justify-between items-center p-2 rounded"
+                        initial={{ 
+                          opacity: 0, 
+                          y: 8, 
+                          scale: 0.95,
+                          backgroundColor: 'hsl(25 95% 95%)'
+                        }}
+                        animate={{ 
+                          opacity: 1, 
+                          y: 0, 
+                          scale: 1
+                        }}
+                        transition={{ 
+                          delay: 1.2, 
+                          duration: 0.3, 
+                          ease: "easeOut"
+                        }}
+                      >
+                        <span className="text-gray-600 dark:text-gray-400">Value:</span>
+                        <span className="font-medium">$50,000</span>
+                      </motion.div>
+
+                      {/* Stage field that starts as Qualified Lead, then transitions to Closed Won */}
+                      <motion.div
+                        className="stage-field celebrate-bg flex justify-between items-center p-2 rounded relative cursor-pointer"
+                        style={{ 
+                          backgroundColor: 'hsl(25 95% 95%)',
+                          transformOrigin: '100% 50%',
+                          willChange: 'transform'
+                        }}
+                        initial={{ 
+                          opacity: 0, 
+                          y: 8, 
+                          scale: 0.95
+                        }}
+                        animate={{ 
+                          opacity: 1, 
+                          y: 0, 
+                          scale: 1
+                        }}
+                        transition={{ 
+                          delay: 1.4, 
+                          duration: 0.3, 
+                          ease: "easeOut"
+                        }}
+                      >
+                        <span className="text-gray-600 dark:text-gray-400">Stage:</span>
+                        
+                        {/* Single stage text with AnimatePresence for clean transitions */}
+                        <AnimatePresence mode="wait">
+                          <motion.span
+                            key={stageText}
+                            className={`absolute right-2 ${stageText === 'Closed Won' ? 'font-bold' : 'font-medium'}`}
+                            style={{ color: stageText === 'Closed Won' ? 'hsl(142 71% 45%)' : 'inherit' }}
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            exit={{ opacity: 0 }}
+                            transition={{ duration: 0.15, ease: "easeInOut" }}
+                          >
+                            {stageText}
+                          </motion.span>
+                        </AnimatePresence>
+                      </motion.div>
+                    </div>
                   </motion.div>
-                  <div className="text-center">
-                    <motion.div 
-                      className="font-bold text-sm"
-                      style={{ color: 'hsl(142 71% 45%)' }}
-                      initial={{ opacity: 0 }}
+
+                  {/* Salesforce CRM logo/indicator appears, then changes to success checkmark */}
+                  <motion.div
+                    className="celebrate-icon absolute -top-3 -right-3 w-10 h-10 rounded-lg flex items-center justify-center"
+                    initial={{ 
+                      scale: 0, 
+                      opacity: 0,
+                      backgroundColor: 'hsl(25 95% 53%)'
+                    }}
+                    animate={{ 
+                      scale: [0, 1, 1],
+                      opacity: [0, 1, 1]
+                    }}
+                    transition={{ 
+                      scale: { delay: 0.5, type: "spring", stiffness: 800, damping: 12 },
+                      opacity: { delay: 0.5, type: "spring", stiffness: 800, damping: 12 }
+                    }}
+                  >
+                    {/* Building icon shows initially */}
+                    <motion.div
+                      initial={{ opacity: 1 }}
                       animate={{ opacity: 1 }}
-                      transition={{ delay: 3.2, duration: 0.3 }}
                     >
-                      Closed Won
+                      <Building2 className="w-6 h-6 text-white" />
                     </motion.div>
-                    <motion.div 
-                      className="text-xs"
-                      style={{ color: 'hsl(142 71% 45%)' }}
+                    
+                    {/* Success checkmark hidden initially, shown by useAnimate */}
+                    <motion.div
+                      className="absolute"
                       initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                      transition={{ delay: 3.4, duration: 0.3 }}
+                      animate={{ opacity: 0 }}
                     >
-                      Deal Complete
+                      <span className="text-white font-bold">✓</span>
                     </motion.div>
-                  </div>
+                  </motion.div>
                 </motion.div>
-              </div>
+
+              </motion.div>
             </div>
           )}
 
