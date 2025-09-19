@@ -515,20 +515,6 @@ export default function ProcessAnimation() {
                       >
                         <span className="text-gray-600 dark:text-gray-400">Stage:</span>
                         
-                        {/* Click animation on the field */}
-                        <motion.div
-                          className="absolute inset-0 border-2 border-blue-400 rounded bg-blue-50 dark:bg-blue-900/20"
-                          initial={{ opacity: 0, scale: 1 }}
-                          animate={{ 
-                            opacity: [0, 0.8, 0],
-                            scale: [1, 1.02, 1]
-                          }}
-                          transition={{ 
-                            delay: 4.2, 
-                            duration: 0.5,
-                            times: [0, 0.5, 1]
-                          }}
-                        />
                         
                         {/* Qualified Lead shows initially, then disappears instantly */}
                         <motion.span
