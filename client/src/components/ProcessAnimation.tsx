@@ -506,8 +506,12 @@ export default function ProcessAnimation() {
                       <motion.div
                         className="flex justify-between items-center p-2 rounded transition-colors duration-1000"
                         initial={{ backgroundColor: 'hsl(25 95% 95%)' }}
-                        animate={{ backgroundColor: 'hsl(25 95% 95%)' }}
-                        transition={{ delay: 2.2, duration: 1 }}
+                        animate={{ backgroundColor: ['hsl(25 95% 95%)', 'hsl(25 95% 95%)', 'hsl(142 71% 95%)'] }}
+                        transition={{ 
+                          delay: 2.2, 
+                          duration: 1,
+                          backgroundColor: { delay: BOUNCE_S, duration: 0.1, ease: "easeOut" }
+                        }}
                       >
                         <span className="text-gray-600 dark:text-gray-400">Date:</span>
                         <span className="font-medium">Dec 15, 2024</span>
@@ -516,8 +520,12 @@ export default function ProcessAnimation() {
                       <motion.div
                         className="flex justify-between items-center p-2 rounded transition-colors duration-1000"
                         initial={{ backgroundColor: 'hsl(25 95% 95%)' }}
-                        animate={{ backgroundColor: 'hsl(25 95% 95%)' }}
-                        transition={{ delay: 2.4, duration: 1 }}
+                        animate={{ backgroundColor: ['hsl(25 95% 95%)', 'hsl(25 95% 95%)', 'hsl(142 71% 95%)'] }}
+                        transition={{ 
+                          delay: 2.4, 
+                          duration: 1,
+                          backgroundColor: { delay: BOUNCE_S, duration: 0.1, ease: "easeOut" }
+                        }}
                       >
                         <span className="text-gray-600 dark:text-gray-400">Contact:</span>
                         <span className="font-medium">Sarah Johnson</span>
@@ -526,10 +534,24 @@ export default function ProcessAnimation() {
                       {/* New CRM fields appear smoothly */}
                       <motion.div
                         className="flex justify-between items-center p-2 rounded"
-                        style={{ backgroundColor: 'hsl(25 95% 95%)' }}
-                        initial={{ opacity: 0, y: 8, scale: 0.95 }}
-                        animate={{ opacity: 1, y: 0, scale: 1 }}
-                        transition={{ delay: 2.2, duration: 0.4, ease: "easeOut" }}
+                        initial={{ 
+                          opacity: 0, 
+                          y: 8, 
+                          scale: 0.95,
+                          backgroundColor: 'hsl(25 95% 95%)'
+                        }}
+                        animate={{ 
+                          opacity: 1, 
+                          y: 0, 
+                          scale: 1,
+                          backgroundColor: ['hsl(25 95% 95%)', 'hsl(25 95% 95%)', 'hsl(142 71% 95%)']
+                        }}
+                        transition={{ 
+                          opacity: { delay: 2.2, duration: 0.4, ease: "easeOut" },
+                          y: { delay: 2.2, duration: 0.4, ease: "easeOut" },
+                          scale: { delay: 2.2, duration: 0.4, ease: "easeOut" },
+                          backgroundColor: { delay: BOUNCE_S, duration: 0.1, ease: "easeOut" }
+                        }}
                       >
                         <span className="text-gray-600 dark:text-gray-400">Value:</span>
                         <span className="font-bold" style={{ color: 'hsl(25 95% 53%)' }}>$50,000</span>
