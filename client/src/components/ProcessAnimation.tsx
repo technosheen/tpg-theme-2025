@@ -435,7 +435,7 @@ export default function ProcessAnimation() {
                     delay: 0.8,
                     duration: 0.8,
                     ease: [0.25, 0.46, 0.45, 0.94],
-                    borderColor: { delay: 4.86, duration: 0.14, ease: [0.2, 0.8, 0.2, 1] }
+                    borderColor: { delay: 4.8, duration: 0.2, ease: "easeOut" }
                   }}
                 >
                   {/* Meeting details that expand into opportunity fields */}
@@ -468,7 +468,7 @@ export default function ProcessAnimation() {
                         }}
                         transition={{ 
                           opacity: { delay: 1.8, duration: 0.6 },
-                          color: { delay: 4.84, duration: 0.16, ease: [0.2, 0.8, 0.2, 1] }
+                          color: { delay: 4.8, duration: 0.2, ease: "easeOut" }
                         }}
                       >
                         Sales Opportunity
@@ -527,23 +527,9 @@ export default function ProcessAnimation() {
                         }}
                         transition={{ 
                           opacity: { delay: 2.0, duration: 0.4, ease: "easeOut" },
-                          scale: { 
-                            delay: 4.8, 
-                            type: "spring", 
-                            stiffness: 240, 
-                            damping: 22, 
-                            mass: 0.9,
-                            duration: 0.3
-                          },
-                          y: { 
-                            delay: 4.8, 
-                            type: "spring", 
-                            stiffness: 240, 
-                            damping: 22, 
-                            mass: 0.9,
-                            duration: 0.3
-                          },
-                          backgroundColor: { delay: 4.88, duration: 0.12, ease: [0.2, 0.8, 0.2, 1] }
+                          scale: { delay: 4.8, type: "spring", stiffness: 180, damping: 24 },
+                          y: { delay: 4.8, type: "spring", stiffness: 180, damping: 24 },
+                          backgroundColor: { delay: 4.8, duration: 0.2, ease: "easeOut" }
                         }}
                       >
                         <span className="text-gray-600 dark:text-gray-400">Stage:</span>
