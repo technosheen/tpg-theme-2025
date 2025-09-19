@@ -446,7 +446,7 @@ export default function ProcessAnimation() {
                     delay: 0.8,
                     duration: 0.8,
                     ease: [0.25, 0.46, 0.45, 0.94],
-                    borderColor: { delay: 4.8, duration: 0.2, ease: "easeOut" }
+                    borderColor: { delay: 4.2, duration: 0.2, ease: "easeOut" }
                   }}
                 >
                   {/* Meeting details that expand into opportunity fields */}
@@ -479,7 +479,7 @@ export default function ProcessAnimation() {
                         }}
                         transition={{ 
                           opacity: { delay: 1.8, duration: 0.6 },
-                          color: { delay: 4.8, duration: 0.2, ease: "easeOut" }
+                          color: { delay: 4.2, duration: 0.2, ease: "easeOut" }
                         }}
                       >
                         Sales Opportunity
@@ -586,14 +586,14 @@ export default function ProcessAnimation() {
                     transition={{ 
                       scale: { delay: 1.4, type: "spring", stiffness: 800, damping: 12 },
                       opacity: { delay: 1.4, type: "spring", stiffness: 800, damping: 12 },
-                      backgroundColor: { delay: 4.8, duration: 0.05 }
+                      backgroundColor: { delay: 4.2, duration: 0.05 }
                     }}
                   >
                     {/* Building icon disappears instantly */}
                     <motion.div
                       initial={{ opacity: 1 }}
                       animate={{ opacity: 0 }}
-                      transition={{ delay: 4.8, duration: 0.05 }}
+                      transition={{ delay: 4.2, duration: 0.05 }}
                     >
                       <Building2 className="w-6 h-6 text-white" />
                     </motion.div>
@@ -603,7 +603,7 @@ export default function ProcessAnimation() {
                       className="absolute"
                       initial={{ opacity: 0 }}
                       animate={{ opacity: 1 }}
-                      transition={{ delay: 4.8, duration: 0.05 }}
+                      transition={{ delay: 4.2, duration: 0.05 }}
                     >
                       <span className="text-white font-bold">✓</span>
                     </motion.div>
