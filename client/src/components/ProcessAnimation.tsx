@@ -379,7 +379,7 @@ export default function ProcessAnimation() {
                       <div className="w-12 text-xs text-gray-500 dark:text-gray-400">11am</div>
                       <div className="flex-1" style={{ backgroundColor: 'hsl(25 95% 53%)' }}>
                         <div className="rounded text-white text-xs px-2 py-1 font-medium">
-                          Busy<br/>11 - 11:45am
+                          Busy
                         </div>
                       </div>
                     </motion.div>
