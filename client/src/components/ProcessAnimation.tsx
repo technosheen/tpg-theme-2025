@@ -385,7 +385,7 @@ export default function ProcessAnimation() {
                         style={{ color: 'hsl(142 71% 45%)' }}
                         initial={{ opacity: 1 }}
                         animate={{ opacity: 0 }}
-                        transition={{ delay: 1.8, duration: 0.8 }}
+                        transition={{ delay: 1.2, duration: 0.4 }}
                       >
                         Initial Meeting
                       </motion.div>
