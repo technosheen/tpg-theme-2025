@@ -579,7 +579,7 @@ export default function ProcessAnimation() {
               >
                 {/* CRM Opportunity Card */}
                 <motion.div
-                  className="bg-white dark:bg-gray-900 border-2 rounded-lg p-6 relative w-96 h-72"
+                  className="bg-white dark:bg-gray-900 border-2 rounded-lg p-4 relative w-96 h-64"
                   initial={{ borderColor: 'hsl(25 95% 53%)' }}
                   animate={{ 
                     borderColor: stageText === 'Closed Won' ? 'hsl(142 71% 45%)' : 'hsl(25 95% 53%)'
@@ -594,11 +594,11 @@ export default function ProcessAnimation() {
                   </div>
 
                   {/* Opportunity Fields */}
-                  <div className="space-y-3 text-sm">
+                  <div className="space-y-2 text-sm">
                     
                     {/* Contact Field */}
                     <motion.div
-                      className="flex justify-between items-center p-3 rounded"
+                      className="flex justify-between items-center p-2 rounded"
                       style={{ 
                         backgroundColor: stageText === 'Closed Won' ? 'hsl(142 71% 95%)' : 'hsl(25 95% 95%)'
                       }}
@@ -615,7 +615,7 @@ export default function ProcessAnimation() {
 
                     {/* Date Field */}
                     <motion.div
-                      className="flex justify-between items-center p-3 rounded"
+                      className="flex justify-between items-center p-2 rounded"
                       style={{ 
                         backgroundColor: stageText === 'Closed Won' ? 'hsl(142 71% 95%)' : 'hsl(25 95% 95%)'
                       }}
@@ -629,7 +629,7 @@ export default function ProcessAnimation() {
 
                     {/* Value Field */}
                     <motion.div
-                      className="flex justify-between items-center p-3 rounded"
+                      className="flex justify-between items-center p-2 rounded"
                       style={{ 
                         backgroundColor: stageText === 'Closed Won' ? 'hsl(142 71% 95%)' : 'hsl(25 95% 95%)'
                       }}
