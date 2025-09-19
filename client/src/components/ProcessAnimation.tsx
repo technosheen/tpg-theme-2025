@@ -465,7 +465,7 @@ export default function ProcessAnimation() {
                       {/* Existing meeting fields that smoothly transition */}
                       <motion.div
                         className="flex justify-between items-center p-2 rounded transition-colors duration-1000"
-                        initial={{ backgroundColor: 'hsl(142 71% 95%)' }}
+                        initial={{ backgroundColor: 'hsl(25 95% 95%)' }}
                         animate={{ backgroundColor: 'hsl(25 95% 95%)' }}
                         transition={{ delay: 2.2, duration: 1 }}
                       >
@@ -475,7 +475,7 @@ export default function ProcessAnimation() {
 
                       <motion.div
                         className="flex justify-between items-center p-2 rounded transition-colors duration-1000"
-                        initial={{ backgroundColor: 'hsl(142 71% 95%)' }}
+                        initial={{ backgroundColor: 'hsl(25 95% 95%)' }}
                         animate={{ backgroundColor: 'hsl(25 95% 95%)' }}
                         transition={{ delay: 2.4, duration: 1 }}
                       >
