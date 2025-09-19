@@ -94,7 +94,22 @@ export default function ProcessAnimation() {
                                 repeat: 0
                               }}
                             >
-                              <Phone className="w-3 h-3" style={{ color: index === 1 ? 'hsl(142 71% 45%)' : 'hsl(25 95% 53%)' }} />
+                              <motion.div
+                                animate={{ 
+                                  color: index === 1 ? [
+                                    'hsl(25 95% 53%)',  // Start orange
+                                    'hsl(25 95% 53%)',  // Stay orange
+                                    'hsl(142 71% 45%)'  // Turn green on connect
+                                  ] : 'hsl(25 95% 53%)'  // Others stay orange
+                                }}
+                                transition={{ 
+                                  duration: index === 1 ? 2.8 : 0,
+                                  delay: index === 1 ? index * 0.4 : 0,
+                                  times: index === 1 ? [0, 0.85, 1] : undefined
+                                }}
+                              >
+                                <Phone className="w-3 h-3" />
+                              </motion.div>
                             </motion.div>
                           </motion.div>
                         ))}
