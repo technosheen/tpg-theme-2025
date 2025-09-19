@@ -734,8 +734,8 @@ export default function ProcessAnimation() {
                       backgroundColor: ['hsl(25 95% 53%)', 'hsl(25 95% 53%)', 'hsl(142 71% 45%)']
                     }}
                     transition={{ 
-                      scale: { delay: 1.4, type: "spring", stiffness: 800, damping: 12 },
-                      opacity: { delay: 1.4, type: "spring", stiffness: 800, damping: 12 },
+                      scale: { delay: 0.5, type: "spring", stiffness: 800, damping: 12 },
+                      opacity: { delay: 0.5, type: "spring", stiffness: 800, damping: 12 },
                       backgroundColor: { delay: GREEN_START, duration: GREEN_DURATION, ease: GREEN_EASING }
                     }}
                   >
