@@ -1,6 +1,6 @@
 import { motion, AnimatePresence, useAnimate } from "framer-motion";
 import { useState, useEffect } from "react";
-import { Phone, Users, Calendar, Building2, DollarSign, Mic, MousePointerClick } from "lucide-react";
+import { Phone, Users, Calendar, Building2, DollarSign, Mic, MousePointerClick, PartyPopper } from "lucide-react";
 
 export default function ProcessAnimation() {
   const [currentStep, setCurrentStep] = useState(0);
@@ -582,9 +582,24 @@ export default function ProcessAnimation() {
                   className="bg-white dark:bg-gray-900 border-2 rounded-lg p-5 relative w-96"
                   initial={{ borderColor: 'hsl(25 95% 53%)' }}
                   animate={{ 
-                    borderColor: stageText === 'Closed Won' ? 'hsl(142 71% 45%)' : 'hsl(25 95% 53%)'
+                    borderColor: stageText === 'Closed Won' ? 'hsl(142 71% 45%)' : 'hsl(25 95% 53%)',
+                    boxShadow: stageText === 'Closed Won' 
+                      ? [
+                          '0 0 0 0 hsl(142 71% 45% / 0.4)',
+                          '0 0 0 10px hsl(142 71% 45% / 0.1)', 
+                          '0 0 20px 15px hsl(142 71% 45% / 0.05)',
+                          '0 0 0 0 hsl(142 71% 45% / 0)'
+                        ]
+                      : '0 4px 6px -1px rgb(0 0 0 / 0.1)',
+                    scale: stageText === 'Closed Won' ? [1, 1.02, 1] : 1,
+                    y: stageText === 'Closed Won' ? [0, -5, 0] : 0
                   }}
-                  transition={{ duration: 0.3, delay: stageText === 'Closed Won' ? 0 : 0 }}
+                  transition={{ 
+                    borderColor: { duration: 0.3 },
+                    boxShadow: { duration: 1.5, delay: stageText === 'Closed Won' ? 0.2 : 0 },
+                    scale: { delay: stageText === 'Closed Won' ? 0.4 : 0, duration: 0.6, ease: "easeOut" },
+                    y: { delay: stageText === 'Closed Won' ? 0.4 : 0, duration: 0.6, ease: "easeOut" }
+                  }}
                 >
                   {/* Simple Salesforce Opportunity Header */}
                   <div className="text-center border-b pb-3 mb-4">
@@ -672,6 +687,96 @@ export default function ProcessAnimation() {
                     </motion.div>
                   </div>
 
+                  {/* Celebration Particles */}
+                  <AnimatePresence>
+                    {stageText === 'Closed Won' && (
+                      <>
+                        {/* Success Message */}
+                        <motion.div
+                          className="absolute -top-16 left-1/2 transform -translate-x-1/2 bg-green-600 dark:bg-green-500 text-white dark:text-gray-900 px-4 py-2 rounded-lg font-bold text-sm whitespace-nowrap flex items-center space-x-2"
+                          data-testid="text-deal-closed"
+                          initial={{ opacity: 0, y: 10, scale: 0.8 }}
+                          animate={{ 
+                            opacity: [0, 1, 1, 0],
+                            y: [10, -5, -5, -15],
+                            scale: [0.8, 1.1, 1, 0.9]
+                          }}
+                          transition={{ 
+                            duration: 2.5,
+                            delay: 0.5,
+                            times: [0, 0.3, 0.8, 1]
+                          }}
+                          exit={{ opacity: 0, scale: 0.8 }}
+                        >
+                          <PartyPopper className="w-4 h-4" />
+                          <span>Deal Closed! $50,000 Won</span>
+                        </motion.div>
+
+                        {/* Confetti Particles */}
+                        {[...Array(8)].map((_, i) => (
+                          <motion.div
+                            key={i}
+                            className="absolute w-2 h-2 rounded-full"
+                            data-testid={`confetti-particle-${i}`}
+                            style={{
+                              backgroundColor: i % 2 === 0 ? 'hsl(142 71% 45%)' : 'hsl(45 100% 60%)',
+                              top: '50%',
+                              left: '50%'
+                            }}
+                            initial={{ 
+                              opacity: 0,
+                              scale: 0,
+                              x: 0,
+                              y: 0
+                            }}
+                            animate={{
+                              opacity: [0, 1, 1, 0],
+                              scale: [0, 1, 1, 0],
+                              x: [0, (Math.random() - 0.5) * 200],
+                              y: [0, -Math.random() * 150 - 50],
+                              rotate: [0, Math.random() * 360]
+                            }}
+                            transition={{
+                              duration: 2,
+                              delay: 0.5 + i * 0.1,
+                              ease: [0.25, 0.46, 0.45, 0.94]
+                            }}
+                          />
+                        ))}
+
+                        {/* Sparkle Effects */}
+                        {[...Array(6)].map((_, i) => (
+                          <motion.div
+                            key={`sparkle-${i}`}
+                            className="absolute text-yellow-400 text-xs font-bold"
+                            data-testid={`sparkle-effect-${i}`}
+                            style={{
+                              top: `${30 + Math.random() * 40}%`,
+                              left: `${20 + Math.random() * 60}%`
+                            }}
+                            initial={{ 
+                              opacity: 0,
+                              scale: 0,
+                              rotate: 0
+                            }}
+                            animate={{
+                              opacity: [0, 1, 1, 0],
+                              scale: [0, 1.2, 1, 0],
+                              rotate: [0, 180, 360]
+                            }}
+                            transition={{
+                              duration: 1.5,
+                              delay: 0.8 + i * 0.2,
+                              ease: "easeOut"
+                            }}
+                          >
+                            ✨
+                          </motion.div>
+                        ))}
+                      </>
+                    )}
+                  </AnimatePresence>
+
                   {/* CRM Icon Badge */}
                   <motion.div
                     className="absolute -top-3 -right-3 w-12 h-12 rounded-lg flex items-center justify-center"
@@ -679,11 +784,26 @@ export default function ProcessAnimation() {
                       backgroundColor: stageText === 'Closed Won' ? 'hsl(142 71% 45%)' : 'hsl(25 95% 53%)'
                     }}
                     initial={{ scale: 0, opacity: 0 }}
-                    animate={{ scale: 1, opacity: 1 }}
-                    transition={{ delay: 0.3, type: "spring", stiffness: 400, damping: 15 }}
+                    animate={{ 
+                      scale: stageText === 'Closed Won' ? [1, 1.3, 1.1, 1] : 1,
+                      opacity: 1,
+                      rotate: stageText === 'Closed Won' ? [0, 10, -10, 0] : 0
+                    }}
+                    transition={{ 
+                      scale: { delay: 0.3, type: "spring", stiffness: 400, damping: 15 },
+                      opacity: { delay: 0.3, type: "spring", stiffness: 400, damping: 15 },
+                      rotate: { delay: stageText === 'Closed Won' ? 0.5 : 0, duration: 0.6 }
+                    }}
                   >
                     {stageText === 'Closed Won' ? (
-                      <span className="text-white font-bold text-lg">✓</span>
+                      <motion.span 
+                        className="text-white font-bold text-lg"
+                        initial={{ scale: 0.8 }}
+                        animate={{ scale: 1 }}
+                        transition={{ delay: 0.8, type: "spring", stiffness: 500, damping: 15 }}
+                      >
+                        ✓
+                      </motion.span>
                     ) : (
                       <Building2 className="w-6 h-6 text-white" />
                     )}
