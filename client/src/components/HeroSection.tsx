@@ -9,7 +9,7 @@ export default function HeroSection() {
           <div className="space-y-8">
             <div className="space-y-6">
               <h1 className="font-semibold text-[#000000] leading-tight" data-testid="text-hero-headline">
-                <div className="text-4xl lg:text-5xl">We Help Companies Build</div>
+                <div className="lg:text-5xl text-[#262626] text-[36px]">We Help Companies Build</div>
                 <div className="text-6xl lg:text-7xl mt-2" style={{ color: 'hsl(25 95% 53%)' }}>Predictable Pipeline</div>
               </h1>
               <p className="text-lg text-muted-foreground leading-relaxed" data-testid="text-hero-subhead">We partner AI, deep expertise, and proven sales execution to generate predictable pipeline for over 125 growth-minded clients.</p>
