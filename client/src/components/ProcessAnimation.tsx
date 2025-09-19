@@ -109,32 +109,31 @@ export default function ProcessAnimation() {
                     animate={{ scale: 1 }}
                     transition={{ delay: 0.5, type: "spring", stiffness: 200 }}
                   >
-                    <div className="bg-white dark:bg-gray-900 border-2 border-blue-500 rounded-lg p-4 w-32">
+                    <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl p-6 w-40 shadow-lg">
                       <div className="text-center">
                         <motion.div 
-                          className="w-16 h-16 mx-auto rounded-full flex items-center justify-center border-2 mb-2" 
+                          className="w-16 h-16 mx-auto rounded-full flex items-center justify-center mb-3" 
                           style={{ 
-                            backgroundColor: 'hsl(220 100% 95%)', 
-                            borderColor: 'hsl(220 100% 50%)',
-                            color: 'hsl(220 100% 50%)'
+                            background: 'linear-gradient(135deg, hsl(220 100% 50%) 0%, hsl(220 100% 60%) 100%)', 
+                            color: 'white'
                           }}
                           animate={{ 
                             boxShadow: [
-                              '0 0 0 0 hsla(220, 100%, 50%, 0.7)',
-                              '0 0 0 10px hsla(220, 100%, 50%, 0)',
+                              '0 0 0 0 hsla(220, 100%, 50%, 0.4)',
+                              '0 0 0 16px hsla(220, 100%, 50%, 0)',
                               '0 0 0 0 hsla(220, 100%, 50%, 0)'
                             ]
                           }}
-                          transition={{ duration: 3, repeat: Infinity }}
+                          transition={{ duration: 2.5, repeat: Infinity, ease: "easeOut" }}
                         >
-                          <span className="font-bold text-sm">AI</span>
+                          <span className="font-bold text-lg">AI</span>
                         </motion.div>
-                        <div className="text-xs font-bold text-gray-600 dark:text-gray-300">
-                          Dialer
+                        <div className="text-sm font-semibold text-gray-800 dark:text-gray-200 mb-2">
+                          AI Dialer
                         </div>
                         {/* Active call counter that transitions */}
                         <motion.div
-                          className="text-xs mt-1 relative h-4"
+                          className="relative h-5"
                           initial={{ opacity: 0 }}
                           animate={{ opacity: 1 }}
                           transition={{ delay: 1 }}
@@ -142,29 +141,30 @@ export default function ProcessAnimation() {
                           {/* Initial "5 Active Calls" text */}
                           <motion.div
                             className="absolute inset-0 flex items-center justify-center"
-                            style={{ color: 'hsl(220 100% 50%)' }}
                             initial={{ opacity: 1 }}
-                            animate={{ opacity: [0.5, 1, 0.5, 1, 0] }}
+                            animate={{ opacity: [0.7, 1, 0.7, 1, 0] }}
                             transition={{ duration: 4, times: [0, 0.3, 0.6, 0.8, 1] }}
                           >
-                            5 Active Calls
+                            <div className="bg-blue-50 dark:bg-blue-900/30 px-2 py-1 rounded-full">
+                              <span className="text-xs font-medium text-blue-600 dark:text-blue-400">5 Active Calls</span>
+                            </div>
                           </motion.div>
                           
-                          {/* "Live Conversation" text with green dot */}
+                          {/* "Live Call" text with green dot */}
                           <motion.div
                             className="absolute inset-0 flex items-center justify-center"
                             initial={{ opacity: 0 }}
                             animate={{ opacity: 1 }}
                             transition={{ delay: 4.2, duration: 0.5 }}
                           >
-                            <div className="flex items-center space-x-1">
+                            <div className="bg-green-50 dark:bg-green-900/30 px-2 py-1 rounded-full flex items-center space-x-1.5">
                               <motion.div
-                                className="w-1.5 h-1.5 rounded-full"
+                                className="w-2 h-2 rounded-full"
                                 style={{ backgroundColor: 'hsl(142 71% 45%)' }}
                                 animate={{ opacity: [0.6, 1, 0.6] }}
                                 transition={{ duration: 2, repeat: Infinity }}
                               />
-                              <div className="text-xs font-medium whitespace-nowrap" style={{ color: 'hsl(142 71% 45%)' }}>Live Call</div>
+                              <span className="text-xs font-medium text-green-600 dark:text-green-400">Live Call</span>
                             </div>
                           </motion.div>
                         </motion.div>
