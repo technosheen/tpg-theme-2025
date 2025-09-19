@@ -71,9 +71,6 @@ export default function ProcessAnimation() {
                   {/* Prospect List */}
                   <div className="relative mr-12">
                     <div className="bg-white dark:bg-gray-900 border-2 border-gray-200 dark:border-gray-700 rounded-lg p-4 w-60">
-                      <div className="text-xs font-bold text-gray-600 dark:text-gray-300 mb-3 text-center">
-                        AI Outreach Network
-                      </div>
                       <div className="space-y-2">
                         {[
                           { name: "John Smith", title: "CISO, TechCorp", state: "dialing" },
@@ -251,7 +248,7 @@ export default function ProcessAnimation() {
                     <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl p-6 w-40 shadow-lg">
                       <div className="text-center">
                         <motion.div 
-                          className="w-28 h-16 mx-auto rounded-2xl flex flex-col items-center justify-center mb-6 relative overflow-hidden" 
+                          className="w-28 h-16 mx-auto rounded-2xl flex items-center justify-center mb-6 relative overflow-hidden" 
                           style={{ 
                             background: 'linear-gradient(135deg, hsl(220 100% 50%) 0%, hsl(260 100% 60%) 100%)', 
                             color: 'white'
@@ -280,10 +277,11 @@ export default function ProcessAnimation() {
                             }}
                           />
                           
-                          {/* Central AI Hub */}
+                          {/* Central AI Circle - properly centered */}
                           <motion.div 
-                            className="flex flex-col items-center space-y-2 z-10"
-                            animate={{ 
+                            className="w-12 h-12 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center shadow-lg z-10"
+                            animate={{
+                              scale: [1, 1.05, 1],
                               filter: [
                                 'drop-shadow(0 0 5px rgba(255,255,255,0.5))',
                                 'drop-shadow(0 0 15px rgba(255,255,255,0.8))',
@@ -293,18 +291,7 @@ export default function ProcessAnimation() {
                             transition={{ duration: 2, repeat: Infinity }}
                             data-testid="ai-hub"
                           >
-                            <motion.div
-                              className="w-12 h-12 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center shadow-lg"
-                              animate={{
-                                scale: [1, 1.05, 1]
-                              }}
-                              transition={{ duration: 2, repeat: Infinity }}
-                            >
-                              <span className="font-bold text-lg text-white tracking-wider">AI</span>
-                            </motion.div>
-                            <div className="text-xs font-medium text-gray-600 dark:text-gray-300">
-                              Engine
-                            </div>
+                            <span className="font-bold text-lg text-white tracking-wider">AI</span>
                           </motion.div>
                           
                           {/* Animated data streams */}
