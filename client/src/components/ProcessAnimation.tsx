@@ -423,15 +423,6 @@ export default function ProcessAnimation() {
                     borderColor: { delay: 4.8, duration: 0.1, times: [0, 0.7, 1] }
                   }}
                 >
-                  {/* Simulated cursor that moves to click Stage field */}
-                  <motion.div 
-                    className="absolute z-50"
-                    initial={{ x: -20, y: 60, opacity: 0 }}
-                    animate={{ x: 290, y: 118, opacity: [0, 1, 1, 0] }}
-                    transition={{ delay: 4.55, duration: 0.5, times: [0, 0.3, 0.85, 1] }}
-                  >
-                    <MousePointerClick className="w-4 h-4 text-gray-700 dark:text-gray-200 rotate-[-15deg]" />
-                  </motion.div>
                   {/* Meeting details that expand into opportunity fields */}
                   <motion.div
                     className="space-y-3"
