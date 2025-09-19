@@ -93,7 +93,9 @@ export default function ProcessAnimation() {
                                 background: 'hsl(220 10% 70%)',
                                 transformOrigin: 'left center'
                               }}
+                              initial={{ scaleX: 0 }}
                               animate={{
+                                scaleX: 1,
                                 background: index === 1 ? [
                                   'hsl(220 10% 70%)',
                                   'hsl(220 10% 70%)',
@@ -101,11 +103,9 @@ export default function ProcessAnimation() {
                                 ] : 'hsl(220 10% 70%)'
                               }}
                               transition={{
+                                scaleX: { delay: 0.5 + index * 0.2, duration: 0.4 },
                                 background: { delay: index === 1 ? LIVE_CALL_DELAY : 0, duration: 0.4 }
                               }}
-                              initial={{ scaleX: 0 }}
-                              animate={{ scaleX: 1 }}
-                              transition={{ delay: 0.5 + index * 0.2, duration: 0.4 }}
                             >
                               {/* Pulse indicator */}
                               <motion.div
@@ -115,19 +115,14 @@ export default function ProcessAnimation() {
                                     'hsl(25 95% 60%)',
                                     'hsl(25 95% 60%)',
                                     'hsl(142 71% 60%)'
-                                  ] : 'hsl(25 95% 60%)'
-                                }}
-                                transition={{
-                                  backgroundColor: { delay: index === 1 ? LIVE_CALL_DELAY : 0, duration: 0.4 }
-                                }}
-                                animate={{
+                                  ] : 'hsl(25 95% 60%)',
                                   scale: [1, 1.4, 1],
                                   opacity: [0.6, 1, 0.6]
                                 }}
                                 transition={{
-                                  duration: 1.8,
-                                  repeat: Infinity,
-                                  delay: index * 0.3
+                                  backgroundColor: { delay: index === 1 ? LIVE_CALL_DELAY : 0, duration: 0.4 },
+                                  scale: { duration: 1.8, repeat: Infinity, delay: index * 0.3 },
+                                  opacity: { duration: 1.8, repeat: Infinity, delay: index * 0.3 }
                                 }}
                               />
                             </motion.div>
@@ -139,6 +134,8 @@ export default function ProcessAnimation() {
                                 borderLeft: '3px solid transparent'
                               }}
                               animate={{
+                                opacity: 1,
+                                x: 0,
                                 backgroundColor: index === 1 ? [
                                   'hsl(220 10% 98%)',
                                   'hsl(220 10% 98%)', 
@@ -151,12 +148,12 @@ export default function ProcessAnimation() {
                                 ] : 'transparent'
                               }}
                               transition={{
+                                opacity: { delay: index * 0.1 + 0.3, duration: 0.4 },
+                                x: { delay: index * 0.1 + 0.3, duration: 0.4 },
                                 backgroundColor: { delay: index === 1 ? LIVE_CALL_DELAY : 0, duration: 0.4 },
                                 borderLeftColor: { delay: index === 1 ? LIVE_CALL_DELAY : 0, duration: 0.4 }
                               }}
                               initial={{ opacity: 0, x: -10 }}
-                              animate={{ opacity: 1, x: 0 }}
-                              transition={{ delay: index * 0.1 + 0.3, duration: 0.4 }}
                             >
                               <div className="flex items-center space-x-2">
                                 <motion.div
@@ -657,8 +654,8 @@ export default function ProcessAnimation() {
                         className="flex justify-between items-center p-2 rounded transition-all duration-400 ease-out"
                         data-state="connected"
                         style={{
-                          backgroundColor: currentStep >= 4 ? 'hsl(142 71% 95%)' : 'hsl(25 95% 95%)',
-                          borderLeft: currentStep >= 4 ? '3px solid hsl(142 71% 45%)' : '3px solid transparent'
+                          backgroundColor: currentStep >= 3 ? 'hsl(142 71% 95%)' : 'hsl(25 95% 95%)',
+                          borderLeft: currentStep >= 3 ? '3px solid hsl(142 71% 45%)' : '3px solid transparent'
                         }}
                         initial={{ opacity: 0, y: 8, scale: 0.95 }}
                         animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -667,7 +664,7 @@ export default function ProcessAnimation() {
                         <div className="flex items-center space-x-2">
                           <Users className="w-3 h-3 text-gray-600 dark:text-gray-400" />
                           <span className="text-gray-600 dark:text-gray-400">Contact:</span>
-                          {currentStep >= 4 && (
+                          {currentStep >= 3 && (
                             <motion.div
                               className="w-2 h-2 rounded-full bg-green-500"
                               initial={{ scale: 0, opacity: 0 }}
