@@ -542,53 +542,15 @@ export default function ProcessAnimation() {
                     </motion.div>
                   </div>
 
-                  {/* Meeting Details */}
+                  {/* Simple meeting confirmation */}
                   <motion.div
-                    className="mt-3 pt-3 border-t border-gray-100 dark:border-gray-700"
+                    className="mt-3 pt-3 border-t border-gray-100 dark:border-gray-700 text-xs text-center"
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     transition={{ delay: 1.8, duration: 0.4 }}
                   >
-                    <div className="text-xs text-center text-gray-600 dark:text-gray-400 mb-3">
+                    <div className="text-gray-600 dark:text-gray-400">
                       <span style={{ color: 'hsl(142 71% 45%)' }}>✓</span> Initial Meeting - Oct 15, 12pm
-                    </div>
-                    
-                    <div className="space-y-2">
-                      <motion.div
-                        className="flex items-center justify-between p-2 rounded bg-gray-50 dark:bg-gray-800"
-                        initial={{ opacity: 0, y: 5 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 2.0, duration: 0.3 }}
-                      >
-                        <div className="flex items-center space-x-2">
-                          <Users className="w-3 h-3 text-gray-600 dark:text-gray-400" />
-                          <span className="text-xs text-gray-600 dark:text-gray-400">Contact:</span>
-                        </div>
-                        <span className="text-xs font-medium text-gray-800 dark:text-gray-200">Sarah Johnson</span>
-                      </motion.div>
-
-                      <motion.div
-                        className="flex items-center justify-between p-2 rounded bg-gray-50 dark:bg-gray-800"
-                        initial={{ opacity: 0, y: 5 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 2.2, duration: 0.3 }}
-                      >
-                        <div className="flex items-center space-x-2">
-                          <Building2 className="w-3 h-3 text-gray-600 dark:text-gray-400" />
-                          <span className="text-xs text-gray-600 dark:text-gray-400">Company:</span>
-                        </div>
-                        <span className="text-xs font-medium text-gray-800 dark:text-gray-200">DataFlow</span>
-                      </motion.div>
-
-                      <motion.div
-                        className="flex items-center justify-between p-2 rounded bg-gray-50 dark:bg-gray-800"
-                        initial={{ opacity: 0, y: 5 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 2.4, duration: 0.3 }}
-                      >
-                        <span className="text-xs text-gray-600 dark:text-gray-400">Title:</span>
-                        <span className="text-xs font-medium text-gray-800 dark:text-gray-200">Security Director</span>
-                      </motion.div>
                     </div>
                   </motion.div>
                 </div>
@@ -673,46 +635,83 @@ export default function ProcessAnimation() {
 
                     {/* Meeting details become opportunity fields */}
                     <div className="space-y-2 text-sm">
-                      {/* Existing meeting fields that smoothly transition */}
+                      {/* Initial meeting contact info - appears first, then transforms */}
                       <motion.div
                         className="flex justify-between items-center p-2 rounded"
                         initial={{ backgroundColor: 'hsl(25 95% 95%)' }}
                         animate={{ backgroundColor: ['hsl(25 95% 95%)', 'hsl(25 95% 95%)', 'hsl(142 71% 95%)'] }}
                         transition={{ 
-                          delay: 2.2, 
+                          delay: 1.0, 
                           duration: 1,
-                          backgroundColor: { delay: getGreenDelay(2), duration: GREEN_D, ease: GREEN_EASE }
+                          backgroundColor: { delay: getGreenDelay(1), duration: GREEN_D, ease: GREEN_EASE }
                         }}
-                      >
-                        <span className="text-gray-600 dark:text-gray-400">Close Date:</span>
-                        <span className="font-medium">Nov 15, 2025</span>
-                      </motion.div>
-
-                      <motion.div
-                        className="flex justify-between items-center p-2 rounded transition-all duration-400 ease-out"
-                        data-state="connected"
-                        style={{
-                          backgroundColor: currentStep >= 3 ? 'hsl(142 71% 95%)' : 'hsl(25 95% 95%)',
-                          borderLeft: currentStep >= 3 ? '3px solid hsl(142 71% 45%)' : '3px solid transparent'
-                        }}
-                        initial={{ opacity: 0, y: 8, scale: 0.95 }}
-                        animate={{ opacity: 1, y: 0, scale: 1 }}
-                        transition={{ delay: 2.4, duration: 0.4, ease: "easeOut" }}
                       >
                         <div className="flex items-center space-x-2">
                           <Users className="w-3 h-3 text-gray-600 dark:text-gray-400" />
                           <span className="text-gray-600 dark:text-gray-400">Contact:</span>
-                          {currentStep >= 3 && (
-                            <motion.div
-                              className="w-2 h-2 rounded-full bg-green-500"
-                              initial={{ scale: 0, opacity: 0 }}
-                              animate={{ scale: 1, opacity: 1 }}
-                              transition={{ delay: GREEN_T, duration: 0.2, ease: "backOut" }}
-                            />
-                          )}
                         </div>
                         <span className="font-medium">Sarah Johnson</span>
                       </motion.div>
+
+                      {/* Meeting date becomes close date */}
+                      <motion.div
+                        className="flex justify-between items-center p-2 rounded"
+                        initial={{ backgroundColor: 'hsl(25 95% 95%)' }}
+                        animate={{ backgroundColor: ['hsl(25 95% 95%)', 'hsl(25 95% 95%)', 'hsl(142 71% 95%)'] }}
+                        transition={{ 
+                          delay: 1.2, 
+                          duration: 1,
+                          backgroundColor: { delay: getGreenDelay(2), duration: GREEN_D, ease: GREEN_EASE }
+                        }}
+                      >
+                        <motion.span 
+                          className="text-gray-600 dark:text-gray-400"
+                          animate={{ 
+                            opacity: [1, 0, 1] 
+                          }}
+                          transition={{ delay: 2.0, duration: 0.6 }}
+                        >
+                          {/* Text transforms from Meeting Date to Close Date */}
+                          <motion.span
+                            initial={{ opacity: 1 }}
+                            animate={{ opacity: 0 }}
+                            transition={{ delay: 2.0, duration: 0.3 }}
+                          >
+                            Meeting Date:
+                          </motion.span>
+                          <motion.span
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            transition={{ delay: 2.3, duration: 0.3 }}
+                          >
+                            Close Date:
+                          </motion.span>
+                        </motion.span>
+                        <motion.span 
+                          className="font-medium"
+                          animate={{ 
+                            opacity: [1, 0, 1] 
+                          }}
+                          transition={{ delay: 2.0, duration: 0.6 }}
+                        >
+                          {/* Date transforms from Oct 15 to Nov 15 */}
+                          <motion.span
+                            initial={{ opacity: 1 }}
+                            animate={{ opacity: 0 }}
+                            transition={{ delay: 2.0, duration: 0.3 }}
+                          >
+                            Oct 15, 2025
+                          </motion.span>
+                          <motion.span
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            transition={{ delay: 2.3, duration: 0.3 }}
+                          >
+                            Nov 15, 2025
+                          </motion.span>
+                        </motion.span>
+                      </motion.div>
+
 
                       {/* New CRM fields appear smoothly */}
                       <motion.div
