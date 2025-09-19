@@ -9,7 +9,7 @@ export default function ProcessAnimation() {
   useEffect(() => {
     const timer = setInterval(() => {
       setCurrentStep((prev) => (prev + 1) % totalSteps);
-    }, currentStep === 4 ? 8000 : 6000); // Much longer timing for comprehension
+    }, 3000); // All sections now 3 seconds
 
     return () => clearInterval(timer);
   }, [currentStep]);
@@ -205,7 +205,7 @@ export default function ProcessAnimation() {
                         }}
                         transition={{ 
                           duration: 2.5,
-                          delay: 2.5 + index * 0.1,  // Closer timing for concurrency
+                          delay: 0.5 + index * 0.05,  // Faster for 3 second section
                           repeat: Infinity,
                           repeatDelay: 1,
                           ease: "easeInOut"
@@ -234,7 +234,7 @@ export default function ProcessAnimation() {
                         }}
                         transition={{ 
                           duration: 2,
-                          delay: 2.8 + index * 0.1,  // Start earlier and closer together
+                          delay: 0.8 + index * 0.05,  // Faster for 3 second section
                           repeat: Infinity,
                           repeatDelay: 1.5,
                           ease: "easeInOut"
@@ -280,7 +280,7 @@ export default function ProcessAnimation() {
                 className="relative"
                 initial={{ scale: 0, x: 100 }}
                 animate={{ scale: 1, x: 0 }}
-                transition={{ delay: 1, type: "spring", stiffness: 120, damping: 15 }}
+                transition={{ delay: 0.3, type: "spring", stiffness: 120, damping: 15 }}
               >
                 {/* Calendar Grid Layout */}
                 <div className="bg-white dark:bg-gray-900 border-2 border-gray-200 dark:border-gray-700 rounded-lg p-4 w-64 h-48">
@@ -329,12 +329,12 @@ export default function ProcessAnimation() {
                         className="flex-1 rounded text-white text-xs px-2 py-1 font-medium"
                         initial={{ backgroundColor: 'hsl(0 0% 100% / 0)', border: '1px dashed #d1d5db' }}
                         animate={{ backgroundColor: 'hsl(142 71% 45%)' }}
-                        transition={{ delay: 2, duration: 1.5 }}
+                        transition={{ delay: 1, duration: 1 }}
                       >
                         <motion.span
                           initial={{ opacity: 0 }}
                           animate={{ opacity: 1 }}
-                          transition={{ delay: 3 }}
+                          transition={{ delay: 1.5 }}
                         >
                           Initial Meeting
                         </motion.span>
@@ -382,16 +382,6 @@ export default function ProcessAnimation() {
           {/* Step 4: Meeting Flows to CRM Opportunity */}
           {currentStep === 3 && (
             <div className="relative w-full h-full flex items-center justify-center">
-              {/* Calendar fading out on the left */}
-              <motion.div
-                className="absolute left-0"
-                initial={{ opacity: 1, x: 0, scale: 1 }}
-                animate={{ opacity: 0.3, x: -100, scale: 0.7 }}
-                transition={{ duration: 2, ease: "easeInOut" }}
-              >
-                <Calendar className="w-12 h-12" style={{ color: 'hsl(142 71% 45%)' }} />
-                <div className="text-xs text-center mt-1 text-gray-600 dark:text-gray-300">Booked</div>
-              </motion.div>
 
               <div className="flex items-center space-x-16">
                 {/* Calendar/Meeting */}
@@ -399,7 +389,7 @@ export default function ProcessAnimation() {
                   className="relative"
                   initial={{ scale: 0, x: -100 }}
                   animate={{ scale: 1, x: 0 }}
-                  transition={{ delay: 1, type: "spring", stiffness: 150, damping: 12 }}
+                  transition={{ delay: 0.2, type: "spring", stiffness: 150, damping: 12 }}
                 >
                   <Calendar className="w-16 h-16" style={{ color: 'hsl(142 71% 45%)' }} />
                   <motion.div
@@ -418,7 +408,7 @@ export default function ProcessAnimation() {
                   className="relative"
                   initial={{ scaleX: 0, opacity: 0 }}
                   animate={{ scaleX: 1, opacity: 1 }}
-                  transition={{ delay: 1.5, duration: 1.5 }}
+                  transition={{ delay: 0.8, duration: 1 }}
                 >
                   <svg width="80" height="20" viewBox="0 0 80 20">
                     <defs>
@@ -489,7 +479,7 @@ export default function ProcessAnimation() {
                   }}
                   transition={{ 
                     delay: 0.5, 
-                    duration: 5,
+                    duration: 2.5,
                     times: [0, 0.3, 0.6, 0.7, 0.8, 1], 
                     ease: "easeInOut" 
                   }}
@@ -520,7 +510,7 @@ export default function ProcessAnimation() {
                   className="absolute inset-0 flex items-center justify-center"
                   initial={{ scale: 0, opacity: 0 }}
                   animate={{ scale: 1, opacity: 1 }}
-                  transition={{ delay: 5.5, duration: 1, type: "spring", stiffness: 150 }}
+                  transition={{ delay: 2.5, duration: 0.5, type: "spring", stiffness: 150 }}
                 >
                   <div className="flex space-x-6">
                     {[0, 1, 2].map((index) => (
@@ -529,7 +519,7 @@ export default function ProcessAnimation() {
                         initial={{ scale: 0, y: 50, rotate: -180 }}
                         animate={{ scale: 1, y: 0, rotate: 0 }}
                         transition={{ 
-                          delay: 6 + index * 0.2, 
+                          delay: 2.8 + index * 0.1, 
                           type: "spring",
                           stiffness: 200,
                           damping: 8
@@ -547,7 +537,7 @@ export default function ProcessAnimation() {
                   style={{ color: 'hsl(142 71% 45%)' }}
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 7, duration: 1 }}
+                  transition={{ delay: 2.9, duration: 0.1 }}
                 >
                   Revenue Generated!
                 </motion.div>
