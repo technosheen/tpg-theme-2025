@@ -537,31 +537,31 @@ export default function ProcessAnimation() {
                         }}
                         transition={{ 
                           opacity: { delay: 2.0, duration: 0.4, ease: "easeOut" },
-                          y: { delay: BOUNCE_S, duration: 0.5, ease: [0.22, 0.61, 0.36, 1] },
-                          scale: { delay: BOUNCE_S, duration: 0.5, ease: [0.22, 0.61, 0.36, 1] },
+                          y: { delay: BOUNCE_S, duration: 0.7, ease: [0.22, 0.61, 0.36, 1] },
+                          scale: { delay: BOUNCE_S, duration: 0.7, ease: [0.22, 0.61, 0.36, 1] },
                           backgroundColor: { delay: BOUNCE_S, duration: 0.1, ease: "easeOut" }
                         }}
                       >
                         <span className="text-gray-600 dark:text-gray-400">Stage:</span>
                         
                         
-                        {/* Qualified Lead disappears at bottom of bounce */}
+                        {/* Qualified Lead fades out smoothly at bottom of bounce */}
                         <motion.span
                           className="font-medium absolute right-2"
                           initial={{ opacity: 0 }}
                           animate={{ opacity: [0, 1, 1, 0] }}
-                          transition={{ delay: 2.4, duration: 2.65, times: [0, 0.18, 0.999, 1] }}
+                          transition={{ delay: 2.4, duration: 2.85, times: [0, 0.17, 0.985, 1] }}
                         >
                           Qualified Lead
                         </motion.span>
                         
-                        {/* Closed Won appears at bottom of bounce */}
+                        {/* Closed Won fades in smoothly at bottom of bounce */}
                         <motion.span
                           className="font-bold absolute right-2"
                           style={{ color: 'hsl(142 71% 45%)' }}
                           initial={{ opacity: 0 }}
                           animate={{ opacity: 1 }}
-                          transition={{ delay: BOUNCE_S + 0.25, duration: 0.1 }}
+                          transition={{ delay: BOUNCE_S + 0.35, duration: 0.3, ease: "easeOut" }}
                         >
                           Closed Won
                         </motion.span>
