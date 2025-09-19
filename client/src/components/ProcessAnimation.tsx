@@ -571,7 +571,7 @@ export default function ProcessAnimation() {
                     transition={{ 
                       scale: { delay: 1.4, type: "spring", stiffness: 800, damping: 12 },
                       opacity: { delay: 1.4, type: "spring", stiffness: 800, damping: 12 },
-                      backgroundColor: { delay: 5.2, duration: 1.0 }
+                      backgroundColor: { delay: 4.8, duration: 0.05 }
                     }}
                   >
                     {/* Building icon disappears instantly */}
