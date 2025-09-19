@@ -579,7 +579,7 @@ export default function ProcessAnimation() {
               >
                 {/* CRM Opportunity Card */}
                 <motion.div
-                  className="bg-white dark:bg-gray-900 border-2 rounded-lg p-6 relative w-96 min-h-[320px] max-w-md"
+                  className="bg-white dark:bg-gray-900 border-2 rounded-lg p-5 relative w-96"
                   initial={{ borderColor: 'hsl(25 95% 53%)' }}
                   animate={{ 
                     borderColor: stageText === 'Closed Won' ? 'hsl(142 71% 45%)' : 'hsl(25 95% 53%)'
@@ -594,7 +594,7 @@ export default function ProcessAnimation() {
                   </div>
 
                   {/* Opportunity Fields */}
-                  <div className="space-y-2 text-sm">
+                  <div className="space-y-3 text-sm">
                     
                     {/* Contact Field */}
                     <motion.div
