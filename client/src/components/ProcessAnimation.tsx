@@ -9,21 +9,21 @@ export default function ProcessAnimation() {
   useEffect(() => {
     const timer = setInterval(() => {
       setCurrentStep((prev) => (prev + 1) % totalSteps);
-    }, currentStep === 4 ? 4000 : 2500); // Linger longer on money step
+    }, currentStep === 4 ? 8000 : 6000); // Much longer timing for comprehension
 
     return () => clearInterval(timer);
   }, [currentStep]);
 
   return (
-    <div className="relative w-full max-w-2xl mx-auto h-96 overflow-hidden" data-testid="process-animation">
+    <div className="relative w-full max-w-4xl mx-auto h-96 overflow-hidden" data-testid="process-animation">
       <AnimatePresence mode="wait">
         <motion.div
           key={currentStep}
           className="absolute inset-0 flex items-center justify-center"
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          exit={{ opacity: 0, scale: 1.1 }}
-          transition={{ duration: 0.6, ease: "easeInOut" }}
+          initial={{ opacity: 0, x: 50 }}
+          animate={{ opacity: 1, x: 0 }}
+          exit={{ opacity: 0, x: -50 }}
+          transition={{ duration: 1, ease: "easeInOut" }}
         >
           
           {/* Step 1: Multiple AI Calls */}
@@ -49,20 +49,20 @@ export default function ProcessAnimation() {
                           <motion.div
                             key={index}
                             className="flex items-center justify-between p-1 rounded text-xs"
-                            initial={{ backgroundColor: 'transparent' }}
+                            initial={{ backgroundColor: 'hsl(0 0% 100% / 0)' }}
                             animate={{ 
                               backgroundColor: [
-                                'transparent', 
+                                'hsl(0 0% 100% / 0)', 
                                 'hsl(220 100% 95%)', 
                                 'hsl(142 71% 95%)',
-                                'transparent'
+                                'hsl(0 0% 100% / 0)'
                               ]
                             }}
                             transition={{ 
-                              duration: 3, 
-                              delay: index * 0.4,
+                              duration: 5, 
+                              delay: index * 0.8,
                               repeat: Infinity,
-                              repeatDelay: 2
+                              repeatDelay: 4
                             }}
                           >
                             <div className="flex-1">
@@ -80,10 +80,10 @@ export default function ProcessAnimation() {
                                 opacity: [0, 1, 1, 0]
                               }}
                               transition={{ 
-                                duration: 2.5, 
-                                delay: index * 0.4 + 0.5,
+                                duration: 4, 
+                                delay: index * 0.8 + 1,
                                 repeat: Infinity,
-                                repeatDelay: 2.5
+                                repeatDelay: 5
                               }}
                             >
                               <Phone className="w-3 h-3" style={{ color: 'hsl(220 100% 50%)' }} />
@@ -117,7 +117,7 @@ export default function ProcessAnimation() {
                               '0 0 0 0 hsla(220, 100%, 50%, 0)'
                             ]
                           }}
-                          transition={{ duration: 2, repeat: Infinity }}
+                          transition={{ duration: 3, repeat: Infinity }}
                         >
                           <span className="font-bold text-sm">AI</span>
                         </motion.div>
@@ -129,7 +129,7 @@ export default function ProcessAnimation() {
                           className="text-xs mt-1"
                           style={{ color: 'hsl(220 100% 50%)' }}
                           animate={{ opacity: [0.5, 1, 0.5] }}
-                          transition={{ duration: 1.5, repeat: Infinity }}
+                          transition={{ duration: 2.5, repeat: Infinity }}
                         >
                           5 Active Calls
                         </motion.div>
@@ -144,13 +144,35 @@ export default function ProcessAnimation() {
           {/* Step 2: Human Conversation Flow */}
           {currentStep === 1 && (
             <div className="relative w-full h-full flex items-center justify-center">
+              {/* AI Dialer fading out and moving right */}
+              <motion.div
+                className="absolute left-0"
+                initial={{ opacity: 1, x: 0, scale: 1 }}
+                animate={{ opacity: 0.3, x: 100, scale: 0.7 }}
+                transition={{ duration: 2, ease: "easeInOut" }}
+              >
+                <div className="bg-white dark:bg-gray-900 border-2 border-blue-500 rounded-lg p-3 w-24">
+                  <div className="text-center">
+                    <div className="w-12 h-12 mx-auto rounded-full flex items-center justify-center border-2" 
+                         style={{ 
+                           backgroundColor: 'hsl(220 100% 95%)', 
+                           borderColor: 'hsl(220 100% 50%)',
+                           color: 'hsl(220 100% 50%)'
+                         }}>
+                      <span className="font-bold text-xs">AI</span>
+                    </div>
+                    <div className="text-xs text-gray-600 dark:text-gray-300">Connected</div>
+                  </div>
+                </div>
+              </motion.div>
+
               <div className="flex items-center space-x-12">
                 {/* Seller (xDR) */}
                 <motion.div
                   className="relative"
-                  initial={{ scale: 0, x: -50 }}
+                  initial={{ scale: 0, x: -100 }}
                   animate={{ scale: 1, x: 0 }}
-                  transition={{ type: "spring", stiffness: 150, damping: 12 }}
+                  transition={{ delay: 1, type: "spring", stiffness: 150, damping: 12 }}
                 >
                   <div className="w-20 h-20 rounded-full flex items-center justify-center border-4" 
                        style={{ 
@@ -184,10 +206,10 @@ export default function ProcessAnimation() {
                       initial={{ scaleX: 0 }}
                       animate={{ scaleX: [0, 1, 0] }}
                       transition={{ 
-                        delay: 0.8 + index * 0.3, 
-                        duration: 1.5,
+                        delay: 2 + index * 0.5, 
+                        duration: 2.5,
                         repeat: Infinity,
-                        repeatDelay: 2
+                        repeatDelay: 4
                       }}
                     />
                   ))}
@@ -203,10 +225,10 @@ export default function ProcessAnimation() {
                       initial={{ scaleX: 0 }}
                       animate={{ scaleX: [0, -1, 0] }}
                       transition={{ 
-                        delay: 1.5 + index * 0.4, 
-                        duration: 1.5,
+                        delay: 3 + index * 0.6, 
+                        duration: 2.5,
                         repeat: Infinity,
-                        repeatDelay: 2
+                        repeatDelay: 4
                       }}
                     />
                   ))}
@@ -215,9 +237,9 @@ export default function ProcessAnimation() {
                 {/* Prospect */}
                 <motion.div
                   className="relative"
-                  initial={{ scale: 0, x: 50 }}
+                  initial={{ scale: 0, x: 100 }}
                   animate={{ scale: 1, x: 0 }}
-                  transition={{ delay: 0.3, type: "spring", stiffness: 150, damping: 12 }}
+                  transition={{ delay: 1.5, type: "spring", stiffness: 150, damping: 12 }}
                 >
                   <div className="w-20 h-20 rounded-full flex items-center justify-center border-4" 
                        style={{ 
@@ -243,11 +265,30 @@ export default function ProcessAnimation() {
           {/* Step 3: Calendar Booking */}
           {currentStep === 2 && (
             <div className="relative w-full h-full flex items-center justify-center">
+              {/* Conversation flowing out to the left */}
+              <motion.div
+                className="absolute left-0"
+                initial={{ opacity: 1, x: 0, scale: 1 }}
+                animate={{ opacity: 0.3, x: -150, scale: 0.6 }}
+                transition={{ duration: 2, ease: "easeInOut" }}
+              >
+                <div className="flex items-center space-x-4">
+                  <div className="w-12 h-12 rounded-full flex items-center justify-center border-2" 
+                       style={{ 
+                         backgroundColor: 'hsl(142 71% 95%)', 
+                         borderColor: 'hsl(142 71% 45%)'
+                       }}>
+                    <Users className="w-6 h-6" style={{ color: 'hsl(142 71% 45%)' }} />
+                  </div>
+                  <div className="text-xs text-gray-600 dark:text-gray-300">Connected</div>
+                </div>
+              </motion.div>
+
               <motion.div
                 className="relative"
-                initial={{ scale: 0, y: 50 }}
-                animate={{ scale: 1, y: 0 }}
-                transition={{ type: "spring", stiffness: 120, damping: 15 }}
+                initial={{ scale: 0, x: 100 }}
+                animate={{ scale: 1, x: 0 }}
+                transition={{ delay: 1, type: "spring", stiffness: 120, damping: 15 }}
               >
                 {/* Calendar Grid Layout */}
                 <div className="bg-white dark:bg-gray-900 border-2 border-gray-200 dark:border-gray-700 rounded-lg p-4 w-64 h-48">
@@ -294,14 +335,14 @@ export default function ProcessAnimation() {
                       <div className="w-12 text-xs text-gray-500 dark:text-gray-400">12pm</div>
                       <motion.div
                         className="flex-1 rounded text-white text-xs px-2 py-1 font-medium"
-                        initial={{ backgroundColor: 'transparent', border: '1px dashed #d1d5db' }}
+                        initial={{ backgroundColor: 'hsl(0 0% 100% / 0)', border: '1px dashed #d1d5db' }}
                         animate={{ backgroundColor: 'hsl(142 71% 45%)' }}
-                        transition={{ delay: 1, duration: 0.8 }}
+                        transition={{ delay: 2, duration: 1.5 }}
                       >
                         <motion.span
                           initial={{ opacity: 0 }}
                           animate={{ opacity: 1 }}
-                          transition={{ delay: 1.5 }}
+                          transition={{ delay: 3 }}
                         >
                           Initial Meeting
                         </motion.span>
@@ -338,7 +379,7 @@ export default function ProcessAnimation() {
                   style={{ backgroundColor: 'hsl(142 71% 45%)' }}
                   initial={{ scale: 0, opacity: 0 }}
                   animate={{ scale: 1, opacity: 1 }}
-                  transition={{ delay: 2, type: "spring", stiffness: 200 }}
+                  transition={{ delay: 4, type: "spring", stiffness: 200 }}
                 >
                   <span className="text-white font-bold text-sm">✓</span>
                 </motion.div>
@@ -349,13 +390,24 @@ export default function ProcessAnimation() {
           {/* Step 4: Meeting Flows to CRM Opportunity */}
           {currentStep === 3 && (
             <div className="relative w-full h-full flex items-center justify-center">
+              {/* Calendar fading out on the left */}
+              <motion.div
+                className="absolute left-0"
+                initial={{ opacity: 1, x: 0, scale: 1 }}
+                animate={{ opacity: 0.3, x: -100, scale: 0.7 }}
+                transition={{ duration: 2, ease: "easeInOut" }}
+              >
+                <Calendar className="w-12 h-12" style={{ color: 'hsl(142 71% 45%)' }} />
+                <div className="text-xs text-center mt-1 text-gray-600 dark:text-gray-300">Booked</div>
+              </motion.div>
+
               <div className="flex items-center space-x-16">
                 {/* Calendar/Meeting */}
                 <motion.div
                   className="relative"
-                  initial={{ scale: 0, x: -50 }}
+                  initial={{ scale: 0, x: -100 }}
                   animate={{ scale: 1, x: 0 }}
-                  transition={{ type: "spring", stiffness: 150, damping: 12 }}
+                  transition={{ delay: 1, type: "spring", stiffness: 150, damping: 12 }}
                 >
                   <Calendar className="w-16 h-16" style={{ color: 'hsl(142 71% 45%)' }} />
                   <motion.div
@@ -374,7 +426,7 @@ export default function ProcessAnimation() {
                   className="relative"
                   initial={{ scaleX: 0, opacity: 0 }}
                   animate={{ scaleX: 1, opacity: 1 }}
-                  transition={{ delay: 0.8, duration: 1 }}
+                  transition={{ delay: 1.5, duration: 1.5 }}
                 >
                   <svg width="80" height="20" viewBox="0 0 80 20">
                     <defs>
@@ -432,13 +484,24 @@ export default function ProcessAnimation() {
           {/* Step 5: Opportunity Flows to Money */}
           {currentStep === 4 && (
             <div className="relative w-full h-full flex items-center justify-center">
+              {/* CRM opportunity fading from left */}
+              <motion.div
+                className="absolute left-0"
+                initial={{ opacity: 1, x: 0, scale: 1 }}
+                animate={{ opacity: 0.3, x: -120, scale: 0.7 }}
+                transition={{ duration: 2, ease: "easeInOut" }}
+              >
+                <Building2 className="w-12 h-12" style={{ color: 'hsl(25 95% 53%)' }} />
+                <div className="text-xs text-center mt-1 text-gray-600 dark:text-gray-300">Created</div>
+              </motion.div>
+
               <div className="flex items-center space-x-16">
                 {/* CRM Opportunity */}
                 <motion.div
                   className="relative"
-                  initial={{ scale: 0, x: -50 }}
+                  initial={{ scale: 0, x: -100 }}
                   animate={{ scale: 1, x: 0 }}
-                  transition={{ type: "spring", stiffness: 150, damping: 12 }}
+                  transition={{ delay: 1, type: "spring", stiffness: 150, damping: 12 }}
                 >
                   <Building2 className="w-16 h-16" style={{ color: 'hsl(25 95% 53%)' }} />
                   <motion.div
@@ -457,7 +520,7 @@ export default function ProcessAnimation() {
                   className="relative"
                   initial={{ scaleX: 0, opacity: 0 }}
                   animate={{ scaleX: 1, opacity: 1 }}
-                  transition={{ delay: 0.8, duration: 1 }}
+                  transition={{ delay: 1.8, duration: 1.5 }}
                 >
                   <svg width="100" height="40" viewBox="0 0 100 40">
                     <defs>
@@ -490,10 +553,10 @@ export default function ProcessAnimation() {
                         initial={{ x: 10, opacity: 0 }}
                         animate={{ x: 80, opacity: [0, 1, 0] }}
                         transition={{ 
-                          delay: 1.2 + index * 0.3, 
-                          duration: 1.5,
+                          delay: 2.5 + index * 0.5, 
+                          duration: 2.5,
                           repeat: Infinity,
-                          repeatDelay: 2
+                          repeatDelay: 4
                         }}
                       >
                         $
@@ -507,7 +570,7 @@ export default function ProcessAnimation() {
                   className="relative"
                   initial={{ scale: 0 }}
                   animate={{ scale: 1 }}
-                  transition={{ delay: 1.2, type: "spring", stiffness: 150, damping: 10 }}
+                  transition={{ delay: 2.8, type: "spring", stiffness: 150, damping: 10 }}
                 >
                   <div className="flex space-x-2">
                     {[0, 1, 2].map((index) => (
@@ -516,7 +579,7 @@ export default function ProcessAnimation() {
                         initial={{ scale: 0, y: 50, rotate: -180 }}
                         animate={{ scale: 1, y: 0, rotate: 0 }}
                         transition={{ 
-                          delay: 1.5 + index * 0.15, 
+                          delay: 3.2 + index * 0.25, 
                           type: "spring",
                           stiffness: 200,
                           damping: 8
@@ -538,7 +601,7 @@ export default function ProcessAnimation() {
                         x: Math.cos(index * 30 * Math.PI / 180) * 60,
                         y: Math.sin(index * 30 * Math.PI / 180) * 60
                       }}
-                      transition={{ delay: 2 + index * 0.05, duration: 1.2 }}
+                      transition={{ delay: 4 + index * 0.1, duration: 2 }}
                     />
                   ))}
                 </motion.div>
