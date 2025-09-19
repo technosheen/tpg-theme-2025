@@ -535,8 +535,8 @@ export default function ProcessAnimation() {
                           backgroundColor: { delay: CLOSED_WON_T, duration: 0.12, ease: "easeOut" }
                         }}
                       >
-                        <span className="text-gray-600 dark:text-gray-400">Date:</span>
-                        <span className="font-medium">Oct 15, 2025</span>
+                        <span className="text-gray-600 dark:text-gray-400">Close Date:</span>
+                        <span className="font-medium">Nov 15, 2025</span>
                       </motion.div>
 
                       <motion.div
