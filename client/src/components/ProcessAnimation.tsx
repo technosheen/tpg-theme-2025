@@ -32,27 +32,70 @@ export default function ProcessAnimation() {
               <div className="text-center">
                 {/* Multiple Phone Calls with AI hub */}
                 <div className="relative flex items-center justify-center">
-                  {/* Left side calls */}
+                  {/* Multiple calls radiating from AI */}
                   <div className="relative mr-16">
-                    {[0, 1, 2].map((index) => (
+                    {[0, 1, 2, 3, 4].map((index) => (
                       <motion.div
                         key={index}
                         className="absolute"
                         style={{ 
-                          top: `${(index - 1) * 60}px`,
-                          left: `${-30 + Math.cos(index * 45 * Math.PI / 180) * 40}px`
+                          top: `${Math.sin(index * 72 * Math.PI / 180) * 80}px`,
+                          left: `${Math.cos(index * 72 * Math.PI / 180) * 80 - 40}px`
                         }}
                         initial={{ scale: 0, opacity: 0 }}
                         animate={{ scale: 1, opacity: 1 }}
-                        transition={{ delay: index * 0.2, type: "spring" }}
+                        transition={{ delay: index * 0.15, type: "spring", stiffness: 200 }}
                       >
                         <div className="relative">
-                          <Phone className="w-10 h-10" style={{ color: 'hsl(220 100% 50%)' }} />
                           <motion.div
-                            className="absolute inset-0 border-2 rounded-full"
-                            style={{ borderColor: 'hsl(220 100% 50%)' }}
-                            animate={{ scale: [1, 1.8, 1], opacity: [0.8, 0, 0.8] }}
-                            transition={{ duration: 2, repeat: Infinity, delay: index * 0.3 }}
+                            animate={{ 
+                              rotate: [0, 5, -5, 0],
+                              scale: [1, 1.1, 1]
+                            }}
+                            transition={{ 
+                              duration: 2, 
+                              repeat: Infinity, 
+                              delay: index * 0.2,
+                              ease: "easeInOut"
+                            }}
+                          >
+                            <Phone className="w-8 h-8" style={{ color: 'hsl(220 100% 50%)' }} />
+                          </motion.div>
+                          {/* Multiple ring waves */}
+                          {[0, 1, 2].map((waveIndex) => (
+                            <motion.div
+                              key={waveIndex}
+                              className="absolute inset-0 border-2 rounded-full"
+                              style={{ borderColor: 'hsl(220 100% 50%)' }}
+                              animate={{ 
+                                scale: [1, 2.5, 1], 
+                                opacity: [0.8, 0, 0.8] 
+                              }}
+                              transition={{ 
+                                duration: 2.5, 
+                                repeat: Infinity, 
+                                delay: index * 0.3 + waveIndex * 0.8
+                              }}
+                            />
+                          ))}
+                          {/* Connection line to AI */}
+                          <motion.div
+                            className="absolute top-1/2 left-1/2 h-0.5 origin-left"
+                            style={{ 
+                              width: '80px',
+                              backgroundColor: 'hsl(220 100% 50%)',
+                              transform: `rotate(${index * 72 + 180}deg) translateY(-50%)`,
+                              opacity: 0.3
+                            }}
+                            animate={{ 
+                              scaleX: [0, 1, 0.7],
+                              opacity: [0, 0.6, 0.3]
+                            }}
+                            transition={{ 
+                              duration: 3, 
+                              repeat: Infinity, 
+                              delay: index * 0.4
+                            }}
                           />
                         </div>
                       </motion.div>
@@ -61,25 +104,59 @@ export default function ProcessAnimation() {
 
                   {/* AI Center Hub */}
                   <motion.div
-                    className="relative"
+                    className="relative z-10"
                     initial={{ scale: 0 }}
                     animate={{ scale: 1 }}
-                    transition={{ delay: 0.5, type: "spring", stiffness: 200 }}
+                    transition={{ delay: 0.8, type: "spring", stiffness: 200 }}
                   >
-                    <div className="w-20 h-20 rounded-full flex items-center justify-center border-3" 
-                         style={{ 
-                           backgroundColor: 'hsl(220 100% 95%)', 
-                           borderColor: 'hsl(220 100% 50%)',
-                           color: 'hsl(220 100% 50%)'
-                         }}>
-                      <span className="font-bold text-lg">AI</span>
-                    </div>
+                    <motion.div 
+                      className="w-24 h-24 rounded-full flex items-center justify-center border-4" 
+                      style={{ 
+                        backgroundColor: 'hsl(220 100% 95%)', 
+                        borderColor: 'hsl(220 100% 50%)',
+                        color: 'hsl(220 100% 50%)'
+                      }}
+                      animate={{ 
+                        boxShadow: [
+                          '0 0 0 0 hsla(220, 100%, 50%, 0.7)',
+                          '0 0 0 20px hsla(220, 100%, 50%, 0)',
+                          '0 0 0 0 hsla(220, 100%, 50%, 0)'
+                        ]
+                      }}
+                      transition={{ duration: 2, repeat: Infinity, delay: 1 }}
+                    >
+                      <motion.span 
+                        className="font-bold text-xl"
+                        animate={{ scale: [1, 1.1, 1] }}
+                        transition={{ duration: 2, repeat: Infinity, delay: 1.2 }}
+                      >
+                        AI
+                      </motion.span>
+                    </motion.div>
+                    {/* Processing indicator */}
                     <motion.div
-                      className="absolute inset-0 border-3 rounded-full"
-                      style={{ borderColor: 'hsl(220 100% 50%)' }}
-                      animate={{ scale: [1, 1.3, 1], opacity: [0.6, 0.2, 0.6] }}
-                      transition={{ duration: 2, repeat: Infinity }}
-                    />
+                      className="absolute -bottom-2 left-1/2 transform -translate-x-1/2 flex space-x-1"
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      transition={{ delay: 1.5 }}
+                    >
+                      {[0, 1, 2].map((index) => (
+                        <motion.div
+                          key={index}
+                          className="w-1 h-1 rounded-full"
+                          style={{ backgroundColor: 'hsl(220 100% 50%)' }}
+                          animate={{ 
+                            scale: [1, 1.5, 1],
+                            opacity: [0.5, 1, 0.5]
+                          }}
+                          transition={{ 
+                            duration: 1, 
+                            repeat: Infinity, 
+                            delay: index * 0.2
+                          }}
+                        />
+                      ))}
+                    </motion.div>
                   </motion.div>
                 </div>
               </div>
@@ -105,7 +182,7 @@ export default function ProcessAnimation() {
                     <Users className="w-10 h-10" style={{ color: 'hsl(142 71% 45%)' }} />
                   </div>
                   <motion.div
-                    className="absolute -bottom-2 left-1/2 transform -translate-x-1/2 text-xs font-medium"
+                    className="absolute -bottom-6 left-1/2 transform -translate-x-1/2 text-sm font-bold"
                     style={{ color: 'hsl(142 71% 45%)' }}
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
@@ -153,7 +230,6 @@ export default function ProcessAnimation() {
                         repeat: Infinity,
                         repeatDelay: 2
                       }}
-                      style={{ transformOrigin: 'right' }}
                     />
                   ))}
                 </div>
@@ -173,7 +249,7 @@ export default function ProcessAnimation() {
                     <Users className="w-10 h-10" style={{ color: 'hsl(220 100% 50%)' }} />
                   </div>
                   <motion.div
-                    className="absolute -bottom-2 left-1/2 transform -translate-x-1/2 text-xs font-medium"
+                    className="absolute -bottom-6 left-1/2 transform -translate-x-1/2 text-sm font-bold"
                     style={{ color: 'hsl(220 100% 50%)' }}
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
@@ -305,7 +381,7 @@ export default function ProcessAnimation() {
                 >
                   <Calendar className="w-16 h-16" style={{ color: 'hsl(142 71% 45%)' }} />
                   <motion.div
-                    className="absolute -bottom-2 left-1/2 transform -translate-x-1/2 text-xs font-medium whitespace-nowrap"
+                    className="absolute -bottom-6 left-1/2 transform -translate-x-1/2 text-sm font-bold whitespace-nowrap"
                     style={{ color: 'hsl(142 71% 45%)' }}
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
@@ -362,7 +438,7 @@ export default function ProcessAnimation() {
                     <span className="text-white text-xs font-bold">O</span>
                   </motion.div>
                   <motion.div
-                    className="absolute -bottom-2 left-1/2 transform -translate-x-1/2 text-xs font-medium"
+                    className="absolute -bottom-6 left-1/2 transform -translate-x-1/2 text-sm font-bold"
                     style={{ color: 'hsl(25 95% 53%)' }}
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
@@ -388,7 +464,7 @@ export default function ProcessAnimation() {
                 >
                   <Building2 className="w-16 h-16" style={{ color: 'hsl(25 95% 53%)' }} />
                   <motion.div
-                    className="absolute -bottom-2 left-1/2 transform -translate-x-1/2 text-xs font-medium"
+                    className="absolute -bottom-6 left-1/2 transform -translate-x-1/2 text-sm font-bold"
                     style={{ color: 'hsl(25 95% 53%)' }}
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
