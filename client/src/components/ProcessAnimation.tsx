@@ -7,7 +7,7 @@ export default function ProcessAnimation() {
   const [stageText, setStageText] = useState("Qualified Lead");
   const totalSteps = 5;
 
-  const BOUNCE_S = 3.0;
+  const BOUNCE_S = 3.1;
   
   // Unified green transition timing - ALL elements turn green together
   const GREEN_START = 3.2; // When everything turns green simultaneously - faster closed won
