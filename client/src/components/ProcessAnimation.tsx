@@ -551,28 +551,20 @@ export default function ProcessAnimation() {
 
                       <motion.div
                         className="flex justify-between items-center p-2 rounded"
-                        initial={{ backgroundColor: 'hsl(25 95% 95%)' }}
-                        animate={{ backgroundColor: ['hsl(25 95% 95%)', 'hsl(25 95% 95%)', 'hsl(142 71% 95%)'] }}
+                        initial={{ backgroundColor: 'hsl(25 95% 95%)', color: 'hsl(25 95% 53%)' }}
+                        animate={{ 
+                          backgroundColor: ['hsl(25 95% 95%)', 'hsl(25 95% 95%)', 'hsl(142 71% 95%)'],
+                          color: ['hsl(25 95% 53%)', 'hsl(25 95% 53%)', 'hsl(142 71% 45%)']
+                        }}
                         transition={{ 
                           delay: 2.4, 
                           duration: 1,
-                          backgroundColor: { delay: GREEN_T, duration: GREEN_D, ease: GREEN_EASE }
+                          backgroundColor: { delay: GREEN_T, duration: GREEN_D, ease: GREEN_EASE },
+                          color: { delay: GREEN_T, duration: GREEN_D, ease: GREEN_EASE }
                         }}
                       >
                         <div className="flex items-center space-x-2">
-                          <motion.div
-                            initial={{ color: 'hsl(25 95% 53%)' }}
-                            animate={{
-                              color: ['hsl(25 95% 53%)', 'hsl(25 95% 53%)', 'hsl(142 71% 45%)']
-                            }}
-                            transition={{ 
-                              delay: 2.4, 
-                              duration: 1,
-                              color: { delay: GREEN_T - 0.2, duration: GREEN_D, ease: GREEN_EASE }
-                            }}
-                          >
-                            <Phone className="w-3 h-3" />
-                          </motion.div>
+                          <Phone className="w-3 h-3" />
                           <span className="text-gray-600 dark:text-gray-400">Contact:</span>
                         </div>
                         <span className="font-medium">Sarah Johnson</span>
