@@ -149,165 +149,66 @@ export default function ProcessAnimation() {
             </div>
           )}
 
-          {/* Step 2: Human Conversation Flow */}
+          {/* Step 2: Live Conversation */}
           {currentStep === 1 && (
             <div className="relative w-full h-full flex items-center justify-center">
-              <div className="flex items-center space-x-24">
-                {/* Seller (xDR) */}
-                <motion.div
-                  className="relative"
-                  initial={{ scale: 0, x: -100 }}
-                  animate={{ scale: 1, x: 0 }}
-                  transition={{ delay: 0.5, type: "spring", stiffness: 150, damping: 12 }}
-                >
-                  <div className="w-20 h-20 rounded-full flex items-center justify-center border-4" 
-                       style={{ 
-                         backgroundColor: 'hsl(142 71% 95%)', 
-                         borderColor: 'hsl(142 71% 45%)'
-                       }}>
-                    <Users className="w-10 h-10" style={{ color: 'hsl(142 71% 45%)' }} />
-                  </div>
+              <motion.div
+                className="bg-white dark:bg-gray-900 border-2 border-gray-200 dark:border-gray-700 rounded-lg p-6 w-80"
+                initial={{ scale: 0.9, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                transition={{ delay: 0.3, duration: 0.6 }}
+              >
+                {/* Call header */}
+                <div className="flex items-center justify-center mb-4">
+                  <div className="w-3 h-3 rounded-full mr-2" style={{ backgroundColor: 'hsl(142 71% 45%)' }} />
+                  <span className="text-sm font-medium text-gray-600 dark:text-gray-400">Live Call</span>
                   <motion.div
-                    className="absolute -bottom-6 left-1/2 transform -translate-x-1/2 text-sm font-bold"
-                    style={{ color: 'hsl(142 71% 45%)' }}
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ delay: 0.8 }}
-                  >
-                    xDR
-                  </motion.div>
-                  
-                  {/* xDR's Microphone - always visible */}
-                  <motion.div
-                    className="absolute -right-8 top-4"
-                    initial={{ scale: 0, opacity: 0 }}
-                    animate={{ scale: 1, opacity: 1 }}
-                    transition={{ delay: 1.2, type: "spring", stiffness: 200 }}
-                  >
-                    <div className="relative">
-                      <Mic className="w-6 h-6" style={{ color: 'hsl(142 71% 45%)' }} />
-                      
-                      {/* Sound waves from xDR's microphone - only when xDR is speaking */}
-                      {[0, 1, 2].map((index) => (
-                        <motion.div
-                          key={`xdr-wave-${index}`}
-                          className="absolute rounded-full"
-                          style={{ 
-                            width: '4px',
-                            height: `${8 + index * 2}px`,
-                            backgroundColor: 'hsl(142 71% 45%)',
-                            left: `${25 + index * 8}px`,
-                            top: '50%',
-                            transformOrigin: 'center',
-                            transform: 'translateY(-50%)'
-                          }}
-                          initial={{ scaleY: 0.1, opacity: 0 }}
-                          animate={{ 
-                            scaleY: [0.1, 1.8, 0.4, 1.5, 0.8, 1.2, 0.1],
-                            opacity: [0, 1, 0.7, 1, 0.8, 1, 0]
-                          }}
-                          transition={{ 
-                            duration: 2.2,
-                            delay: 1.3 + index * 0.08,
-                            times: [0, 0.2, 0.4, 0.6, 0.75, 0.9, 1],
-                            ease: "easeInOut"
-                          }}
-                        />
-                      ))}
-                    </div>
-                  </motion.div>
-                </motion.div>
-
-                {/* Conversation Flow Indicator */}
-                <motion.div
-                  className="flex flex-col items-center space-y-2"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ delay: 1.5 }}
-                >
-                  <motion.div
-                    className="text-xs font-medium text-gray-600 dark:text-gray-300"
-                    animate={{ opacity: [0.5, 1, 0.5] }}
-                    transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-                  >
-                    Live Conversation
-                  </motion.div>
-                  <motion.div
-                    className="w-2 h-2 rounded-full"
+                    className="w-2 h-2 rounded-full ml-2"
                     style={{ backgroundColor: 'hsl(142 71% 45%)' }}
-                    animate={{ 
-                      scale: [1, 1.5, 1],
-                      opacity: [0.6, 1, 0.6]
-                    }}
-                    transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
+                    animate={{ opacity: [0.3, 1, 0.3] }}
+                    transition={{ duration: 2, repeat: Infinity }}
                   />
-                </motion.div>
+                </div>
 
-                {/* Prospect */}
-                <motion.div
-                  className="relative"
-                  initial={{ scale: 0, x: 100 }}
-                  animate={{ scale: 1, x: 0 }}
-                  transition={{ delay: 0.8, type: "spring", stiffness: 150, damping: 12 }}
-                >
-                  <div className="w-20 h-20 rounded-full flex items-center justify-center border-4" 
-                       style={{ 
-                         backgroundColor: 'hsl(220 100% 95%)', 
-                         borderColor: 'hsl(220 100% 50%)'
-                       }}>
-                    <Users className="w-10 h-10" style={{ color: 'hsl(220 100% 50%)' }} />
-                  </div>
+                {/* Conversation bubbles */}
+                <div className="space-y-3">
+                  {/* Sales rep message */}
                   <motion.div
-                    className="absolute -bottom-6 left-1/2 transform -translate-x-1/2 text-sm font-bold"
-                    style={{ color: 'hsl(220 100% 50%)' }}
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ delay: 1.1 }}
+                    className="flex justify-end"
+                    initial={{ opacity: 0, x: 20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: 1, duration: 0.5 }}
                   >
-                    Prospect
-                  </motion.div>
-                  
-                  {/* Prospect's Microphone - always visible */}
-                  <motion.div
-                    className="absolute -left-8 top-4"
-                    initial={{ scale: 0, opacity: 0 }}
-                    animate={{ scale: 1, opacity: 1 }}
-                    transition={{ delay: 1.5, type: "spring", stiffness: 200 }}
-                  >
-                    <div className="relative">
-                      <Mic className="w-6 h-6" style={{ color: 'hsl(220 100% 50%)' }} />
-                      
-                      {/* Sound waves from prospect's microphone - only when prospect is speaking */}
-                      {[0, 1, 2].map((index) => (
-                        <motion.div
-                          key={`prospect-wave-${index}`}
-                          className="absolute rounded-full"
-                          style={{ 
-                            width: '4px',
-                            height: `${6 + index * 2}px`,
-                            backgroundColor: 'hsl(220 100% 50%)',
-                            right: `${25 + index * 8}px`,
-                            top: '50%',
-                            transformOrigin: 'center',
-                            transform: 'translateY(-50%)'
-                          }}
-                          initial={{ scaleY: 0.1, opacity: 0 }}
-                          animate={{ 
-                            scaleY: [0.1, 1.2, 0.6, 1.4, 0.5, 1.1, 0.1],
-                            opacity: [0, 1, 0.8, 1, 0.7, 1, 0]
-                          }}
-                          transition={{ 
-                            duration: 1.8,
-                            delay: 3.8 + index * 0.06,
-                            times: [0, 0.15, 0.35, 0.55, 0.7, 0.85, 1],
-                            ease: "easeInOut"
-                          }}
-                        />
-                      ))}
+                    <div className="max-w-xs px-3 py-2 rounded-lg text-sm" style={{ backgroundColor: 'hsl(142 71% 95%)', color: 'hsl(142 71% 25%)' }}>
+                      Hi John, I understand you're looking to scale your sales operations...
                     </div>
                   </motion.div>
-                </motion.div>
-              </div>
+
+                  {/* Prospect message */}
+                  <motion.div
+                    className="flex justify-start"
+                    initial={{ opacity: 0, x: -20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: 2.5, duration: 0.5 }}
+                  >
+                    <div className="max-w-xs px-3 py-2 rounded-lg text-sm" style={{ backgroundColor: 'hsl(220 100% 95%)', color: 'hsl(220 100% 25%)' }}>
+                      Yes, exactly. We need a solution that can help us reach more qualified prospects.
+                    </div>
+                  </motion.div>
+
+                  {/* Sales rep response */}
+                  <motion.div
+                    className="flex justify-end"
+                    initial={{ opacity: 0, x: 20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: 4, duration: 0.5 }}
+                  >
+                    <div className="max-w-xs px-3 py-2 rounded-lg text-sm" style={{ backgroundColor: 'hsl(142 71% 95%)', color: 'hsl(142 71% 25%)' }}>
+                      Perfect! I'd love to show you how we can 3x your qualified meetings. Are you free for a brief demo next week?
+                    </div>
+                  </motion.div>
+                </div>
+              </motion.div>
             </div>
           )}
 
