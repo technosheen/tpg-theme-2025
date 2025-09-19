@@ -51,17 +51,24 @@ export default function ProcessAnimation() {
                             className="flex items-center justify-between p-1 rounded text-xs"
                             initial={{ backgroundColor: 'hsl(0 0% 100% / 0)' }}
                             animate={{ 
-                              backgroundColor: [
+                              backgroundColor: index === 0 ? [
                                 'hsl(0 0% 100% / 0)', 
                                 'hsl(220 100% 95%)', 
-                                'hsl(142 71% 95%)',
+                                'hsl(142 71% 95%)'
+                              ] : index === 1 ? [
+                                'hsl(0 0% 100% / 0)', 
+                                'hsl(220 100% 95%)', 
+                                'hsl(25 95% 90%)'  // Orange for connected
+                              ] : [
+                                'hsl(0 0% 100% / 0)', 
+                                'hsl(220 100% 95%)', 
                                 'hsl(0 0% 100% / 0)'
                               ]
                             }}
                             transition={{ 
-                              duration: 5, 
+                              duration: index === 0 ? 8 : index === 1 ? 6 : 5, 
                               delay: index * 0.8,
-                              repeat: Infinity,
+                              repeat: index <= 1 ? 0 : Infinity,
                               repeatDelay: 4
                             }}
                           >
@@ -76,17 +83,17 @@ export default function ProcessAnimation() {
                             <motion.div
                               initial={{ scale: 0, opacity: 0 }}
                               animate={{ 
-                                scale: [0, 1, 1, 0],
-                                opacity: [0, 1, 1, 0]
+                                scale: index === 0 ? [0, 1, 1] : index === 1 ? [0, 1, 1] : [0, 1, 1, 0],
+                                opacity: index === 0 ? [0, 1, 1] : index === 1 ? [0, 1, 1] : [0, 1, 1, 0]
                               }}
                               transition={{ 
-                                duration: 4, 
+                                duration: index === 0 ? 8 : index === 1 ? 6 : 4, 
                                 delay: index * 0.8 + 1,
-                                repeat: Infinity,
+                                repeat: index <= 1 ? 0 : Infinity,
                                 repeatDelay: 5
                               }}
                             >
-                              <Phone className="w-3 h-3" style={{ color: 'hsl(220 100% 50%)' }} />
+                              <Phone className="w-3 h-3" style={{ color: index === 1 ? 'hsl(25 95% 53%)' : 'hsl(220 100% 50%)' }} />
                             </motion.div>
                           </motion.div>
                         ))}
@@ -144,29 +151,7 @@ export default function ProcessAnimation() {
           {/* Step 2: Human Conversation Flow */}
           {currentStep === 1 && (
             <div className="relative w-full h-full flex items-center justify-center">
-              {/* AI Dialer fading out and moving right */}
-              <motion.div
-                className="absolute left-0"
-                initial={{ opacity: 1, x: 0, scale: 1 }}
-                animate={{ opacity: 0.3, x: 100, scale: 0.7 }}
-                transition={{ duration: 2, ease: "easeInOut" }}
-              >
-                <div className="bg-white dark:bg-gray-900 border-2 border-blue-500 rounded-lg p-3 w-24">
-                  <div className="text-center">
-                    <div className="w-12 h-12 mx-auto rounded-full flex items-center justify-center border-2" 
-                         style={{ 
-                           backgroundColor: 'hsl(220 100% 95%)', 
-                           borderColor: 'hsl(220 100% 50%)',
-                           color: 'hsl(220 100% 50%)'
-                         }}>
-                      <span className="font-bold text-xs">AI</span>
-                    </div>
-                    <div className="text-xs text-gray-600 dark:text-gray-300">Connected</div>
-                  </div>
-                </div>
-              </motion.div>
-
-              <div className="flex items-center space-x-12">
+              <div className="flex items-center space-x-20">
                 {/* Seller (xDR) */}
                 <motion.div
                   className="relative"
@@ -192,46 +177,73 @@ export default function ProcessAnimation() {
                   </motion.div>
                 </motion.div>
 
-                {/* Conversation Flow Lines */}
-                <div className="relative flex-1 max-w-32">
-                  {[0, 1, 2].map((index) => (
-                    <motion.div
-                      key={index}
-                      className="absolute w-full h-1 rounded-full"
-                      style={{ 
-                        backgroundColor: 'hsl(142 71% 45%)', 
-                        top: `${index * 8 + 8}px`,
-                        opacity: 0.6 + index * 0.2
-                      }}
-                      initial={{ scaleX: 0 }}
-                      animate={{ scaleX: [0, 1, 0] }}
-                      transition={{ 
-                        delay: 2 + index * 0.5, 
-                        duration: 2.5,
-                        repeat: Infinity,
-                        repeatDelay: 4
-                      }}
-                    />
-                  ))}
-                  {[0, 1].map((index) => (
-                    <motion.div
-                      key={`return-${index}`}
-                      className="absolute w-full h-1 rounded-full"
-                      style={{ 
-                        backgroundColor: 'hsl(220 100% 50%)', 
-                        top: `${index * 8 + 32}px`,
-                        opacity: 0.7
-                      }}
-                      initial={{ scaleX: 0 }}
-                      animate={{ scaleX: [0, -1, 0] }}
-                      transition={{ 
-                        delay: 3 + index * 0.6, 
-                        duration: 2.5,
-                        repeat: Infinity,
-                        repeatDelay: 4
-                      }}
-                    />
-                  ))}
+                {/* Connection Animation */}
+                <div className="relative flex-1 max-w-40 flex items-center justify-center">
+                  {/* Audio/Voice waves flowing between them */}
+                  <motion.div
+                    className="relative w-full h-16 flex items-center justify-center"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ delay: 2 }}
+                  >
+                    {/* Multiple voice wave lines flowing left to right */}
+                    {[0, 1, 2, 3].map((index) => (
+                      <motion.div
+                        key={`wave-${index}`}
+                        className="absolute rounded-full"
+                        style={{ 
+                          width: '8px',
+                          height: `${12 + index * 4}px`,
+                          backgroundColor: 'hsl(142 71% 45%)',
+                          left: `${index * 20 + 10}px`,
+                          top: '50%',
+                          transformOrigin: 'center'
+                        }}
+                        initial={{ scaleY: 0.2, opacity: 0.3 }}
+                        animate={{ 
+                          scaleY: [0.2, 1.5, 0.8, 1.2, 0.2],
+                          opacity: [0.3, 1, 0.7, 1, 0.3],
+                          y: [-20, 0, -10, 5, -20]
+                        }}
+                        transition={{ 
+                          duration: 2.5,
+                          delay: 2.5 + index * 0.2,
+                          repeat: Infinity,
+                          repeatDelay: 1,
+                          ease: "easeInOut"
+                        }}
+                      />
+                    ))}
+                    
+                    {/* Return voice waves (prospect talking back) */}
+                    {[0, 1, 2].map((index) => (
+                      <motion.div
+                        key={`return-wave-${index}`}
+                        className="absolute rounded-full"
+                        style={{ 
+                          width: '6px',
+                          height: `${8 + index * 3}px`,
+                          backgroundColor: 'hsl(220 100% 50%)',
+                          right: `${index * 15 + 15}px`,
+                          top: '50%',
+                          transformOrigin: 'center'
+                        }}
+                        initial={{ scaleY: 0.2, opacity: 0.3 }}
+                        animate={{ 
+                          scaleY: [0.2, 1.2, 0.6, 1, 0.2],
+                          opacity: [0.3, 0.9, 0.6, 0.9, 0.3],
+                          y: [15, -5, 10, -2, 15]
+                        }}
+                        transition={{ 
+                          duration: 2,
+                          delay: 3.5 + index * 0.15,
+                          repeat: Infinity,
+                          repeatDelay: 1.5,
+                          ease: "easeInOut"
+                        }}
+                      />
+                    ))}
+                  </motion.div>
                 </div>
 
                 {/* Prospect */}
@@ -465,7 +477,7 @@ export default function ProcessAnimation() {
                     animate={{ scale: 1, rotate: 0 }}
                     transition={{ delay: 1.5, type: "spring", stiffness: 200 }}
                   >
-                    <span className="text-white text-xs font-bold">O</span>
+                    <span className="text-white text-xs font-bold">$</span>
                   </motion.div>
                   <motion.div
                     className="absolute -bottom-6 left-1/2 transform -translate-x-1/2 text-sm font-bold"
@@ -481,129 +493,114 @@ export default function ProcessAnimation() {
             </div>
           )}
 
-          {/* Step 5: Opportunity Flows to Money */}
+          {/* Step 5: Opportunity Explodes to Money */}
           {currentStep === 4 && (
             <div className="relative w-full h-full flex items-center justify-center">
-              {/* CRM opportunity fading from left */}
-              <motion.div
-                className="absolute left-0"
-                initial={{ opacity: 1, x: 0, scale: 1 }}
-                animate={{ opacity: 0.3, x: -120, scale: 0.7 }}
-                transition={{ duration: 2, ease: "easeInOut" }}
-              >
-                <Building2 className="w-12 h-12" style={{ color: 'hsl(25 95% 53%)' }} />
-                <div className="text-xs text-center mt-1 text-gray-600 dark:text-gray-300">Created</div>
-              </motion.div>
-
-              <div className="flex items-center space-x-16">
-                {/* CRM Opportunity */}
-                <motion.div
-                  className="relative"
-                  initial={{ scale: 0, x: -100 }}
-                  animate={{ scale: 1, x: 0 }}
-                  transition={{ delay: 1, type: "spring", stiffness: 150, damping: 12 }}
-                >
-                  <Building2 className="w-16 h-16" style={{ color: 'hsl(25 95% 53%)' }} />
-                  <motion.div
-                    className="absolute -bottom-6 left-1/2 transform -translate-x-1/2 text-sm font-bold"
-                    style={{ color: 'hsl(25 95% 53%)' }}
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ delay: 0.3 }}
-                  >
-                    Deal&nbsp;Closed
-                  </motion.div>
-                </motion.div>
-
-                {/* Flow Arrow with $ symbols */}
-                <motion.div
-                  className="relative"
-                  initial={{ scaleX: 0, opacity: 0 }}
-                  animate={{ scaleX: 1, opacity: 1 }}
-                  transition={{ delay: 1.8, duration: 1.5 }}
-                >
-                  <svg width="100" height="40" viewBox="0 0 100 40">
-                    <defs>
-                      <linearGradient id="moneyFlowGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-                        <stop offset="0%" style={{stopColor: "hsl(25 95% 53%)", stopOpacity: 0.3}} />
-                        <stop offset="70%" style={{stopColor: "hsl(142 71% 45%)", stopOpacity: 0.8}} />
-                        <stop offset="100%" style={{stopColor: "hsl(142 71% 45%)", stopOpacity: 1}} />
-                      </linearGradient>
-                    </defs>
-                    <motion.path
-                      d="M 5 20 L 85 20 L 80 15 M 85 20 L 80 25"
-                      stroke="url(#moneyFlowGradient)"
-                      strokeWidth="4"
-                      fill="none"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      initial={{ pathLength: 0 }}
-                      animate={{ pathLength: 1 }}
-                      transition={{ delay: 1, duration: 0.8 }}
-                    />
-                    {/* Flowing $ symbols */}
-                    {[0, 1, 2].map((index) => (
-                      <motion.text
-                        key={index}
-                        x="30"
-                        y="25"
-                        fontSize="12"
-                        fill="hsl(142 71% 45%)"
-                        fontWeight="bold"
-                        initial={{ x: 10, opacity: 0 }}
-                        animate={{ x: 80, opacity: [0, 1, 0] }}
-                        transition={{ 
-                          delay: 2.5 + index * 0.5, 
-                          duration: 2.5,
-                          repeat: Infinity,
-                          repeatDelay: 4
-                        }}
-                      >
-                        $
-                      </motion.text>
-                    ))}
-                  </svg>
-                </motion.div>
-
-                {/* Money Celebration */}
+              {/* Center Stage */}
+              <div className="relative">
+                {/* CRM Opportunity appears and then explodes */}
                 <motion.div
                   className="relative"
                   initial={{ scale: 0 }}
-                  animate={{ scale: 1 }}
-                  transition={{ delay: 2.8, type: "spring", stiffness: 150, damping: 10 }}
+                  animate={{ scale: [0, 1.2, 0] }}
+                  transition={{ delay: 1, duration: 2, ease: "easeInOut" }}
                 >
-                  <div className="flex space-x-2">
-                    {[0, 1, 2].map((index) => (
+                  <Building2 className="w-24 h-24" style={{ color: 'hsl(25 95% 53%)' }} />
+                  <motion.div
+                    className="absolute -top-3 -right-3 w-8 h-8 rounded-sm flex items-center justify-center"
+                    style={{ backgroundColor: 'hsl(25 95% 53%)' }}
+                    initial={{ scale: 0 }}
+                    animate={{ scale: [0, 1, 2, 0] }}
+                    transition={{ delay: 1.5, duration: 1.5 }}
+                  >
+                    <span className="text-white text-sm font-bold">$</span>
+                  </motion.div>
+                  <motion.div
+                    className="absolute -bottom-8 left-1/2 transform -translate-x-1/2 text-lg font-bold whitespace-nowrap"
+                    style={{ color: 'hsl(25 95% 53%)' }}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: [0, 1, 0] }}
+                    transition={{ delay: 1.2, duration: 1.8 }}
+                  >
+                    Deal&nbsp;Closed!
+                  </motion.div>
+                </motion.div>
+
+                {/* Dollars exploding outward and then gathering at center */}
+                {[...Array(16)].map((_, index) => (
+                  <motion.div
+                    key={index}
+                    className="absolute"
+                    initial={{ 
+                      scale: 0, 
+                      x: 0, 
+                      y: 0,
+                      rotate: 0 
+                    }}
+                    animate={{ 
+                      scale: [0, 0, 1.5, 1],
+                      x: [
+                        0, 
+                        Math.cos(index * 22.5 * Math.PI / 180) * 150,
+                        Math.cos(index * 22.5 * Math.PI / 180) * 120,
+                        Math.cos(index * 22.5 * Math.PI / 180) * 30
+                      ],
+                      y: [
+                        0,
+                        Math.sin(index * 22.5 * Math.PI / 180) * 150,
+                        Math.sin(index * 22.5 * Math.PI / 180) * 120,
+                        Math.sin(index * 22.5 * Math.PI / 180) * 30
+                      ],
+                      rotate: [0, 180, 360, 720]
+                    }}
+                    transition={{ 
+                      delay: 2.5 + index * 0.05, 
+                      duration: 3,
+                      ease: "easeInOut"
+                    }}
+                  >
+                    <DollarSign 
+                      className="w-8 h-8" 
+                      style={{ color: 'hsl(142 71% 45%)' }} 
+                    />
+                  </motion.div>
+                ))}
+
+                {/* Final celebration - big dollars at center */}
+                <motion.div
+                  className="absolute inset-0 flex items-center justify-center"
+                  initial={{ scale: 0, opacity: 0 }}
+                  animate={{ scale: 1, opacity: 1 }}
+                  transition={{ delay: 5, duration: 1.5, type: "spring", stiffness: 100 }}
+                >
+                  <div className="flex space-x-4">
+                    {[0, 1, 2, 3].map((index) => (
                       <motion.div
                         key={index}
-                        initial={{ scale: 0, y: 50, rotate: -180 }}
-                        animate={{ scale: 1, y: 0, rotate: 0 }}
+                        initial={{ scale: 0, y: 100 }}
+                        animate={{ scale: 1, y: 0 }}
                         transition={{ 
-                          delay: 3.2 + index * 0.25, 
+                          delay: 5.5 + index * 0.15, 
                           type: "spring",
                           stiffness: 200,
                           damping: 8
                         }}
                       >
-                        <DollarSign className="w-12 h-12" style={{ color: 'hsl(142 71% 45%)' }} />
+                        <DollarSign className="w-16 h-16" style={{ color: 'hsl(142 71% 45%)' }} />
                       </motion.div>
                     ))}
                   </div>
-                  {/* Money burst animation */}
-                  {[...Array(12)].map((_, index) => (
-                    <motion.div
-                      key={index}
-                      className="absolute w-2 h-2 rounded-full"
-                      style={{ backgroundColor: 'hsl(142 71% 45%)' }}
-                      initial={{ scale: 0, x: 0, y: 0 }}
-                      animate={{ 
-                        scale: [0, 1.5, 0],
-                        x: Math.cos(index * 30 * Math.PI / 180) * 60,
-                        y: Math.sin(index * 30 * Math.PI / 180) * 60
-                      }}
-                      transition={{ delay: 4 + index * 0.1, duration: 2 }}
-                    />
-                  ))}
+                </motion.div>
+
+                {/* Revenue Generated Text */}
+                <motion.div
+                  className="absolute -bottom-16 left-1/2 transform -translate-x-1/2 text-xl font-bold whitespace-nowrap"
+                  style={{ color: 'hsl(142 71% 45%)' }}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 6.5, duration: 1 }}
+                >
+                  Revenue Generated!
                 </motion.div>
               </div>
             </div>
