@@ -418,141 +418,75 @@ export default function ProcessAnimation() {
             </div>
           )}
 
-          {/* Step 4: Meeting Transforms to CRM Opportunity */}
+          {/* Step 4: Meeting Flows to CRM Opportunity */}
           {currentStep === 3 && (
             <div className="relative w-full h-full flex items-center justify-center">
-              {/* Initial Meeting appears */}
-              <motion.div
-                className="relative"
-                initial={{ scale: 0, opacity: 0 }}
-                animate={{ scale: 1, opacity: 1 }}
-                transition={{ delay: 0.3, type: "spring", stiffness: 200, damping: 15 }}
-              >
-                <Calendar className="w-18 h-18" style={{ color: 'hsl(142 71% 45%)' }} />
-                <motion.div
-                  className="absolute -bottom-8 left-1/2 transform -translate-x-1/2 text-sm font-bold whitespace-nowrap"
-                  style={{ color: 'hsl(142 71% 45%)' }}
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.6 }}
-                >
-                  Initial Meeting
-                </motion.div>
-              </motion.div>
-
-              {/* Transformation particles/energy burst */}
-              <motion.div
-                className="absolute inset-0 flex items-center justify-center"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: [0, 1, 0] }}
-                transition={{ delay: 1.8, duration: 0.8 }}
-              >
-                {[...Array(8)].map((_, index) => (
-                  <motion.div
-                    key={index}
-                    className="absolute w-1 h-1 rounded-full"
-                    style={{ 
-                      backgroundColor: 'hsl(25 95% 53%)',
-                      left: '50%',
-                      top: '50%'
-                    }}
-                    initial={{ scale: 0, x: 0, y: 0, opacity: 1 }}
-                    animate={{ 
-                      scale: [0, 1, 0],
-                      x: Math.cos((index * Math.PI * 2) / 8) * 60,
-                      y: Math.sin((index * Math.PI * 2) / 8) * 60,
-                      opacity: [0, 1, 0]
-                    }}
-                    transition={{ 
-                      delay: 1.8 + index * 0.05,
-                      duration: 0.8,
-                      ease: "easeOut"
-                    }}
-                  />
-                ))}
-              </motion.div>
-
-              {/* Meeting transforms/morphs into Opportunity */}
-              <motion.div
-                className="absolute"
-                initial={{ scale: 1, opacity: 1 }}
-                animate={{ 
-                  scale: [1, 1.2, 0.8, 1.1],
-                  rotate: [0, 0, 5, 0],
-                  opacity: [1, 1, 1, 0]
-                }}
-                transition={{ 
-                  delay: 1.5, 
-                  duration: 1.2,
-                  times: [0, 0.3, 0.7, 1],
-                  ease: "easeInOut"
-                }}
-              >
-                <Calendar className="w-18 h-18" style={{ color: 'hsl(142 71% 45%)' }} />
-              </motion.div>
-
-              {/* CRM Opportunity emerges from meeting */}
-              <motion.div
-                className="absolute"
-                initial={{ scale: 0, opacity: 0, rotate: -10 }}
-                animate={{ scale: 1, opacity: 1, rotate: 0 }}
-                transition={{ 
-                  delay: 2.4, 
-                  type: "spring", 
-                  stiffness: 150, 
-                  damping: 12 
-                }}
-              >
-                <Building2 className="w-22 h-22" style={{ color: 'hsl(25 95% 53%)' }} />
+              {/* Single centered container for clean alignment */}
+              <div className="relative flex items-center justify-center">
                 
-                {/* Dollar sign badge with energy */}
+                {/* Initial Meeting - perfectly centered */}
                 <motion.div
-                  className="absolute -top-3 -right-3 w-8 h-8 rounded-sm flex items-center justify-center"
-                  style={{ backgroundColor: 'hsl(25 95% 53%)' }}
-                  initial={{ scale: 0, rotate: -180 }}
-                  animate={{ scale: 1, rotate: 0 }}
-                  transition={{ 
-                    delay: 2.8, 
-                    type: "spring", 
-                    stiffness: 300,
-                    damping: 10
-                  }}
+                  className="flex flex-col items-center"
+                  initial={{ scale: 0, opacity: 0 }}
+                  animate={{ scale: 1, opacity: 1 }}
+                  transition={{ delay: 0.3, type: "spring", stiffness: 200, damping: 15 }}
                 >
-                  <span className="text-white font-bold">$</span>
+                  <Calendar className="w-16 h-16" style={{ color: 'hsl(142 71% 45%)' }} />
+                  <motion.div
+                    className="text-sm font-bold mt-2"
+                    style={{ color: 'hsl(142 71% 45%)' }}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ delay: 0.6 }}
+                  >
+                    Initial Meeting
+                  </motion.div>
                 </motion.div>
 
-                {/* Opportunity label with dramatic entrance */}
+                {/* Clean transition: Meeting fades out */}
                 <motion.div
-                  className="absolute -bottom-8 left-1/2 transform -translate-x-1/2 text-lg font-bold whitespace-nowrap"
-                  style={{ color: 'hsl(25 95% 53%)' }}
-                  initial={{ opacity: 0, y: 20, scale: 0.8 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  transition={{ 
-                    delay: 3.2,
-                    type: "spring",
-                    stiffness: 200,
-                    damping: 15
-                  }}
+                  className="absolute flex flex-col items-center"
+                  initial={{ opacity: 1 }}
+                  animate={{ opacity: 0 }}
+                  transition={{ delay: 2, duration: 0.5 }}
                 >
-                  Opportunity Created!
+                  <Calendar className="w-16 h-16" style={{ color: 'hsl(142 71% 45%)' }} />
+                  <div className="text-sm font-bold mt-2" style={{ color: 'hsl(142 71% 45%)' }}>
+                    Initial Meeting
+                  </div>
                 </motion.div>
 
-                {/* Success glow effect */}
+                {/* Clean transition: Opportunity fades in */}
                 <motion.div
-                  className="absolute inset-0 rounded-full"
-                  style={{ 
-                    background: 'radial-gradient(circle, hsl(25 95% 53% / 0.3) 0%, transparent 70%)',
-                    transform: 'scale(2)'
-                  }}
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: [0, 0.8, 0] }}
-                  transition={{ 
-                    delay: 2.4,
-                    duration: 1.5,
-                    ease: "easeOut"
-                  }}
-                />
-              </motion.div>
+                  className="absolute flex flex-col items-center"
+                  initial={{ scale: 0.8, opacity: 0 }}
+                  animate={{ scale: 1, opacity: 1 }}
+                  transition={{ delay: 2.5, type: "spring", stiffness: 150, damping: 15 }}
+                >
+                  <div className="relative">
+                    <Building2 className="w-20 h-20" style={{ color: 'hsl(25 95% 53%)' }} />
+                    <motion.div
+                      className="absolute -top-2 -right-2 w-6 h-6 rounded-sm flex items-center justify-center"
+                      style={{ backgroundColor: 'hsl(25 95% 53%)' }}
+                      initial={{ scale: 0 }}
+                      animate={{ scale: 1 }}
+                      transition={{ delay: 3, type: "spring", stiffness: 200 }}
+                    >
+                      <span className="text-white text-xs font-bold">$</span>
+                    </motion.div>
+                  </div>
+                  <motion.div
+                    className="text-sm font-bold mt-2"
+                    style={{ color: 'hsl(25 95% 53%)' }}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ delay: 3.2 }}
+                  >
+                    Opportunity
+                  </motion.div>
+                </motion.div>
+
+              </div>
             </div>
           )}
 
