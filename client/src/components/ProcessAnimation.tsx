@@ -182,15 +182,13 @@ export default function ProcessAnimation() {
                     className="absolute -right-8 top-4"
                     initial={{ scale: 0, opacity: 0 }}
                     animate={{ 
-                      scale: [0, 1, 1, 0, 0, 1, 1, 0],
-                      opacity: [0, 1, 1, 0, 0, 1, 1, 0]
+                      scale: [0, 1, 1, 0],
+                      opacity: [0, 1, 1, 0]
                     }}
                     transition={{ 
-                      times: [0, 0.1, 0.35, 0.45, 0.55, 0.65, 0.9, 1],
-                      duration: 5,
-                      delay: 1.2,
-                      repeat: Infinity,
-                      repeatDelay: 0.5
+                      times: [0, 0.1, 0.8, 1],
+                      duration: 2.5,
+                      delay: 1.2
                     }}
                   >
                     <div className="relative">
@@ -277,20 +275,18 @@ export default function ProcessAnimation() {
                     Prospect
                   </motion.div>
                   
-                  {/* Prospect's Microphone - appears when speaking (alternating with xDR) */}
+                  {/* Prospect's Microphone - appears after xDR is done speaking */}
                   <motion.div
                     className="absolute -left-8 top-4"
                     initial={{ scale: 0, opacity: 0 }}
                     animate={{ 
-                      scale: [0, 0, 0, 1, 1, 0, 0, 1, 1, 0],
-                      opacity: [0, 0, 0, 1, 1, 0, 0, 1, 1, 0]
+                      scale: [0, 1, 1, 0],
+                      opacity: [0, 1, 1, 0]
                     }}
                     transition={{ 
-                      times: [0, 0.45, 0.5, 0.55, 0.8, 0.85, 0.9, 0.95, 1, 1],
-                      duration: 5,
-                      delay: 1.2,
-                      repeat: Infinity,
-                      repeatDelay: 0.5
+                      times: [0, 0.1, 0.8, 1],
+                      duration: 2,
+                      delay: 4
                     }}
                   >
                     <div className="relative">
