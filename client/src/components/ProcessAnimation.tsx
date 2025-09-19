@@ -368,10 +368,8 @@ export default function ProcessAnimation() {
                       transition={{ delay: 0.4, duration: 0.4 }}
                     >
                       <div className="w-12 text-xs text-gray-500 dark:text-gray-400">10am</div>
-                      <div className="flex-1" style={{ backgroundColor: 'hsl(25 95% 53%)' }}>
-                        <div className="rounded text-white text-xs px-2 py-1 font-medium">
-                          Busy
-                        </div>
+                      <div className="flex-1 rounded text-white text-xs px-2 py-1 font-medium" style={{ backgroundColor: 'hsl(25 95% 53%)' }}>
+                        Busy
                       </div>
                     </motion.div>
 
@@ -383,10 +381,8 @@ export default function ProcessAnimation() {
                       transition={{ delay: 0.5, duration: 0.4 }}
                     >
                       <div className="w-12 text-xs text-gray-500 dark:text-gray-400">11am</div>
-                      <div className="flex-1" style={{ backgroundColor: 'hsl(25 95% 53%)' }}>
-                        <div className="rounded text-white text-xs px-2 py-1 font-medium">
-                          Busy
-                        </div>
+                      <div className="flex-1 rounded text-white text-xs px-2 py-1 font-medium" style={{ backgroundColor: 'hsl(25 95% 53%)' }}>
+                        Busy
                       </div>
                     </motion.div>
 
