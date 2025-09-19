@@ -23,7 +23,7 @@ export default function ProcessAnimation() {
   const LIVE_CALL_DELAY = SARAH_INDEX * DIAL_ROW_DELAY + SARAH_BG_DURATION; // 2.8s - exactly when Sarah turns green
   
   // Proper duration for each step to allow animations to complete
-  const stepDurations = [3500, 3800, 3500, 7000, 6000]; // [AI Dialer, Conversation, Calendar, Meeting→CRM→ClosedWon, Sales Chart]
+  const stepDurations = [3500, 3800, 3500, 4500, 6000]; // [AI Dialer, Conversation, Calendar, Meeting→CRM→ClosedWon, Sales Chart]
 
   useEffect(() => {
     const timeout = setTimeout(() => {
@@ -673,13 +673,11 @@ export default function ProcessAnimation() {
                       initial={{ opacity: 0, y: 8 }}
                       animate={{ 
                         opacity: 1, 
-                        y: 0,
-                        scale: stageText === 'Closed Won' ? [1, 1.02, 1] : 1
+                        y: 0
                       }}
                       transition={{ 
                         opacity: { delay: 1.1, duration: 0.3 },
-                        y: { delay: 1.1, duration: 0.3 },
-                        scale: { delay: 3, duration: 0.4, ease: "easeOut" }
+                        y: { delay: 1.1, duration: 0.3 }
                       }}
                     >
                       <span className="text-gray-600 dark:text-gray-400">Stage:</span>
