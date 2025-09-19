@@ -621,46 +621,103 @@ export default function ProcessAnimation() {
             </div>
           )}
 
-          {/* Step 5: Sales Achievement */}
+          {/* Step 5: Sales Achievement - 3 Months of Pipeline Success */}
           {currentStep === 4 && (
             <div className="relative w-full h-full flex items-center justify-center">
-              {/* Clear bar chart visualization */}
+              {/* 3-Month pipeline performance chart */}
               <motion.div
-                className="relative flex items-end space-x-8"
+                className="relative flex items-end space-x-6"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.3, duration: 0.8 }}
               >
-                {/* Target bar */}
+                {/* Month 1 - October */}
                 <div className="flex flex-col items-center">
-                  <motion.div
-                    className="w-16 rounded-t-lg"
-                    style={{ backgroundColor: 'hsl(25 95% 53%)' }}
-                    initial={{ height: 0 }}
-                    animate={{ height: 120 }}
-                    transition={{ delay: 0.3, duration: 0.6, ease: "easeOut" }}
-                  />
-                  <div className="mt-3 text-center">
-                    <div className="w-4 h-4 rounded-full mx-auto mb-1" style={{ backgroundColor: 'hsl(25 95% 53%)' }} />
-                    <div className="text-sm font-bold" style={{ color: 'hsl(25 95% 53%)' }}>Target</div>
-                    <div className="text-xs font-bold text-gray-600 dark:text-gray-400">$200K</div>
+                  <div className="flex items-end space-x-2">
+                    {/* Target bar */}
+                    <motion.div
+                      className="w-8 rounded-t-lg"
+                      style={{ backgroundColor: 'hsl(25 95% 53%)' }}
+                      initial={{ height: 0 }}
+                      animate={{ height: 80 }}
+                      transition={{ delay: 0.3, duration: 0.5, ease: "easeOut" }}
+                    />
+                    {/* Achievement bar */}
+                    <motion.div
+                      className="w-8 rounded-t-lg"
+                      style={{ backgroundColor: 'hsl(142 71% 45%)' }}
+                      initial={{ height: 0 }}
+                      animate={{ height: 95 }}
+                      transition={{ delay: 0.5, duration: 0.5, ease: "easeOut" }}
+                    />
+                  </div>
+                  <div className="mt-2 text-center">
+                    <div className="text-xs font-bold text-gray-600 dark:text-gray-400">Oct</div>
+                    <div className="text-xs text-gray-500 dark:text-gray-500">$190K</div>
                   </div>
                 </div>
 
-                {/* Achievement bar */}
+                {/* Month 2 - November */}
                 <div className="flex flex-col items-center">
-                  <motion.div
-                    className="w-16 rounded-t-lg relative"
-                    style={{ backgroundColor: 'hsl(142 71% 45%)' }}
-                    initial={{ height: 0 }}
-                    animate={{ height: 150 }}
-                    transition={{ delay: 0.8, duration: 0.8, ease: "easeOut" }}
-                  >
-                  </motion.div>
-                  <div className="mt-3 text-center">
-                    <div className="w-4 h-4 rounded-full mx-auto mb-1" style={{ backgroundColor: 'hsl(142 71% 45%)' }} />
-                    <div className="text-sm font-bold" style={{ color: 'hsl(142 71% 45%)' }}>Achieved</div>
-                    <div className="text-xs font-bold text-gray-600 dark:text-gray-400">$250K</div>
+                  <div className="flex items-end space-x-2">
+                    {/* Target bar */}
+                    <motion.div
+                      className="w-8 rounded-t-lg"
+                      style={{ backgroundColor: 'hsl(25 95% 53%)' }}
+                      initial={{ height: 0 }}
+                      animate={{ height: 90 }}
+                      transition={{ delay: 0.6, duration: 0.5, ease: "easeOut" }}
+                    />
+                    {/* Achievement bar */}
+                    <motion.div
+                      className="w-8 rounded-t-lg"
+                      style={{ backgroundColor: 'hsl(142 71% 45%)' }}
+                      initial={{ height: 0 }}
+                      animate={{ height: 110 }}
+                      transition={{ delay: 0.8, duration: 0.5, ease: "easeOut" }}
+                    />
+                  </div>
+                  <div className="mt-2 text-center">
+                    <div className="text-xs font-bold text-gray-600 dark:text-gray-400">Nov</div>
+                    <div className="text-xs text-gray-500 dark:text-gray-500">$220K</div>
+                  </div>
+                </div>
+
+                {/* Month 3 - December (Current month with animation) */}
+                <div className="flex flex-col items-center">
+                  <div className="flex items-end space-x-2">
+                    {/* Target bar */}
+                    <motion.div
+                      className="w-8 rounded-t-lg"
+                      style={{ backgroundColor: 'hsl(25 95% 53%)' }}
+                      initial={{ height: 0 }}
+                      animate={{ height: 100 }}
+                      transition={{ delay: 0.9, duration: 0.5, ease: "easeOut" }}
+                    />
+                    {/* Achievement bar - with growth animation */}
+                    <motion.div
+                      className="w-8 rounded-t-lg"
+                      style={{ backgroundColor: 'hsl(142 71% 45%)' }}
+                      initial={{ height: 0 }}
+                      animate={{ height: 130 }}
+                      transition={{ delay: 1.2, duration: 0.8, ease: "easeOut" }}
+                    />
+                  </div>
+                  <div className="mt-2 text-center">
+                    <div className="text-xs font-bold text-gray-600 dark:text-gray-400">Dec</div>
+                    <div className="text-xs text-gray-500 dark:text-gray-500">$260K</div>
+                  </div>
+                </div>
+
+                {/* Legend */}
+                <div className="absolute -bottom-16 left-1/2 transform -translate-x-1/2 flex space-x-6">
+                  <div className="flex items-center space-x-2">
+                    <div className="w-3 h-3 rounded-full" style={{ backgroundColor: 'hsl(25 95% 53%)' }} />
+                    <div className="text-xs font-bold" style={{ color: 'hsl(25 95% 53%)' }}>Target</div>
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    <div className="w-3 h-3 rounded-full" style={{ backgroundColor: 'hsl(142 71% 45%)' }} />
+                    <div className="text-xs font-bold" style={{ color: 'hsl(142 71% 45%)' }}>Achieved</div>
                   </div>
                 </div>
 
