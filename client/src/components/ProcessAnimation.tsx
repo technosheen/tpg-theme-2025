@@ -8,6 +8,7 @@ export default function ProcessAnimation() {
   const totalSteps = 5;
 
   const BOUNCE_S = 4.2;
+  const CLOSED_WON_T = 4.662; // When everything turns green (bounce bottom time)
   
   // Proper duration for each step to allow animations to complete
   const stepDurations = [4800, 5200, 3500, 7000, 6000]; // [AI Dialer, Conversation, Calendar, Meeting→CRM→ClosedWon, Sales Chart]
@@ -25,11 +26,10 @@ export default function ProcessAnimation() {
     if (currentStep === 3) {
       setStageText("Qualified Lead");
       
-      // Switch to "Closed Won" exactly at bottom of bounce animation
-      const bounceBottomTime = BOUNCE_S + (0.7 * 0.66); // 4.2s + 0.462s = 4.662s
+      // Switch to "Closed Won" exactly when everything turns green
       const timeout = setTimeout(() => {
         setStageText("Closed Won");
-      }, bounceBottomTime * 1000); // Convert to milliseconds
+      }, CLOSED_WON_T * 1000); // Convert to milliseconds
       
       return () => clearTimeout(timeout);
     }
@@ -493,7 +493,7 @@ export default function ProcessAnimation() {
                         }}
                         transition={{ 
                           opacity: { delay: 0.9, duration: 0.3 },
-                          color: { delay: BOUNCE_S, duration: 0.1, ease: "easeOut" }
+                          color: { delay: CLOSED_WON_T, duration: 0.12, ease: "easeOut" }
                         }}
                       >
                         Sales Opportunity
@@ -504,13 +504,13 @@ export default function ProcessAnimation() {
                     <div className="space-y-2 text-sm">
                       {/* Existing meeting fields that smoothly transition */}
                       <motion.div
-                        className="flex justify-between items-center p-2 rounded transition-colors duration-1000"
+                        className="flex justify-between items-center p-2 rounded"
                         initial={{ backgroundColor: 'hsl(25 95% 95%)' }}
                         animate={{ backgroundColor: ['hsl(25 95% 95%)', 'hsl(25 95% 95%)', 'hsl(142 71% 95%)'] }}
                         transition={{ 
                           delay: 2.2, 
                           duration: 1,
-                          backgroundColor: { delay: BOUNCE_S, duration: 0.1, ease: "easeOut" }
+                          backgroundColor: { delay: CLOSED_WON_T, duration: 0.12, ease: "easeOut" }
                         }}
                       >
                         <span className="text-gray-600 dark:text-gray-400">Date:</span>
@@ -518,13 +518,13 @@ export default function ProcessAnimation() {
                       </motion.div>
 
                       <motion.div
-                        className="flex justify-between items-center p-2 rounded transition-colors duration-1000"
+                        className="flex justify-between items-center p-2 rounded"
                         initial={{ backgroundColor: 'hsl(25 95% 95%)' }}
                         animate={{ backgroundColor: ['hsl(25 95% 95%)', 'hsl(25 95% 95%)', 'hsl(142 71% 95%)'] }}
                         transition={{ 
                           delay: 2.4, 
                           duration: 1,
-                          backgroundColor: { delay: BOUNCE_S, duration: 0.1, ease: "easeOut" }
+                          backgroundColor: { delay: CLOSED_WON_T, duration: 0.12, ease: "easeOut" }
                         }}
                       >
                         <span className="text-gray-600 dark:text-gray-400">Contact:</span>
@@ -533,7 +533,7 @@ export default function ProcessAnimation() {
 
                       {/* New CRM fields appear smoothly */}
                       <motion.div
-                        className="flex justify-between items-center p-2 rounded transition-colors duration-1000"
+                        className="flex justify-between items-center p-2 rounded"
                         initial={{ 
                           opacity: 0, 
                           y: 8, 
@@ -550,7 +550,7 @@ export default function ProcessAnimation() {
                           opacity: { delay: 2.2, duration: 0.4, ease: "easeOut" },
                           y: { delay: 2.2, duration: 0.4, ease: "easeOut" },
                           scale: { delay: 2.2, duration: 0.4, ease: "easeOut" },
-                          backgroundColor: { delay: BOUNCE_S, duration: 0.1, ease: "easeOut" }
+                          backgroundColor: { delay: CLOSED_WON_T, duration: 0.12, ease: "easeOut" }
                         }}
                       >
                         <span className="text-gray-600 dark:text-gray-400">Value:</span>
@@ -558,7 +558,7 @@ export default function ProcessAnimation() {
                           className="font-bold"
                           initial={{ color: 'hsl(25 95% 53%)' }}
                           animate={{ color: ['hsl(25 95% 53%)', 'hsl(25 95% 53%)', 'hsl(142 71% 45%)'] }}
-                          transition={{ delay: BOUNCE_S, duration: 0.1, ease: "easeOut" }}
+                          transition={{ delay: CLOSED_WON_T, duration: 0.12, ease: "easeOut" }}
                         >
                           $50,000
                         </motion.span>
@@ -583,7 +583,7 @@ export default function ProcessAnimation() {
                           opacity: { delay: 2.0, duration: 0.4, ease: "easeOut" },
                           y: { delay: BOUNCE_S, duration: 0.7, ease: [0.22, 0.61, 0.36, 1] },
                           scale: { delay: BOUNCE_S, duration: 0.7, ease: [0.22, 0.61, 0.36, 1] },
-                          backgroundColor: { delay: BOUNCE_S, duration: 0.1, ease: "easeOut" }
+                          backgroundColor: { delay: CLOSED_WON_T, duration: 0.12, ease: "easeOut" }
                         }}
                       >
                         <span className="text-gray-600 dark:text-gray-400">Stage:</span>
@@ -622,14 +622,14 @@ export default function ProcessAnimation() {
                     transition={{ 
                       scale: { delay: 1.4, type: "spring", stiffness: 800, damping: 12 },
                       opacity: { delay: 1.4, type: "spring", stiffness: 800, damping: 12 },
-                      backgroundColor: { delay: BOUNCE_S, duration: 0.1, ease: "easeOut" }
+                      backgroundColor: { delay: CLOSED_WON_T, duration: 0.12, ease: "easeOut" }
                     }}
                   >
                     {/* Building icon disappears instantly */}
                     <motion.div
                       initial={{ opacity: 1 }}
                       animate={{ opacity: 0 }}
-                      transition={{ delay: BOUNCE_S, duration: 0.1, ease: "easeOut" }}
+                      transition={{ delay: CLOSED_WON_T, duration: 0.12, ease: "easeOut" }}
                     >
                       <Building2 className="w-6 h-6 text-white" />
                     </motion.div>
@@ -639,7 +639,7 @@ export default function ProcessAnimation() {
                       className="absolute"
                       initial={{ opacity: 0 }}
                       animate={{ opacity: 1 }}
-                      transition={{ delay: BOUNCE_S, duration: 0.1, ease: "easeOut" }}
+                      transition={{ delay: CLOSED_WON_T, duration: 0.12, ease: "easeOut" }}
                     >
                       <span className="text-white font-bold">✓</span>
                     </motion.div>
