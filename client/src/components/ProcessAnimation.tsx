@@ -112,7 +112,7 @@ export default function ProcessAnimation() {
                     <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl p-6 w-40 shadow-lg">
                       <div className="text-center">
                         <motion.div 
-                          className="w-28 h-20 mx-auto rounded-2xl flex flex-col items-center justify-center mb-3 relative overflow-hidden" 
+                          className="w-28 h-16 mx-auto rounded-2xl flex flex-col items-center justify-center mb-6 relative overflow-hidden" 
                           style={{ 
                             background: 'linear-gradient(135deg, hsl(220 100% 50%) 0%, hsl(260 100% 60%) 100%)', 
                             color: 'white'
