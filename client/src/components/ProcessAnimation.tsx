@@ -464,20 +464,22 @@ export default function ProcessAnimation() {
                     <div className="space-y-2 text-sm">
                       {/* Existing meeting fields that smoothly transition */}
                       <motion.div
-                        className="flex justify-between items-center p-2 rounded transition-colors duration-1000"
-                        initial={{ backgroundColor: 'hsl(142 71% 95%)' }}
-                        animate={{ backgroundColor: 'hsl(25 95% 95%)' }}
-                        transition={{ delay: 2.2, duration: 1 }}
+                        className="flex justify-between items-center p-2 rounded"
+                        style={{ backgroundColor: 'hsl(25 95% 95%)' }}
+                        initial={{ opacity: 0, y: 8, scale: 0.95 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        transition={{ delay: 2.2, duration: 0.6, ease: "easeOut" }}
                       >
                         <span className="text-gray-600 dark:text-gray-400">Date:</span>
                         <span className="font-medium">Dec 15, 2024</span>
                       </motion.div>
 
                       <motion.div
-                        className="flex justify-between items-center p-2 rounded transition-colors duration-1000"
-                        initial={{ backgroundColor: 'hsl(142 71% 95%)' }}
-                        animate={{ backgroundColor: 'hsl(25 95% 95%)' }}
-                        transition={{ delay: 2.4, duration: 1 }}
+                        className="flex justify-between items-center p-2 rounded"
+                        style={{ backgroundColor: 'hsl(25 95% 95%)' }}
+                        initial={{ opacity: 0, y: 8, scale: 0.95 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        transition={{ delay: 2.4, duration: 0.6, ease: "easeOut" }}
                       >
                         <span className="text-gray-600 dark:text-gray-400">Contact:</span>
                         <span className="font-medium">Sarah Johnson</span>
