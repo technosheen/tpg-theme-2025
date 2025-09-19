@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import heroImage from "@assets/generated_images/Pipeline_funnel_with_leaks_visualization_e2487be2.png";
+import ProcessAnimation from "@/components/ProcessAnimation";
 
 export default function HeroSection() {
   return (
@@ -21,12 +21,7 @@ export default function HeroSection() {
             </div>
           </div>
           <div className="relative">
-            <img 
-              src={heroImage} 
-              alt="Pipeline visualization showing data flow and analytics"
-              className="w-full h-auto rounded-lg"
-              data-testid="img-hero-visual"
-            />
+            <ProcessAnimation />
           </div>
         </div>
       </div>
