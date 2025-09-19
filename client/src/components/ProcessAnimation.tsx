@@ -35,44 +35,63 @@ export default function ProcessAnimation() {
     return () => clearTimeout(timeout);
   }, [currentStep]);
 
-  // Orchestrated slide 4 animation sequence
+  // Single orchestrated slide 4 animation timeline
   useEffect(() => {
     if (currentStep === 3) {
-      // Reset initial values for meeting
-      setStageText("Qualified Lead");
-      setDateLabel("Meeting Date:");
-      setDateValue("Oct 15, 2025");
-      
       let cancelled = false;
       
       const runSlide4Animation = async () => {
         try {
-          // Phase 1: Transform date during meeting to opportunity transition
+          // Phase 1: Reset and initialize
+          slide4Animate.set(".celebrate-bg", { backgroundColor: "hsl(25 95% 95%)" });
+          slide4Animate.set(".celebrate-border", { borderColor: "hsl(25 95% 53%)" });
+          slide4Animate.set(".celebrate-icon", { backgroundColor: "hsl(25 95% 53%)" });
+          slide4Animate.set(".building-icon", { opacity: 1 });
+          slide4Animate.set(".success-check", { opacity: 0 });
+          slide4Animate.set(".click-pulse", { opacity: 0, scale: 1 });
+          
+          setStageText("Qualified Lead");
+          setDateLabel("Meeting Date:");
+          setDateValue("Oct 15, 2025");
+          
+          // Phase 2: Date transformation (500ms delay)
           await new Promise(resolve => setTimeout(resolve, 500));
           if (cancelled) return;
           setDateLabel("Close Date:");
           setDateValue("Nov 15, 2025");
           
-          // Phase 2: Bounce/click animation
+          // Phase 3: Click/bounce effect (1500ms total delay)
+          await new Promise(resolve => setTimeout(resolve, 1000));
+          if (cancelled) return;
+          
+          // Show pulse effect briefly
+          await slide4Animate(".click-pulse", 
+            { opacity: [0, 0.3, 0], scale: [1, 1.02, 1] }, 
+            { duration: 0.2 }
+          );
+          
+          // Bounce the stage field
           await slide4Animate(".stage-field", 
             { scale: [1, 0.94, 1.03, 1], y: [0, -4, 0] }, 
             { duration: 0.35, ease: [0.2, 0.8, 0.2, 1] }
           );
           if (cancelled) return;
           
-          // Phase 3: Text change to "Closed Won"
+          // Phase 4: Text change to "Closed Won"
           setStageText("Closed Won");
-          await new Promise(resolve => setTimeout(resolve, 100)); // Brief pause
+          await new Promise(resolve => setTimeout(resolve, 100));
           if (cancelled) return;
           
-          // Phase 4: Green celebration - all elements together
+          // Phase 5: Green celebration - all elements together
           await slide4Animate([
             [".celebrate-bg", { backgroundColor: "hsl(142 71% 95%)" }, { duration: 0.3, ease: "easeOut" }],
             [".celebrate-border", { borderColor: "hsl(142 71% 45%)" }, { duration: 0.3, ease: "easeOut" }],
-            [".celebrate-icon", { backgroundColor: "hsl(142 71% 45%)" }, { duration: 0.3, ease: "easeOut" }]
+            [".celebrate-icon", { backgroundColor: "hsl(142 71% 45%)" }, { duration: 0.3, ease: "easeOut" }],
+            [".building-icon", { opacity: 0 }, { duration: 0.15, ease: "easeOut" }],
+            [".success-check", { opacity: 1 }, { duration: 0.15, ease: "easeOut", delay: 0.15 }]
           ]);
         } catch (error) {
-          // Animation was cancelled
+          // Animation was cancelled or failed
         }
       };
       
@@ -80,8 +99,10 @@ export default function ProcessAnimation() {
       
       return () => {
         cancelled = true;
-        // Reset state on cleanup
+        // Reset to initial state
         setStageText("Qualified Lead");
+        setDateLabel("Meeting Date:");
+        setDateValue("Oct 15, 2025");
       };
     }
   }, [currentStep, slide4Animate]);
