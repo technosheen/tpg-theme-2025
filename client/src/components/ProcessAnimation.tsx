@@ -43,8 +43,8 @@ export default function ProcessAnimation() {
                       </div>
                       <div className="space-y-1">
                         {[
-                          { name: "John Smith", company: "TechCorp" },
                           { name: "Sarah Johnson", company: "InnovateCo" },
+                          { name: "John Smith", company: "TechCorp" },
                           { name: "Mike Wilson", company: "DataFlow" },
                           { name: "Lisa Chen", company: "CloudTech" },
                           { name: "David Brown", company: "StartupX" }
@@ -54,7 +54,7 @@ export default function ProcessAnimation() {
                             className="flex items-center justify-between p-1 rounded text-xs"
                             initial={{ backgroundColor: 'hsl(0 0% 100% / 0)' }}
                             animate={{ 
-                              backgroundColor: index === 1 ? [
+                              backgroundColor: index === 0 ? [
                                 'hsl(0 0% 100% / 0)', 
                                 'hsl(220 100% 95%)', 
                                 'hsl(25 95% 90%)',  // Orange for dialing
@@ -68,9 +68,9 @@ export default function ProcessAnimation() {
                               ]
                             }}
                             transition={{ 
-                              duration: index === 1 ? 3 : 2, 
+                              duration: index === 0 ? 3 : 2, 
                               delay: index * 0.5,  // Faster progression to fit in 3 seconds
-                              times: index === 1 ? [0, 0.3, 0.6, 0.85, 1] : [0, 0.4, 0.8, 1],
+                              times: index === 0 ? [0, 0.3, 0.6, 0.85, 1] : [0, 0.4, 0.8, 1],
                               repeat: 0
                             }}
                           >
@@ -206,7 +206,7 @@ export default function ProcessAnimation() {
                   transition={{ delay: 1, duration: 0.5 }}
                 >
                   <div className="max-w-xs px-3 py-2 rounded-lg text-sm bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700" style={{ backgroundColor: 'hsl(142 71% 95%)', color: 'hsl(142 71% 25%)' }}>
-                    Hi John, I understand you're looking to scale your sales operations...
+                    Hi Sarah, I help SaaS companies scale their sales operations. How are you currently handling lead generation?
                   </div>
                 </motion.div>
 
@@ -230,7 +230,7 @@ export default function ProcessAnimation() {
                   transition={{ delay: 4, duration: 0.5 }}
                 >
                   <div className="max-w-xs px-3 py-2 rounded-lg text-sm bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700" style={{ backgroundColor: 'hsl(142 71% 95%)', color: 'hsl(142 71% 25%)' }}>
-                    Perfect! I'd love to show you how we can 3x your qualified meetings. Are you free for a brief demo next week?
+                    Perfect! I'd love to show you how our SDR-as-a-Service can 3x your qualified SaaS demos. Are you free for a brief demo next week?
                   </div>
                 </motion.div>
               </div>
@@ -433,7 +433,7 @@ export default function ProcessAnimation() {
                         transition={{ delay: 2.4, duration: 1 }}
                       >
                         <span className="text-gray-600 dark:text-gray-400">Contact:</span>
-                        <span className="font-medium">John Smith</span>
+                        <span className="font-medium">Sarah Johnson</span>
                       </motion.div>
 
                       {/* New CRM fields appear smoothly */}
