@@ -546,7 +546,7 @@ export default function ProcessAnimation() {
                   <div className="mt-3 text-center">
                     <div className="w-4 h-4 rounded-full mx-auto mb-1" style={{ backgroundColor: 'hsl(25 95% 53%)' }} />
                     <div className="text-sm font-bold" style={{ color: 'hsl(25 95% 53%)' }}>Target</div>
-                    <div className="text-xs text-gray-600 dark:text-gray-400">$200K</div>
+                    <div className="text-xs font-bold text-gray-600 dark:text-gray-400">$200K</div>
                   </div>
                 </div>
 
@@ -563,7 +563,7 @@ export default function ProcessAnimation() {
                   <div className="mt-3 text-center">
                     <div className="w-4 h-4 rounded-full mx-auto mb-1" style={{ backgroundColor: 'hsl(142 71% 45%)' }} />
                     <div className="text-sm font-bold" style={{ color: 'hsl(142 71% 45%)' }}>Achieved</div>
-                    <div className="text-xs text-gray-600 dark:text-gray-400">$250K</div>
+                    <div className="text-xs font-bold text-gray-600 dark:text-gray-400">$250K</div>
                   </div>
                 </div>
 
