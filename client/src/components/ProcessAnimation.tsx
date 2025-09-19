@@ -87,9 +87,9 @@ export default function ProcessAnimation() {
                               ]
                             }}
                             transition={{ 
-                              duration: index === 1 ? 2.8 : 1.8, 
-                              delay: index * 0.4,  // Slightly faster progression
-                              times: index === 1 ? [0, 0.3, 0.6, 0.75, 1] : [0, 0.4, 0.8, 1],
+                              duration: index === 1 ? 1.8 : 1.2, 
+                              delay: index * 0.3,  // Much faster progression
+                              times: index === 1 ? [0, 0.2, 0.4, 0.6, 1] : [0, 0.3, 0.7, 1],
                               repeat: 0
                             }}
                           >
@@ -229,7 +229,7 @@ export default function ProcessAnimation() {
                             className="absolute inset-0 flex items-center justify-center"
                             initial={{ opacity: 1 }}
                             animate={{ opacity: [0.7, 1, 0.7, 1, 0] }}
-                            transition={{ duration: 4, times: [0, 0.3, 0.6, 0.8, 1] }}
+                            transition={{ duration: 2.5, times: [0, 0.2, 0.5, 0.7, 1] }}
                           >
                             <div className="bg-blue-50 dark:bg-blue-900/30 px-2 py-1 rounded-full">
                               <span className="text-xs font-medium text-blue-600 dark:text-blue-400">connecting...</span>
@@ -241,7 +241,7 @@ export default function ProcessAnimation() {
                             className="absolute inset-0 flex items-center justify-center"
                             initial={{ opacity: 0 }}
                             animate={{ opacity: 1 }}
-                            transition={{ delay: 4.2, duration: 0.05 }}
+                            transition={{ delay: 2.8, duration: 0.02 }}
                           >
                             <div className="bg-green-50 dark:bg-green-900/30 px-2 py-1 rounded-full flex items-center space-x-1.5">
                               <motion.div
@@ -472,7 +472,7 @@ export default function ProcessAnimation() {
                         style={{ color: 'hsl(25 95% 53%)' }}
                         initial={{ opacity: 1 }}
                         animate={{ opacity: 0 }}
-                        transition={{ delay: 1.2, duration: 0.4 }}
+                        transition={{ delay: 0.6, duration: 0.2 }}
                       >
                         Initial Meeting
                       </motion.div>
@@ -486,7 +486,7 @@ export default function ProcessAnimation() {
                           color: ['hsl(25 95% 53%)', 'hsl(25 95% 53%)', 'hsl(142 71% 45%)']
                         }}
                         transition={{ 
-                          opacity: { delay: 1.8, duration: 0.6 },
+                          opacity: { delay: 0.9, duration: 0.3 },
                           color: { delay: 4.2, duration: 0.2, ease: "easeOut" }
                         }}
                       >
@@ -615,178 +615,44 @@ export default function ProcessAnimation() {
             </div>
           )}
 
-          {/* Step 5: Sales Achievement */}
+          {/* Step 5: Simple Sales Achievement */}
           {currentStep === 4 && (
             <div className="relative w-full h-full flex items-center justify-center">
-              {/* Enhanced dashboard-style visualization */}
+              {/* Simple clean bar chart */}
               <motion.div
-                className="relative bg-white dark:bg-gray-900 rounded-2xl border-2 border-gray-200 dark:border-gray-700 p-8 shadow-lg"
-                initial={{ opacity: 0, scale: 0.9, y: 20 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                transition={{ delay: 0.2, duration: 0.6, ease: "easeOut" }}
+                className="relative flex items-end space-x-8"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.3, duration: 0.8 }}
               >
-                {/* Dashboard Header */}
+                {/* Target bar */}
                 <motion.div
-                  className="text-center mb-6"
-                  initial={{ opacity: 0, y: -10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.4, duration: 0.5 }}
-                >
-                  <h3 className="text-lg font-bold text-gray-800 dark:text-gray-200">Q4 Sales Performance</h3>
-                  <p className="text-sm text-gray-600 dark:text-gray-400">Target vs Achieved</p>
-                </motion.div>
+                  className="w-16 rounded-t-lg"
+                  style={{ backgroundColor: 'hsl(25 95% 53%)' }}
+                  initial={{ height: 0 }}
+                  animate={{ height: 120 }}
+                  transition={{ delay: 0.5, duration: 0.8, ease: "easeOut" }}
+                />
 
-                {/* Enhanced bar chart with grid background */}
-                <div className="relative">
-                  {/* Grid lines */}
-                  <motion.div
-                    className="absolute inset-0 flex flex-col justify-between h-48"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ delay: 0.5, duration: 0.4 }}
-                  >
-                    {[...Array(5)].map((_, i) => (
-                      <div key={i} className="w-full h-px bg-gray-200 dark:bg-gray-700 opacity-50" />
-                    ))}
-                  </motion.div>
-
-                  {/* Bar chart container */}
-                  <motion.div
-                    className="relative flex items-end justify-center space-x-12 h-48"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ delay: 0.6, duration: 0.5 }}
-                  >
-                    {/* Target bar */}
-                    <div className="flex flex-col items-center">
-                      <div className="relative">
-                        <motion.div
-                          className="w-20 rounded-t-xl shadow-lg relative overflow-hidden"
-                          style={{ 
-                            background: 'linear-gradient(180deg, hsl(25 95% 63%) 0%, hsl(25 95% 43%) 100%)',
-                            border: '2px solid hsl(25 95% 53%)'
-                          }}
-                          initial={{ height: 0 }}
-                          animate={{ height: 120 }}
-                          transition={{ delay: 0.8, duration: 0.8, ease: "easeOut" }}
-                        >
-                          {/* Subtle glow effect */}
-                          <div className="absolute inset-0 bg-gradient-to-t from-transparent to-white/20" />
-                        </motion.div>
-                        
-                        {/* Value label on bar */}
-                        <motion.div
-                          className="absolute -top-8 left-1/2 transform -translate-x-1/2"
-                          initial={{ opacity: 0, scale: 0.8 }}
-                          animate={{ opacity: 1, scale: 1 }}
-                          transition={{ delay: 1.2, duration: 0.4 }}
-                        >
-                          <div className="bg-white dark:bg-gray-800 px-2 py-1 rounded-lg border shadow-sm">
-                            <span className="text-xs font-bold" style={{ color: 'hsl(25 95% 53%)' }}>$200K</span>
-                          </div>
-                        </motion.div>
-                      </div>
-                      
-                      <div className="mt-4 text-center">
-                        <div className="w-3 h-3 rounded-full mx-auto mb-2" style={{ backgroundColor: 'hsl(25 95% 53%)' }} />
-                        <div className="text-sm font-bold" style={{ color: 'hsl(25 95% 53%)' }}>Target</div>
-                      </div>
-                    </div>
-
-                    {/* Achievement bar with success indicators */}
-                    <div className="flex flex-col items-center">
-                      <div className="relative">
-                        <motion.div
-                          className="w-20 rounded-t-xl shadow-lg relative overflow-hidden"
-                          style={{ 
-                            background: 'linear-gradient(180deg, hsl(142 71% 55%) 0%, hsl(142 71% 35%) 100%)',
-                            border: '2px solid hsl(142 71% 45%)'
-                          }}
-                          initial={{ height: 0 }}
-                          animate={{ height: 150 }}
-                          transition={{ delay: 1.0, duration: 1.0, ease: "easeOut" }}
-                        >
-                          {/* Subtle glow effect */}
-                          <div className="absolute inset-0 bg-gradient-to-t from-transparent to-white/20" />
-                          
-                          {/* Success sparkle effects */}
-                          <motion.div
-                            className="absolute top-2 right-2 w-2 h-2 bg-yellow-300 rounded-full"
-                            initial={{ scale: 0, opacity: 0 }}
-                            animate={{ 
-                              scale: [0, 1.2, 0], 
-                              opacity: [0, 1, 0] 
-                            }}
-                            transition={{ 
-                              delay: 2.0, 
-                              duration: 0.8, 
-                              repeat: Infinity, 
-                              repeatDelay: 1.5 
-                            }}
-                          />
-                          <motion.div
-                            className="absolute top-6 left-2 w-1.5 h-1.5 bg-yellow-200 rounded-full"
-                            initial={{ scale: 0, opacity: 0 }}
-                            animate={{ 
-                              scale: [0, 1, 0], 
-                              opacity: [0, 0.8, 0] 
-                            }}
-                            transition={{ 
-                              delay: 2.3, 
-                              duration: 0.6, 
-                              repeat: Infinity, 
-                              repeatDelay: 1.8 
-                            }}
-                          />
-                        </motion.div>
-                        
-                        {/* Value label on bar */}
-                        <motion.div
-                          className="absolute -top-8 left-1/2 transform -translate-x-1/2"
-                          initial={{ opacity: 0, scale: 0.8 }}
-                          animate={{ opacity: 1, scale: 1 }}
-                          transition={{ delay: 1.4, duration: 0.4 }}
-                        >
-                          <div className="bg-white dark:bg-gray-800 px-2 py-1 rounded-lg border shadow-sm">
-                            <span className="text-xs font-bold" style={{ color: 'hsl(142 71% 45%)' }}>$250K</span>
-                          </div>
-                        </motion.div>
-
-                        {/* Success badge */}
-                        <motion.div
-                          className="absolute -top-4 -right-4 w-8 h-8 rounded-full flex items-center justify-center"
-                          style={{ backgroundColor: 'hsl(142 71% 45%)' }}
-                          initial={{ scale: 0, rotate: -180 }}
-                          animate={{ scale: 1, rotate: 0 }}
-                          transition={{ delay: 1.8, duration: 0.6, type: "spring", stiffness: 200 }}
-                        >
-                          <span className="text-white text-sm font-bold">✓</span>
-                        </motion.div>
-                      </div>
-                      
-                      <div className="mt-4 text-center">
-                        <div className="w-3 h-3 rounded-full mx-auto mb-2" style={{ backgroundColor: 'hsl(142 71% 45%)' }} />
-                        <div className="text-sm font-bold" style={{ color: 'hsl(142 71% 45%)' }}>Achieved</div>
-                      </div>
-                    </div>
-                  </motion.div>
-                </div>
-
-                {/* Success metrics footer */}
+                {/* Achievement bar with success glow */}
                 <motion.div
-                  className="mt-6 flex justify-center space-x-8 text-center"
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 2.0, duration: 0.5 }}
+                  className="w-16 rounded-t-lg relative"
+                  style={{ backgroundColor: 'hsl(142 71% 45%)' }}
+                  initial={{ height: 0 }}
+                  animate={{ height: 150 }}
+                  transition={{ delay: 0.8, duration: 1.0, ease: "easeOut" }}
                 >
-                  <div>
-                    <div className="text-lg font-bold" style={{ color: 'hsl(142 71% 45%)' }}>125%</div>
-                    <div className="text-xs text-gray-600 dark:text-gray-400">Target Achieved</div>
-                  </div>
-                  <div>
-                    <div className="text-lg font-bold" style={{ color: 'hsl(142 71% 45%)' }}>+$50K</div>
-                    <div className="text-xs text-gray-600 dark:text-gray-400">Above Target</div>
-                  </div>
+                  {/* Success glow effect */}
+                  <motion.div
+                    className="absolute inset-0 rounded-t-lg"
+                    style={{ 
+                      background: 'radial-gradient(ellipse at center, hsl(142 71% 55% / 0.4) 0%, transparent 70%)',
+                      filter: 'blur(8px)'
+                    }}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: [0, 1, 0.7] }}
+                    transition={{ delay: 1.8, duration: 1.5, repeat: Infinity, repeatType: "reverse" }}
+                  />
                 </motion.div>
               </motion.div>
             </div>
