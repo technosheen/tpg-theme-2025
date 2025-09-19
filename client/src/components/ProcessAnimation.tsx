@@ -55,16 +55,19 @@ export default function ProcessAnimation() {
                                 'hsl(0 0% 100% / 0)', 
                                 'hsl(220 100% 95%)', 
                                 'hsl(25 95% 90%)',  // Orange for dialing
+                                'hsl(25 95% 90%)',  // Stay orange briefly
                                 'hsl(142 71% 95%)'  // Then green for connected
                               ] : [
                                 'hsl(0 0% 100% / 0)', 
                                 'hsl(220 100% 95%)', 
-                                'hsl(25 95% 90%)'   // All others turn orange for dialing
+                                'hsl(25 95% 90%)',   // All others turn orange for dialing
+                                'hsl(25 95% 90%)'    // Stay orange
                               ]
                             }}
                             transition={{ 
-                              duration: index === 1 ? 8 : 6, 
-                              delay: index * 0.8,
+                              duration: index === 1 ? 6 : 4, 
+                              delay: index * 1.2,  // Slower progression
+                              times: index === 1 ? [0, 0.2, 0.5, 0.8, 1] : [0, 0.3, 0.7, 1],
                               repeat: 0
                             }}
                           >
@@ -83,8 +86,8 @@ export default function ProcessAnimation() {
                                 opacity: [0, 1, 1]
                               }}
                               transition={{ 
-                                duration: 6, 
-                                delay: index * 0.8 + 1,
+                                duration: 4, 
+                                delay: index * 1.2 + 1.5,  // Slower, delayed timing
                                 repeat: 0
                               }}
                             >
@@ -202,7 +205,7 @@ export default function ProcessAnimation() {
                         }}
                         transition={{ 
                           duration: 2.5,
-                          delay: 2.5 + index * 0.2,
+                          delay: 2.5 + index * 0.1,  // Closer timing for concurrency
                           repeat: Infinity,
                           repeatDelay: 1,
                           ease: "easeInOut"
@@ -231,7 +234,7 @@ export default function ProcessAnimation() {
                         }}
                         transition={{ 
                           duration: 2,
-                          delay: 3.5 + index * 0.15,
+                          delay: 2.8 + index * 0.1,  // Start earlier and closer together
                           repeat: Infinity,
                           repeatDelay: 1.5,
                           ease: "easeInOut"
@@ -475,18 +478,19 @@ export default function ProcessAnimation() {
             <div className="relative w-full h-full flex items-center justify-center">
               {/* Center Stage */}
               <div className="relative">
-                {/* CRM Opportunity moves to center and stays */}
+                {/* CRM Opportunity pans to center, rumbles, then explodes */}
                 <motion.div
                   className="relative"
-                  initial={{ scale: 0.8, x: -150 }}
+                  initial={{ scale: 1, x: -150 }}
                   animate={{ 
-                    scale: [0.8, 1.2, 1.2, 0],
-                    x: [-150, 0, 0, 0]
+                    scale: [1, 1.1, 1.1, 1.2, 1.2, 0],
+                    x: [-150, 0, 0, 0, 0, 0],
+                    rotate: [0, 0, 0, -2, 2, -2, 2, 0]  // Rumble effect
                   }}
                   transition={{ 
                     delay: 0.5, 
-                    duration: 4,
-                    times: [0, 0.3, 0.7, 1], 
+                    duration: 5,
+                    times: [0, 0.3, 0.6, 0.7, 0.8, 1], 
                     ease: "easeInOut" 
                   }}
                 >
@@ -495,8 +499,8 @@ export default function ProcessAnimation() {
                     className="absolute -top-3 -right-3 w-8 h-8 rounded-sm flex items-center justify-center"
                     style={{ backgroundColor: 'hsl(25 95% 53%)' }}
                     initial={{ scale: 0 }}
-                    animate={{ scale: [0, 1, 1, 0] }}
-                    transition={{ delay: 1, duration: 3.5 }}
+                    animate={{ scale: [0, 1, 1, 1.2, 0] }}
+                    transition={{ delay: 1, duration: 4.5, times: [0, 0.2, 0.6, 0.8, 1] }}
                   >
                     <span className="text-white text-sm font-bold">$</span>
                   </motion.div>
@@ -504,8 +508,8 @@ export default function ProcessAnimation() {
                     className="absolute -bottom-8 left-1/2 transform -translate-x-1/2 text-lg font-bold whitespace-nowrap"
                     style={{ color: 'hsl(25 95% 53%)' }}
                     initial={{ opacity: 0 }}
-                    animate={{ opacity: [0, 1, 1, 0] }}
-                    transition={{ delay: 1.5, duration: 3 }}
+                    animate={{ opacity: [0, 1, 1, 1, 0] }}
+                    transition={{ delay: 1.5, duration: 4, times: [0, 0.3, 0.6, 0.8, 1] }}
                   >
                     Deal&nbsp;Closed!
                   </motion.div>
@@ -516,7 +520,7 @@ export default function ProcessAnimation() {
                   className="absolute inset-0 flex items-center justify-center"
                   initial={{ scale: 0, opacity: 0 }}
                   animate={{ scale: 1, opacity: 1 }}
-                  transition={{ delay: 4.5, duration: 1, type: "spring", stiffness: 150 }}
+                  transition={{ delay: 5.5, duration: 1, type: "spring", stiffness: 150 }}
                 >
                   <div className="flex space-x-6">
                     {[0, 1, 2].map((index) => (
@@ -525,7 +529,7 @@ export default function ProcessAnimation() {
                         initial={{ scale: 0, y: 50, rotate: -180 }}
                         animate={{ scale: 1, y: 0, rotate: 0 }}
                         transition={{ 
-                          delay: 5 + index * 0.2, 
+                          delay: 6 + index * 0.2, 
                           type: "spring",
                           stiffness: 200,
                           damping: 8
@@ -543,7 +547,7 @@ export default function ProcessAnimation() {
                   style={{ color: 'hsl(142 71% 45%)' }}
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 6, duration: 1 }}
+                  transition={{ delay: 7, duration: 1 }}
                 >
                   Revenue Generated!
                 </motion.div>
