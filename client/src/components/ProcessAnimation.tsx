@@ -164,7 +164,7 @@ export default function ProcessAnimation() {
                                 animate={{ opacity: [0.6, 1, 0.6] }}
                                 transition={{ duration: 2, repeat: Infinity }}
                               />
-                              <div className="text-xs font-medium whitespace-nowrap" style={{ color: 'hsl(142 71% 45%)' }}>Live Conversation</div>
+                              <div className="text-xs font-medium whitespace-nowrap" style={{ color: 'hsl(142 71% 45%)' }}>Live Call</div>
                             </div>
                           </motion.div>
                         </motion.div>
