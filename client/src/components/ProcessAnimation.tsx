@@ -87,9 +87,9 @@ export default function ProcessAnimation() {
                               ]
                             }}
                             transition={{ 
-                              duration: index === 1 ? 1.8 : 1.2, 
-                              delay: index * 0.3,  // Much faster progression
-                              times: index === 1 ? [0, 0.2, 0.4, 0.6, 1] : [0, 0.3, 0.7, 1],
+                              duration: index === 1 ? 1.5 : 1.2, 
+                              delay: index === 1 ? 2.0 : index * 0.3,  // Sarah waits for all phones to load
+                              times: index === 1 ? [0, 0.3, 0.6, 0.8, 1] : [0, 0.3, 0.7, 1],
                               repeat: 0
                             }}
                           >
@@ -122,9 +122,9 @@ export default function ProcessAnimation() {
                                   ] : 'hsl(25 95% 53%)'  // Others stay orange
                                 }}
                                 transition={{ 
-                                  duration: index === 1 ? 1.8 : 0,
-                                  delay: index === 1 ? index * 0.3 : 0,
-                                  times: index === 1 ? [0, 0.6, 1] : undefined
+                                  duration: index === 1 ? 1.5 : 0,
+                                  delay: index === 1 ? 2.0 : 0,  // Match Sarah's background timing
+                                  times: index === 1 ? [0, 0.8, 1] : undefined
                                 }}
                               >
                                 <Phone className="w-3 h-3" />
