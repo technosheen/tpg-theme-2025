@@ -152,9 +152,9 @@ export default function ProcessAnimation() {
           {/* Step 2: Live Conversation */}
           {currentStep === 1 && (
             <div className="relative w-full h-full flex items-center justify-center">
-              {/* Clean conversation interface - positioned higher and smaller */}
+              {/* Clean conversation interface - positioned well above dots */}
               <motion.div
-                className="bg-white dark:bg-gray-900 border-2 border-gray-200 dark:border-gray-700 rounded-lg p-4 w-72 -mt-4"
+                className="bg-white dark:bg-gray-900 border-2 border-gray-200 dark:border-gray-700 rounded-lg p-4 w-72 -mt-12"
                 initial={{ scale: 0.9, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
                 transition={{ delay: 0.3, duration: 0.6 }}
