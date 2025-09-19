@@ -25,10 +25,11 @@ export default function ProcessAnimation() {
     if (currentStep === 3) {
       setStageText("Qualified Lead");
       
-      // Switch to "Closed Won" exactly at BOUNCE_S timing
+      // Switch to "Closed Won" exactly at bottom of bounce animation
+      const bounceBottomTime = BOUNCE_S + (0.7 * 0.66); // 4.2s + 0.462s = 4.662s
       const timeout = setTimeout(() => {
         setStageText("Closed Won");
-      }, BOUNCE_S * 1000); // Convert to milliseconds
+      }, bounceBottomTime * 1000); // Convert to milliseconds
       
       return () => clearTimeout(timeout);
     }
