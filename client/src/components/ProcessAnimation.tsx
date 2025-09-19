@@ -739,7 +739,7 @@ export default function ProcessAnimation() {
                 </div>
 
                 {/* Legend */}
-                <div className="absolute -bottom-16 left-1/2 transform -translate-x-1/2 flex space-x-6">
+                <div className="absolute -bottom-10 left-1/2 transform -translate-x-1/2 flex space-x-6">
                   <div className="flex items-center space-x-2">
                     <div className="w-3 h-3 rounded-full" style={{ backgroundColor: 'hsl(25 95% 53%)' }} />
                     <div className="text-xs font-bold" style={{ color: 'hsl(25 95% 53%)' }}>Target</div>
