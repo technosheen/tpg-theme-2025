@@ -7,7 +7,7 @@ export default function ProcessAnimation() {
   const totalSteps = 5;
   
   // Proper duration for each step to allow animations to complete
-  const stepDurations = [6000, 5500, 5500, 4500, 9000]; // [AI Dialer, Conversation, Calendar, Flow to CRM, Revenue]
+  const stepDurations = [5200, 5500, 5500, 4500, 9000]; // [AI Dialer, Conversation, Calendar, Flow to CRM, Revenue]
 
   useEffect(() => {
     const timeout = setTimeout(() => {
