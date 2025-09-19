@@ -633,106 +633,82 @@ export default function ProcessAnimation() {
             </div>
           )}
 
-          {/* Step 6: Sales Performance Chart */}
+          {/* Step 6: Sales Achievement */}
           {currentStep === 5 && (
             <div className="relative w-full h-full flex items-center justify-center">
-              {/* Sales Performance Chart */}
+              {/* Clear bar chart visualization */}
               <motion.div
-                className="relative"
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ delay: 0.5, duration: 0.8, ease: "easeOut" }}
+                className="relative flex items-end space-x-8"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.3, duration: 0.8 }}
               >
-                <div className="bg-white dark:bg-gray-900 rounded-lg border-2 p-6 w-80" style={{ borderColor: 'hsl(142 71% 45%)' }}>
-                  {/* Sales rep avatar */}
-                  <div className="flex items-center justify-center mb-6">
-                    <div className="w-16 h-16 rounded-full flex items-center justify-center" style={{ backgroundColor: 'hsl(142 71% 95%)' }}>
-                      <Users className="w-8 h-8" style={{ color: 'hsl(142 71% 45%)' }} />
-                    </div>
-                  </div>
-
-                  {/* Visual progress gauge */}
-                  <div className="relative">
-                    {/* Circular progress indicator */}
-                    <div className="relative w-32 h-32 mx-auto">
-                      {/* Background circle */}
-                      <svg className="w-32 h-32 transform -rotate-90" viewBox="0 0 128 128">
-                        <circle
-                          cx="64"
-                          cy="64"
-                          r="56"
-                          stroke="hsl(220 8% 80%)"
-                          strokeWidth="8"
-                          fill="none"
-                        />
-                        {/* Target indicator at 80% */}
-                        <motion.circle
-                          cx="64"
-                          cy="64"
-                          r="56"
-                          stroke="hsl(25 95% 53%)"
-                          strokeWidth="3"
-                          fill="none"
-                          strokeDasharray="281 281"
-                          strokeDashoffset="56"
-                          initial={{ strokeDashoffset: 281 }}
-                          animate={{ strokeDashoffset: 56 }}
-                          transition={{ delay: 0.5, duration: 1 }}
-                        />
-                        {/* Achievement progress */}
-                        <motion.circle
-                          cx="64"
-                          cy="64"
-                          r="56"
-                          stroke="hsl(142 71% 45%)"
-                          strokeWidth="8"
-                          fill="none"
-                          strokeDasharray="281 281"
-                          strokeLinecap="round"
-                          initial={{ strokeDashoffset: 281 }}
-                          animate={{ strokeDashoffset: -70 }}
-                          transition={{ delay: 1, duration: 2.5, ease: "easeOut" }}
-                        />
-                      </svg>
-                      
-                      {/* Center indicator */}
-                      <div className="absolute inset-0 flex items-center justify-center">
-                        <motion.div
-                          className="w-4 h-4 rounded-full"
-                          style={{ backgroundColor: 'hsl(142 71% 45%)' }}
-                          initial={{ scale: 0 }}
-                          animate={{ scale: [0, 1.2, 1] }}
-                          transition={{ delay: 3, duration: 0.6 }}
-                        />
-                      </div>
-                    </div>
-
-                    {/* Revenue indicators */}
-                    <div className="flex justify-center space-x-4 mt-6">
-                      {/* Target marker */}
-                      <motion.div
-                        className="flex flex-col items-center"
-                        initial={{ opacity: 0, y: 10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 1.5 }}
-                      >
-                        <div className="w-3 h-3 rounded-full" style={{ backgroundColor: 'hsl(25 95% 53%)' }} />
-                        <div className="text-xs font-bold mt-1" style={{ color: 'hsl(25 95% 53%)' }}>$200K</div>
-                      </motion.div>
-
-                      {/* Achievement marker */}
-                      <motion.div
-                        className="flex flex-col items-center"
-                        initial={{ opacity: 0, y: 10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 3.5 }}
-                      >
-                        <div className="w-3 h-3 rounded-full" style={{ backgroundColor: 'hsl(142 71% 45%)' }} />
-                        <div className="text-xs font-bold mt-1" style={{ color: 'hsl(142 71% 45%)' }}>$250K</div>
-                      </motion.div>
-                    </div>
+                {/* Target bar */}
+                <div className="flex flex-col items-center">
+                  <motion.div
+                    className="w-16 rounded-t-lg"
+                    style={{ backgroundColor: 'hsl(25 95% 53%)' }}
+                    initial={{ height: 0 }}
+                    animate={{ height: 120 }}
+                    transition={{ delay: 0.5, duration: 1, ease: "easeOut" }}
+                  />
+                  <div className="mt-3 text-center">
+                    <div className="w-4 h-4 rounded-full mx-auto mb-1" style={{ backgroundColor: 'hsl(25 95% 53%)' }} />
+                    <div className="text-sm font-bold" style={{ color: 'hsl(25 95% 53%)' }}>Target</div>
+                    <div className="text-xs text-gray-600 dark:text-gray-400">$200K</div>
                   </div>
                 </div>
+
+                {/* Achievement bar */}
+                <div className="flex flex-col items-center">
+                  <motion.div
+                    className="w-16 rounded-t-lg relative"
+                    style={{ backgroundColor: 'hsl(142 71% 45%)' }}
+                    initial={{ height: 0 }}
+                    animate={{ height: 150 }}
+                    transition={{ delay: 1.5, duration: 1.5, ease: "easeOut" }}
+                  >
+                    {/* Sparkle effect at top */}
+                    <motion.div
+                      className="absolute -top-2 left-1/2 transform -translate-x-1/2"
+                      initial={{ scale: 0, opacity: 0 }}
+                      animate={{ scale: [0, 1.5, 1], opacity: [0, 1, 1] }}
+                      transition={{ delay: 2.8, duration: 0.8 }}
+                    >
+                      <div className="w-4 h-4 text-yellow-400">✨</div>
+                    </motion.div>
+                  </motion.div>
+                  <div className="mt-3 text-center">
+                    <div className="w-4 h-4 rounded-full mx-auto mb-1" style={{ backgroundColor: 'hsl(142 71% 45%)' }} />
+                    <div className="text-sm font-bold" style={{ color: 'hsl(142 71% 45%)' }}>Achieved</div>
+                    <div className="text-xs text-gray-600 dark:text-gray-400">$250K</div>
+                  </div>
+                </div>
+
+                {/* Sales rep celebration */}
+                <motion.div
+                  className="flex flex-col items-center ml-8"
+                  initial={{ opacity: 0, scale: 0.8 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ delay: 3, duration: 0.6 }}
+                >
+                  <motion.div
+                    className="w-20 h-20 rounded-full flex items-center justify-center"
+                    style={{ backgroundColor: 'hsl(142 71% 95%)' }}
+                    animate={{ scale: [1, 1.1, 1] }}
+                    transition={{ delay: 3.2, duration: 0.6, repeat: 1 }}
+                  >
+                    <Users className="w-10 h-10" style={{ color: 'hsl(142 71% 45%)' }} />
+                  </motion.div>
+                  <motion.div
+                    className="text-center mt-2"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ delay: 3.5 }}
+                  >
+                    <div className="text-xs font-bold" style={{ color: 'hsl(142 71% 45%)' }}>125%</div>
+                  </motion.div>
+                </motion.div>
               </motion.div>
             </div>
           )}
