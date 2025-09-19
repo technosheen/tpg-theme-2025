@@ -108,8 +108,8 @@ export default function ProcessAnimation() {
                                 opacity: [0, 1, 1]
                               }}
                               transition={{ 
-                                duration: 2, 
-                                delay: index * 0.5 + 0.8,  // Faster timing to match background colors
+                                duration: 1.5, 
+                                delay: index * 0.3 + 0.5,  // Match background color timing
                                 repeat: 0
                               }}
                             >
@@ -122,9 +122,9 @@ export default function ProcessAnimation() {
                                   ] : 'hsl(25 95% 53%)'  // Others stay orange
                                 }}
                                 transition={{ 
-                                  duration: index === 1 ? 2.8 : 0,
-                                  delay: index === 1 ? index * 0.4 : 0,
-                                  times: index === 1 ? [0, 0.75, 1] : undefined
+                                  duration: index === 1 ? 1.8 : 0,
+                                  delay: index === 1 ? index * 0.3 : 0,
+                                  times: index === 1 ? [0, 0.6, 1] : undefined
                                 }}
                               >
                                 <Phone className="w-3 h-3" />
