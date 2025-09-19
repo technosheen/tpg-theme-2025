@@ -19,7 +19,7 @@ export default function ProcessAnimation() {
   const SARAH_INDEX = 1;
   const DIAL_ROW_DELAY = 0.3; // Must match list item delay
   const SARAH_BG_DURATION = 2.5; // Must match Sarah's row duration
-  const LIVE_CALL_DELAY = SARAH_INDEX * DIAL_ROW_DELAY + SARAH_BG_DURATION + 0.05; // 2.85s - slightly after Sarah turns green
+  const LIVE_CALL_DELAY = SARAH_INDEX * DIAL_ROW_DELAY + SARAH_BG_DURATION; // 2.8s - exactly when Sarah turns green
   
   // Proper duration for each step to allow animations to complete
   const stepDurations = [4800, 5200, 3500, 7000, 6000]; // [AI Dialer, Conversation, Calendar, Meeting→CRM→ClosedWon, Sales Chart]
