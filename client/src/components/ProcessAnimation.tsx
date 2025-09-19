@@ -4,10 +4,10 @@ import { Phone, Users, Calendar, Building2, DollarSign, Mic } from "lucide-react
 
 export default function ProcessAnimation() {
   const [currentStep, setCurrentStep] = useState(0);
-  const totalSteps = 6;
+  const totalSteps = 5;
   
   // Proper duration for each step to allow animations to complete
-  const stepDurations = [5200, 5500, 5500, 4500, 4500, 6000]; // [AI Dialer, Conversation, Calendar, Flow to CRM, Deal Close, Sales Chart]
+  const stepDurations = [5200, 5500, 5500, 7000, 6000]; // [AI Dialer, Conversation, Calendar, Meeting→CRM→ClosedWon, Sales Chart]
 
   useEffect(() => {
     const timeout = setTimeout(() => {
@@ -390,15 +390,26 @@ export default function ProcessAnimation() {
                         Initial Meeting
                       </motion.div>
                       
-                      {/* Create Opportunity text fades in */}
+                      {/* Create Opportunity text fades in, then changes to Sales Opportunity */}
+                      <motion.div
+                        className="absolute inset-0 flex items-center justify-center"
+                        style={{ color: 'hsl(25 95% 53%)' }}
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: [0, 1, 1, 0] }}
+                        transition={{ delay: 2.6, duration: 2, times: [0, 0.3, 0.7, 1] }}
+                      >
+                        Create Opportunity
+                      </motion.div>
+                      
+                      {/* Sales Opportunity text fades in for deal closing phase */}
                       <motion.div
                         className="absolute inset-0 flex items-center justify-center"
                         style={{ color: 'hsl(25 95% 53%)' }}
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
-                        transition={{ delay: 2.6, duration: 0.8 }}
+                        transition={{ delay: 4.8, duration: 0.8 }}
                       >
-                        Create Opportunity
+                        Sales Opportunity
                       </motion.div>
                     </div>
 
@@ -437,74 +448,23 @@ export default function ProcessAnimation() {
                         <span className="font-bold" style={{ color: 'hsl(25 95% 53%)' }}>$50,000</span>
                       </motion.div>
 
-                      <motion.div
-                        className="flex justify-between items-center p-2 rounded"
-                        style={{ backgroundColor: 'hsl(25 95% 95%)' }}
-                        initial={{ opacity: 0, y: 8, scale: 0.95 }}
-                        animate={{ opacity: 1, y: 0, scale: 1 }}
-                        transition={{ delay: 3.1, duration: 0.6, ease: "easeOut" }}
-                      >
-                        <span className="text-gray-600 dark:text-gray-400">Stage:</span>
-                        <span className="font-medium">Qualified Lead</span>
-                      </motion.div>
-                    </div>
-                  </motion.div>
-
-                  {/* Salesforce CRM logo/indicator appears */}
-                  <motion.div
-                    className="absolute -top-3 -right-3 w-10 h-10 rounded-lg flex items-center justify-center"
-                    style={{ backgroundColor: 'hsl(25 95% 53%)' }}
-                    initial={{ scale: 0, opacity: 0 }}
-                    animate={{ scale: 1, opacity: 1 }}
-                    transition={{ delay: 3.2, type: "spring", stiffness: 200 }}
-                  >
-                    <Building2 className="w-6 h-6 text-white" />
-                  </motion.div>
-                </motion.div>
-
-              </motion.div>
-            </div>
-          )}
-
-          {/* Step 5: Deal Closing */}
-          {currentStep === 4 && (
-            <div className="relative w-full h-full flex items-center justify-center">
-              {/* CRM Interface showing deal closing */}
-              <motion.div
-                className="relative"
-                initial={{ scale: 1, opacity: 1 }}
-                animate={{ scale: [1, 1.05, 1] }}
-                transition={{ delay: 0.5, duration: 1 }}
-              >
-                {/* CRM interface showing stage update */}
-                <motion.div
-                  className="bg-white dark:bg-gray-900 border-2 rounded-lg p-4 w-80"
-                  initial={{ borderColor: 'hsl(25 95% 53%)' }}
-                  animate={{ borderColor: 'hsl(142 71% 45%)' }}
-                  transition={{ delay: 2, duration: 1 }}
-                >
-                  <div className="space-y-3">
-                    <div className="font-bold text-center border-b pb-2" style={{ color: 'hsl(25 95% 53%)' }}>
-                      Sales Opportunity
-                    </div>
-
-                    <div className="space-y-2 text-sm">
-                      <div className="flex justify-between items-center p-2 rounded" style={{ backgroundColor: 'hsl(25 95% 95%)' }}>
-                        <span className="text-gray-600 dark:text-gray-400">Contact:</span>
-                        <span className="font-medium">John Smith</span>
-                      </div>
-                      
-                      <div className="flex justify-between items-center p-2 rounded" style={{ backgroundColor: 'hsl(25 95% 95%)' }}>
-                        <span className="text-gray-600 dark:text-gray-400">Value:</span>
-                        <span className="font-bold" style={{ color: 'hsl(25 95% 53%)' }}>$50,000</span>
-                      </div>
-
-                      {/* Stage field that updates with click animation */}
+                      {/* Stage field that starts as Qualified Lead, then transitions to Closed Won */}
                       <motion.div
                         className="flex justify-between items-center p-2 rounded relative cursor-pointer"
-                        initial={{ backgroundColor: 'hsl(25 95% 95%)' }}
-                        animate={{ backgroundColor: 'hsl(142 71% 95%)' }}
-                        transition={{ delay: 1.5, duration: 1 }}
+                        style={{ backgroundColor: 'hsl(25 95% 95%)' }}
+                        initial={{ opacity: 0, y: 8, scale: 0.95 }}
+                        animate={{ 
+                          opacity: 1, 
+                          y: 0, 
+                          scale: 1,
+                          backgroundColor: ['hsl(25 95% 95%)', 'hsl(25 95% 95%)', 'hsl(142 71% 95%)']
+                        }}
+                        transition={{ 
+                          opacity: { delay: 3.1, duration: 0.6, ease: "easeOut" },
+                          y: { delay: 3.1, duration: 0.6, ease: "easeOut" },
+                          scale: { delay: 3.1, duration: 0.6, ease: "easeOut" },
+                          backgroundColor: { delay: 5.5, duration: 1 }
+                        }}
                       >
                         <span className="text-gray-600 dark:text-gray-400">Stage:</span>
                         
@@ -517,18 +477,18 @@ export default function ProcessAnimation() {
                             scale: [1, 1.02, 1]
                           }}
                           transition={{ 
-                            delay: 1.0, 
+                            delay: 5.0, 
                             duration: 0.4,
                             times: [0, 0.5, 1]
                           }}
                         />
                         
-                        {/* Qualified Lead fades out */}
+                        {/* Qualified Lead shows initially, then fades out */}
                         <motion.span
                           className="font-medium absolute right-2"
-                          initial={{ opacity: 1 }}
-                          animate={{ opacity: 0 }}
-                          transition={{ delay: 1.2, duration: 0.6 }}
+                          initial={{ opacity: 0 }}
+                          animate={{ opacity: [0, 1, 1, 0] }}
+                          transition={{ delay: 3.1, duration: 3, times: [0, 0.2, 0.8, 1] }}
                         >
                           Qualified Lead
                         </motion.span>
@@ -539,23 +499,51 @@ export default function ProcessAnimation() {
                           style={{ color: 'hsl(142 71% 45%)' }}
                           initial={{ opacity: 0 }}
                           animate={{ opacity: 1 }}
-                          transition={{ delay: 1.8, duration: 0.6 }}
+                          transition={{ delay: 5.8, duration: 0.6 }}
                         >
                           Closed Won
                         </motion.span>
                       </motion.div>
                     </div>
-                  </div>
+                  </motion.div>
 
-                  {/* Success checkmark */}
+                  {/* Salesforce CRM logo/indicator appears, then changes to success checkmark */}
                   <motion.div
-                    className="absolute -top-3 -right-3 w-10 h-10 rounded-full flex items-center justify-center"
-                    style={{ backgroundColor: 'hsl(142 71% 45%)' }}
-                    initial={{ scale: 0, opacity: 0 }}
-                    animate={{ scale: 1, opacity: 1 }}
-                    transition={{ delay: 2.5, type: "spring", stiffness: 200 }}
+                    className="absolute -top-3 -right-3 w-10 h-10 rounded-lg flex items-center justify-center"
+                    initial={{ 
+                      scale: 0, 
+                      opacity: 0,
+                      backgroundColor: 'hsl(25 95% 53%)'
+                    }}
+                    animate={{ 
+                      scale: [0, 1, 1],
+                      opacity: [0, 1, 1],
+                      backgroundColor: ['hsl(25 95% 53%)', 'hsl(25 95% 53%)', 'hsl(142 71% 45%)']
+                    }}
+                    transition={{ 
+                      scale: { delay: 3.2, type: "spring", stiffness: 200 },
+                      opacity: { delay: 3.2, type: "spring", stiffness: 200 },
+                      backgroundColor: { delay: 6, duration: 0.8 }
+                    }}
                   >
-                    <span className="text-white font-bold">✓</span>
+                    {/* Building icon fades out */}
+                    <motion.div
+                      initial={{ opacity: 1 }}
+                      animate={{ opacity: 0 }}
+                      transition={{ delay: 6, duration: 0.4 }}
+                    >
+                      <Building2 className="w-6 h-6 text-white" />
+                    </motion.div>
+                    
+                    {/* Success checkmark fades in */}
+                    <motion.div
+                      className="absolute"
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      transition={{ delay: 6.4, duration: 0.4 }}
+                    >
+                      <span className="text-white font-bold">✓</span>
+                    </motion.div>
                   </motion.div>
                 </motion.div>
 
@@ -563,8 +551,8 @@ export default function ProcessAnimation() {
             </div>
           )}
 
-          {/* Step 6: Sales Achievement */}
-          {currentStep === 5 && (
+          {/* Step 5: Sales Achievement */}
+          {currentStep === 4 && (
             <div className="relative w-full h-full flex items-center justify-center">
               {/* Clear bar chart visualization */}
               <motion.div
