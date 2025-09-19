@@ -61,7 +61,7 @@ export default function ProcessAnimation() {
 
 
   return (
-    <div className="relative w-full max-w-4xl mx-auto h-96 overflow-hidden" data-testid="process-animation">
+    <div className="relative w-full max-w-5xl mx-auto h-[500px] overflow-hidden" data-testid="process-animation">
       <AnimatePresence mode="wait">
         <motion.div
           key={currentStep}
