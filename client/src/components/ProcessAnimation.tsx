@@ -1,4 +1,4 @@
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useAnimate } from "framer-motion";
 import { useState, useEffect } from "react";
 import { Phone, Users, Calendar, Building2, DollarSign, Mic, MousePointerClick } from "lucide-react";
 
@@ -9,12 +9,14 @@ export default function ProcessAnimation() {
   const [dateValue, setDateValue] = useState("Oct 15, 2025");
   const totalSteps = 5;
 
-  const BOUNCE_S = 2.5;
+  // Animation scope for slide 4
+  const [slide4Scope, slide4Animate] = useAnimate();
   
-  // Unified green transition timing - ALL elements turn green together
-  const GREEN_START = 3.2; // When everything turns green simultaneously - faster closed won
-  const GREEN_DURATION = 0.3; // Fast, crisp transition
-  const GREEN_EASING = "easeOut"; // Simple, clean easing
+  // Keep these constants for other slides (not slide 4)
+  const GREEN_START = 3.2;
+  const GREEN_DURATION = 0.3;
+  const GREEN_EASING = "easeOut";
+  const BOUNCE_S = 2.5;
   
   // Live Call timing constants
   const SARAH_INDEX = 1;
@@ -33,7 +35,7 @@ export default function ProcessAnimation() {
     return () => clearTimeout(timeout);
   }, [currentStep]);
 
-  // Reset stage text when entering step 3, then transition to Closed Won at bounce
+  // Orchestrated slide 4 animation sequence
   useEffect(() => {
     if (currentStep === 3) {
       // Reset initial values for meeting
@@ -41,23 +43,48 @@ export default function ProcessAnimation() {
       setDateLabel("Meeting Date:");
       setDateValue("Oct 15, 2025");
       
-      // Transform date during meeting to opportunity transition
-      const dateTimeout = setTimeout(() => {
-        setDateLabel("Close Date:");
-        setDateValue("Nov 15, 2025");
-      }, 500); // Change date when title changes
+      let cancelled = false;
       
-      // Switch to "Closed Won" right after bounce, before green transition
-      const stageTimeout = setTimeout(() => {
-        setStageText("Closed Won");
-      }, (BOUNCE_S + 0.3) * 1000); // Clear delay after bounce completes
+      const runSlide4Animation = async () => {
+        try {
+          // Phase 1: Transform date during meeting to opportunity transition
+          await new Promise(resolve => setTimeout(resolve, 500));
+          if (cancelled) return;
+          setDateLabel("Close Date:");
+          setDateValue("Nov 15, 2025");
+          
+          // Phase 2: Bounce/click animation
+          await slide4Animate(".stage-field", 
+            { scale: [1, 0.94, 1.03, 1], y: [0, -4, 0] }, 
+            { duration: 0.35, ease: [0.2, 0.8, 0.2, 1] }
+          );
+          if (cancelled) return;
+          
+          // Phase 3: Text change to "Closed Won"
+          setStageText("Closed Won");
+          await new Promise(resolve => setTimeout(resolve, 100)); // Brief pause
+          if (cancelled) return;
+          
+          // Phase 4: Green celebration - all elements together
+          await slide4Animate([
+            [".celebrate-bg", { backgroundColor: "hsl(142 71% 95%)" }, { duration: 0.3, ease: "easeOut" }],
+            [".celebrate-border", { borderColor: "hsl(142 71% 45%)" }, { duration: 0.3, ease: "easeOut" }],
+            [".celebrate-icon", { backgroundColor: "hsl(142 71% 45%)" }, { duration: 0.3, ease: "easeOut" }]
+          ]);
+        } catch (error) {
+          // Animation was cancelled
+        }
+      };
+      
+      runSlide4Animation();
       
       return () => {
-        clearTimeout(dateTimeout);
-        clearTimeout(stageTimeout);
+        cancelled = true;
+        // Reset state on cleanup
+        setStageText("Qualified Lead");
       };
     }
-  }, [currentStep]);
+  }, [currentStep, slide4Animate]);
 
 
   return (
@@ -568,7 +595,7 @@ export default function ProcessAnimation() {
 
           {/* Step 4: Meeting Expands into Salesforce CRM Opportunity */}
           {currentStep === 3 && (
-            <div className="relative w-full h-full flex items-center justify-center">
+            <div ref={slide4Scope} className="relative w-full h-full flex items-center justify-center">
               
               {/* Start with the calendar meeting (from previous step) */}
               <motion.div
@@ -634,7 +661,7 @@ export default function ProcessAnimation() {
                     <div className="space-y-2 text-sm">
                       {/* Initial meeting contact info - appears first, then transforms */}
                       <motion.div
-                        className="flex justify-between items-center p-2 rounded"
+                        className="celebrate-bg flex justify-between items-center p-2 rounded"
                         initial={{ backgroundColor: 'hsl(25 95% 95%)' }}
                         animate={{ backgroundColor: ['hsl(25 95% 95%)', 'hsl(25 95% 95%)', 'hsl(142 71% 95%)'] }}
                         transition={{ 
@@ -652,7 +679,7 @@ export default function ProcessAnimation() {
 
                       {/* Date field that transforms from Meeting Date to Close Date */}
                       <motion.div
-                        className="flex justify-between items-center p-2 rounded"
+                        className="celebrate-bg flex justify-between items-center p-2 rounded"
                         initial={{ backgroundColor: 'hsl(25 95% 95%)' }}
                         animate={{ backgroundColor: ['hsl(25 95% 95%)', 'hsl(25 95% 95%)', 'hsl(142 71% 95%)'] }}
                         transition={{ 
@@ -693,7 +720,7 @@ export default function ProcessAnimation() {
 
                       {/* New CRM fields appear smoothly */}
                       <motion.div
-                        className="flex justify-between items-center p-2 rounded"
+                        className="celebrate-bg flex justify-between items-center p-2 rounded"
                         initial={{ 
                           opacity: 0, 
                           y: 8, 
@@ -719,7 +746,7 @@ export default function ProcessAnimation() {
 
                       {/* Stage field that starts as Qualified Lead, then transitions to Closed Won */}
                       <motion.div
-                        className="flex justify-between items-center p-2 rounded relative cursor-pointer"
+                        className="stage-field celebrate-bg flex justify-between items-center p-2 rounded relative cursor-pointer"
                         style={{ 
                           backgroundColor: 'hsl(25 95% 95%)',
                           transformOrigin: '100% 50%',
@@ -761,7 +788,7 @@ export default function ProcessAnimation() {
 
                   {/* Salesforce CRM logo/indicator appears, then changes to success checkmark */}
                   <motion.div
-                    className="absolute -top-3 -right-3 w-10 h-10 rounded-lg flex items-center justify-center"
+                    className="celebrate-icon absolute -top-3 -right-3 w-10 h-10 rounded-lg flex items-center justify-center"
                     initial={{ 
                       scale: 0, 
                       opacity: 0,
