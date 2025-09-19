@@ -222,7 +222,7 @@ export default function ProcessAnimation() {
                             className="absolute inset-0 flex items-center justify-center"
                             initial={{ opacity: 0 }}
                             animate={{ opacity: 1 }}
-                            transition={{ delay: 4.2, duration: 0.2 }}
+                            transition={{ delay: 4.2, duration: 0.1 }}
                           >
                             <div className="bg-green-50 dark:bg-green-900/30 px-2 py-1 rounded-full flex items-center space-x-1.5">
                               <motion.div
