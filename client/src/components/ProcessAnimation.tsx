@@ -112,41 +112,81 @@ export default function ProcessAnimation() {
                     <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl p-6 w-40 shadow-lg">
                       <div className="text-center">
                         <motion.div 
-                          className="w-16 h-16 mx-auto rounded-xl flex items-center justify-center mb-3 relative" 
+                          className="w-18 h-18 mx-auto rounded-2xl flex flex-col items-center justify-center mb-3 relative overflow-hidden" 
                           style={{ 
-                            background: 'linear-gradient(135deg, hsl(220 100% 50%) 0%, hsl(220 100% 60%) 100%)', 
+                            background: 'linear-gradient(135deg, hsl(220 100% 50%) 0%, hsl(260 100% 60%) 100%)', 
                             color: 'white'
                           }}
                           animate={{ 
                             boxShadow: [
-                              '0 0 0 0 hsla(220, 100%, 50%, 0.4)',
-                              '0 0 0 16px hsla(220, 100%, 50%, 0)',
+                              '0 0 0 0 hsla(220, 100%, 50%, 0.3)',
+                              '0 0 0 20px hsla(220, 100%, 50%, 0)',
                               '0 0 0 0 hsla(220, 100%, 50%, 0)'
                             ]
                           }}
-                          transition={{ duration: 2.5, repeat: Infinity, ease: "easeOut" }}
+                          transition={{ duration: 3, repeat: Infinity, ease: "easeOut" }}
                         >
-                          <Phone className="w-6 h-6" />
-                          {/* AI indicator dots */}
+                          {/* Neural network pattern background */}
                           <motion.div 
-                            className="absolute -top-1 -right-1 w-3 h-3 rounded-full bg-green-400 border-2 border-white"
+                            className="absolute inset-0 opacity-20"
                             animate={{ 
-                              scale: [1, 1.2, 1],
-                              opacity: [0.8, 1, 0.8]
+                              backgroundPosition: ['0% 0%', '100% 100%'],
+                            }}
+                            transition={{ duration: 4, repeat: Infinity, ease: "linear" }}
+                            style={{
+                              backgroundImage: `radial-gradient(circle at 20% 20%, rgba(255,255,255,0.3) 1px, transparent 1px),
+                                              radial-gradient(circle at 80% 80%, rgba(255,255,255,0.3) 1px, transparent 1px),
+                                              radial-gradient(circle at 40% 70%, rgba(255,255,255,0.2) 1px, transparent 1px)`,
+                              backgroundSize: '20px 20px, 25px 25px, 15px 15px'
+                            }}
+                          />
+                          
+                          {/* Central AI text */}
+                          <motion.div 
+                            className="font-bold text-xl tracking-wider mb-1 z-10"
+                            animate={{ 
+                              textShadow: [
+                                '0 0 5px rgba(255,255,255,0.5)',
+                                '0 0 15px rgba(255,255,255,0.8)',
+                                '0 0 5px rgba(255,255,255,0.5)'
+                              ]
                             }}
                             transition={{ duration: 2, repeat: Infinity }}
+                          >
+                            AI
+                          </motion.div>
+                          
+                          {/* Phone icon below AI */}
+                          <Phone className="w-4 h-4 opacity-90 z-10" />
+                          
+                          {/* Animated data streams */}
+                          <motion.div 
+                            className="absolute top-2 right-2 w-1 h-1 rounded-full bg-cyan-300"
+                            animate={{ 
+                              scale: [0, 1.5, 0],
+                              opacity: [0, 1, 0]
+                            }}
+                            transition={{ duration: 1.5, repeat: Infinity, delay: 0 }}
                           />
                           <motion.div 
-                            className="absolute -bottom-1 -left-1 w-2 h-2 rounded-full bg-blue-300 border border-white"
+                            className="absolute bottom-2 left-2 w-1 h-1 rounded-full bg-green-300"
                             animate={{ 
-                              scale: [1, 1.3, 1],
-                              opacity: [0.6, 1, 0.6]
+                              scale: [0, 1.2, 0],
+                              opacity: [0, 1, 0]
                             }}
-                            transition={{ duration: 1.5, repeat: Infinity, delay: 0.5 }}
+                            transition={{ duration: 1.8, repeat: Infinity, delay: 0.6 }}
+                          />
+                          <motion.div 
+                            className="absolute top-3 left-3 w-0.5 h-0.5 rounded-full bg-yellow-300"
+                            animate={{ 
+                              scale: [0, 1.8, 0],
+                              opacity: [0, 1, 0]
+                            }}
+                            transition={{ duration: 2.2, repeat: Infinity, delay: 1.2 }}
                           />
                         </motion.div>
                         <div className="text-sm font-semibold text-gray-800 dark:text-gray-200 mb-2">
-                          Smart Dialer
+                          AI Dialer
                         </div>
                         {/* Active call counter that transitions */}
                         <motion.div
