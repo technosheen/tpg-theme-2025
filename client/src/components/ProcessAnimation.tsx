@@ -8,15 +8,11 @@ export default function ProcessAnimation() {
   const totalSteps = 5;
 
   const BOUNCE_S = 4.2;
-  const CLOSED_WON_T = 4.662; // When everything turns green (bounce bottom time)
   
-  // Unified green transition timing to eliminate jumpiness
-  const GREEN_T = CLOSED_WON_T;
-  const GREEN_D = 0.4; // Smooth duration with slight bounce
-  const GREEN_EASE = [0.25, 0.46, 0.45, 0.94]; // Bouncy easing for celebration feel
-  
-  // Staggered green animation for wave effect
-  const getGreenDelay = (index = 0) => GREEN_T + (index * 0.03); // 30ms stagger between elements
+  // Unified green transition timing - ALL elements turn green together
+  const GREEN_START = 4.6; // When everything turns green simultaneously  
+  const GREEN_DURATION = 0.3; // Fast, crisp transition
+  const GREEN_EASING = "easeOut"; // Simple, clean easing
   
   // Live Call timing constants
   const SARAH_INDEX = 1;
@@ -40,10 +36,10 @@ export default function ProcessAnimation() {
     if (currentStep === 3) {
       setStageText("Qualified Lead");
       
-      // Switch to "Closed Won" right when green transition completes
+      // Switch to "Closed Won" right when green transition starts
       const timeout = setTimeout(() => {
         setStageText("Closed Won");
-      }, (GREEN_T + GREEN_D - 0.05) * 1000); // Right as green transition finishes
+      }, GREEN_START * 1000); // Exactly when green transition starts
       
       return () => clearTimeout(timeout);
     }
@@ -139,16 +135,16 @@ export default function ProcessAnimation() {
                                   'hsl(142 71% 95%)'
                                 ] : 'hsl(220 10% 98%)',
                                 borderLeftColor: index === 1 ? [
-                                  'transparent',
-                                  'transparent',
+                                  'hsl(220 10% 95%)',
+                                  'hsl(220 10% 95%)',
                                   'hsl(142 71% 60%)'
-                                ] : 'transparent'
+                                ] : 'hsl(220 10% 95%)'
                               }}
                               transition={{
                                 opacity: { delay: index * 0.1 + 0.3, duration: 0.4 },
                                 x: { delay: index * 0.1 + 0.3, duration: 0.4 },
                                 backgroundColor: { delay: index === 1 ? LIVE_CALL_DELAY : 0, duration: 0.4 },
-                                borderLeftColor: { delay: index === 1 ? LIVE_CALL_DELAY : 0, duration: 0.4 }
+                                borderLeftColor: { delay: index === 1 ? GREEN_START : 0, duration: GREEN_DURATION, ease: GREEN_EASING }
                               }}
                               initial={{ opacity: 0, x: -10 }}
                             >
@@ -350,7 +346,7 @@ export default function ProcessAnimation() {
                             className="absolute inset-0 flex items-center justify-center"
                             initial={{ opacity: 0 }}
                             animate={{ opacity: 1 }}
-                            transition={{ delay: LIVE_CALL_DELAY, duration: GREEN_D, ease: GREEN_EASE }}
+                            transition={{ delay: LIVE_CALL_DELAY, duration: GREEN_DURATION, ease: GREEN_EASING }}
                           >
                             <div className="bg-green-50 dark:bg-green-900/30 px-2 py-1 rounded-full flex items-center space-x-1.5">
                               <motion.div
@@ -580,7 +576,7 @@ export default function ProcessAnimation() {
                     delay: 0.8,
                     duration: 0.8,
                     ease: [0.25, 0.46, 0.45, 0.94],
-                    borderColor: { delay: getGreenDelay(0), duration: GREEN_D, ease: GREEN_EASE }
+                    borderColor: { delay: GREEN_START, duration: GREEN_DURATION, ease: GREEN_EASING }
                   }}
                 >
                   {/* Meeting details that expand into opportunity fields */}
@@ -613,7 +609,7 @@ export default function ProcessAnimation() {
                         }}
                         transition={{ 
                           opacity: { delay: 0.9, duration: 0.3 },
-                          color: { delay: getGreenDelay(1), duration: GREEN_D, ease: GREEN_EASE }
+                          color: { delay: GREEN_START, duration: GREEN_DURATION, ease: GREEN_EASING }
                         }}
                       >
                         Sales Opportunity
@@ -630,7 +626,7 @@ export default function ProcessAnimation() {
                         transition={{ 
                           delay: 1.0, 
                           duration: 1,
-                          backgroundColor: { delay: getGreenDelay(1), duration: GREEN_D, ease: GREEN_EASE }
+                          backgroundColor: { delay: GREEN_START, duration: GREEN_DURATION, ease: GREEN_EASING }
                         }}
                       >
                         <div className="flex items-center space-x-2">
@@ -648,7 +644,7 @@ export default function ProcessAnimation() {
                         transition={{ 
                           delay: 1.2, 
                           duration: 1,
-                          backgroundColor: { delay: getGreenDelay(2), duration: GREEN_D, ease: GREEN_EASE }
+                          backgroundColor: { delay: GREEN_START, duration: GREEN_DURATION, ease: GREEN_EASING }
                         }}
                       >
                         <span className="text-gray-600 dark:text-gray-400">Close Date:</span>
@@ -675,7 +671,7 @@ export default function ProcessAnimation() {
                           opacity: { delay: 2.2, duration: 0.4, ease: "easeOut" },
                           y: { delay: 2.2, duration: 0.4, ease: "easeOut" },
                           scale: { delay: 2.2, duration: 0.4, ease: "easeOut" },
-                          backgroundColor: { delay: getGreenDelay(4), duration: GREEN_D, ease: GREEN_EASE }
+                          backgroundColor: { delay: GREEN_START, duration: GREEN_DURATION, ease: GREEN_EASING }
                         }}
                       >
                         <span className="text-gray-600 dark:text-gray-400">Value:</span>
@@ -701,7 +697,7 @@ export default function ProcessAnimation() {
                           opacity: { delay: 2.0, duration: 0.4, ease: "easeOut" },
                           y: { delay: BOUNCE_S, duration: 0.7, ease: [0.22, 0.61, 0.36, 1] },
                           scale: { delay: BOUNCE_S, duration: 0.7, ease: [0.22, 0.61, 0.36, 1] },
-                          backgroundColor: { delay: getGreenDelay(5), duration: GREEN_D, ease: GREEN_EASE }
+                          backgroundColor: { delay: GREEN_START, duration: GREEN_DURATION, ease: GREEN_EASING }
                         }}
                       >
                         <span className="text-gray-600 dark:text-gray-400">Stage:</span>
@@ -740,14 +736,14 @@ export default function ProcessAnimation() {
                     transition={{ 
                       scale: { delay: 1.4, type: "spring", stiffness: 800, damping: 12 },
                       opacity: { delay: 1.4, type: "spring", stiffness: 800, damping: 12 },
-                      backgroundColor: { delay: CLOSED_WON_T, duration: 0.12, ease: "easeOut" }
+                      backgroundColor: { delay: GREEN_START, duration: GREEN_DURATION, ease: GREEN_EASING }
                     }}
                   >
                     {/* Building icon disappears instantly */}
                     <motion.div
                       initial={{ opacity: 1 }}
                       animate={{ opacity: 0 }}
-                      transition={{ delay: GREEN_T, duration: GREEN_D, ease: GREEN_EASE }}
+                      transition={{ delay: GREEN_START, duration: GREEN_DURATION, ease: GREEN_EASING }}
                     >
                       <Building2 className="w-6 h-6 text-white" />
                     </motion.div>
@@ -757,7 +753,7 @@ export default function ProcessAnimation() {
                       className="absolute"
                       initial={{ opacity: 0 }}
                       animate={{ opacity: 1 }}
-                      transition={{ delay: GREEN_T, duration: GREEN_D, ease: GREEN_EASE }}
+                      transition={{ delay: GREEN_START, duration: GREEN_DURATION, ease: GREEN_EASING }}
                     >
                       <span className="text-white font-bold">✓</span>
                     </motion.div>
