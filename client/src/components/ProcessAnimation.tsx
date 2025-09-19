@@ -141,23 +141,21 @@ export default function ProcessAnimation() {
                             }}
                           />
                           
-                          {/* Central AI text */}
+                          {/* Central AI text with phone icon */}
                           <motion.div 
-                            className="font-bold text-xl tracking-wider mb-1 z-10"
+                            className="flex items-center space-x-1 z-10"
                             animate={{ 
-                              textShadow: [
-                                '0 0 5px rgba(255,255,255,0.5)',
-                                '0 0 15px rgba(255,255,255,0.8)',
-                                '0 0 5px rgba(255,255,255,0.5)'
+                              filter: [
+                                'drop-shadow(0 0 5px rgba(255,255,255,0.5))',
+                                'drop-shadow(0 0 15px rgba(255,255,255,0.8))',
+                                'drop-shadow(0 0 5px rgba(255,255,255,0.5))'
                               ]
                             }}
                             transition={{ duration: 2, repeat: Infinity }}
                           >
-                            AI
+                            <Phone className="w-4 h-4 opacity-80" />
+                            <span className="font-bold text-xl tracking-wider">AI</span>
                           </motion.div>
-                          
-                          {/* Phone icon below AI */}
-                          <Phone className="w-4 h-4 opacity-90 z-10" />
                           
                           {/* Animated data streams */}
                           <motion.div 
@@ -186,7 +184,7 @@ export default function ProcessAnimation() {
                           />
                         </motion.div>
                         <div className="text-sm font-semibold text-gray-800 dark:text-gray-200 mb-2">
-                          AI Dialer
+                          AI
                         </div>
                         {/* Active call counter that transitions */}
                         <motion.div
