@@ -7,7 +7,7 @@ export default function ProcessAnimation() {
   const totalSteps = 5;
   
   // Proper duration for each step to allow animations to complete
-  const stepDurations = [5200, 5500, 5500, 6500, 6000]; // [AI Dialer, Conversation, Calendar, Meeting→CRM→ClosedWon, Sales Chart]
+  const stepDurations = [5200, 5500, 5500, 7000, 6000]; // [AI Dialer, Conversation, Calendar, Meeting→CRM→ClosedWon, Sales Chart]
 
   useEffect(() => {
     const timeout = setTimeout(() => {
@@ -294,12 +294,12 @@ export default function ProcessAnimation() {
                         className="flex-1 rounded text-white text-xs px-2 py-1 font-medium"
                         initial={{ backgroundColor: 'hsl(0 0% 100% / 0)', border: '1px dashed #d1d5db' }}
                         animate={{ backgroundColor: 'hsl(142 71% 45%)' }}
-                        transition={{ delay: 2, duration: 1.5 }}
+                        transition={{ delay: 1.2, duration: 0.8 }}
                       >
                         <motion.span
                           initial={{ opacity: 0 }}
                           animate={{ opacity: 1 }}
-                          transition={{ delay: 3 }}
+                          transition={{ delay: 1.5 }}
                         >
                           Initial Meeting
                         </motion.span>
@@ -362,12 +362,13 @@ export default function ProcessAnimation() {
                   animate={{ 
                     width: '24rem',
                     height: '16rem',
-                    borderColor: 'hsl(25 95% 53%)'
+                    borderColor: ['hsl(25 95% 53%)', 'hsl(25 95% 53%)', 'hsl(142 71% 45%)']
                   }}
                   transition={{ 
                     delay: 1,
                     duration: 1.5,
-                    ease: "easeOut"
+                    ease: "easeOut",
+                    borderColor: { delay: 5.2, duration: 1.0, times: [0, 0.7, 1] }
                   }}
                 >
                   {/* Meeting details that expand into opportunity fields */}
