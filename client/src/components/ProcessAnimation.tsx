@@ -513,13 +513,6 @@ export default function ProcessAnimation() {
                           backgroundColor: { delay: 4.8, duration: 0.1 }
                         }}
                       >
-                        {/* Click ripple effect */}
-                        <motion.span 
-                          className="absolute right-8 top-1/2 -translate-y-1/2 rounded-full border-2 border-green-500 w-2 h-2 pointer-events-none"
-                          initial={{ opacity: 0, scale: 0 }}
-                          animate={{ opacity: [0, 1, 0], scale: [0, 1.6, 1.9] }}
-                          transition={{ delay: 4.8, duration: 0.35, times: [0, 0.5, 1] }}
-                        />
                         <span className="text-gray-600 dark:text-gray-400">Stage:</span>
                         
                         {/* Click animation on the field */}
