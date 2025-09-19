@@ -203,13 +203,13 @@ export default function ProcessAnimation() {
                           }}
                           initial={{ scaleY: 0.1, opacity: 0 }}
                           animate={{ 
-                            scaleY: [0.1, 1.8, 0.5, 1.2, 0.1],
-                            opacity: [0, 1, 0.6, 1, 0]
+                            scaleY: [0.1, 1.8, 0.4, 1.5, 0.8, 1.2, 0.1],
+                            opacity: [0, 1, 0.7, 1, 0.8, 1, 0]
                           }}
                           transition={{ 
-                            duration: 0.8,
-                            delay: 1.5 + index * 0.1,
-                            times: [0, 0.3, 0.6, 0.8, 1],
+                            duration: 2.2,
+                            delay: 1.3 + index * 0.08,
+                            times: [0, 0.2, 0.4, 0.6, 0.75, 0.9, 1],
                             ease: "easeInOut"
                           }}
                         />
@@ -293,13 +293,13 @@ export default function ProcessAnimation() {
                           }}
                           initial={{ scaleY: 0.1, opacity: 0 }}
                           animate={{ 
-                            scaleY: [0.1, 1.5, 0.4, 1, 0.1],
-                            opacity: [0, 1, 0.5, 1, 0]
+                            scaleY: [0.1, 1.2, 0.6, 1.4, 0.5, 1.1, 0.1],
+                            opacity: [0, 1, 0.8, 1, 0.7, 1, 0]
                           }}
                           transition={{ 
-                            duration: 1.5,
-                            delay: 3.5 + index * 0.08,
-                            times: [0, 0.2, 0.5, 0.8, 1],
+                            duration: 1.8,
+                            delay: 3.8 + index * 0.06,
+                            times: [0, 0.15, 0.35, 0.55, 0.7, 0.85, 1],
                             ease: "easeInOut"
                           }}
                         />
