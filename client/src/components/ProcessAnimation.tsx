@@ -523,8 +523,8 @@ export default function ProcessAnimation() {
                         }}
                         transition={{ 
                           opacity: { delay: 2.0, duration: 0.4, ease: "easeOut" },
-                          y: { delay: 4.8, duration: 0.25, times: [0, 0.15, 0.45, 0.75, 1] },
-                          scale: { delay: 4.8, duration: 0.25, times: [0, 0.15, 0.45, 0.75, 1] },
+                          y: { delay: 4.8, duration: 0.4, times: [0, 0.2, 0.5, 0.8, 1] },
+                          scale: { delay: 4.8, duration: 0.4, times: [0, 0.2, 0.5, 0.8, 1] },
                           backgroundColor: { delay: 4.8, duration: 0.05 }
                         }}
                       >
@@ -535,8 +535,8 @@ export default function ProcessAnimation() {
                         <motion.span
                           className="font-medium absolute right-2"
                           initial={{ opacity: 0 }}
-                          animate={{ opacity: [0, 1, 1, 0] }}
-                          transition={{ delay: 2.4, duration: 2.4, times: [0, 0.2, 0.99, 1] }}
+                          animate={{ opacity: currentStep >= 4 ? 0 : 1 }}
+                          transition={{ delay: 2.4, duration: 0.1 }}
                         >
                           Qualified Lead
                         </motion.span>
