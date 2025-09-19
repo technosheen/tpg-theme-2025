@@ -10,6 +10,12 @@ export default function ProcessAnimation() {
   const BOUNCE_S = 4.2;
   const CLOSED_WON_T = 4.662; // When everything turns green (bounce bottom time)
   
+  // Live Call timing constants
+  const SARAH_INDEX = 1;
+  const DIAL_ROW_DELAY = 0.3; // Must match list item delay
+  const SARAH_BG_DURATION = 2.5; // Must match Sarah's row duration
+  const LIVE_CALL_DELAY = SARAH_INDEX * DIAL_ROW_DELAY + SARAH_BG_DURATION + 0.05; // 2.85s - slightly after Sarah turns green
+  
   // Proper duration for each step to allow animations to complete
   const stepDurations = [4800, 5200, 3500, 7000, 6000]; // [AI Dialer, Conversation, Calendar, Meeting→CRM→ClosedWon, Sales Chart]
 
@@ -123,7 +129,7 @@ export default function ProcessAnimation() {
                                 }}
                                 transition={{ 
                                   duration: index === 1 ? 0.3 : 0,
-                                  delay: index === 1 ? 2.05 : 0,  // Match when Sarah goes green (70% of her timeline)
+                                  delay: index === 1 ? LIVE_CALL_DELAY : 0,  // Match when Sarah goes green
                                   times: index === 1 ? [0, 1] : undefined
                                 }}
                               >
@@ -229,7 +235,7 @@ export default function ProcessAnimation() {
                             className="absolute inset-0 flex items-center justify-center"
                             initial={{ opacity: 1 }}
                             animate={{ opacity: [0.7, 1, 0.7, 1, 0] }}
-                            transition={{ duration: 2.5, times: [0, 0.2, 0.5, 0.7, 1] }}
+                            transition={{ duration: LIVE_CALL_DELAY, times: [0, 0.2, 0.5, 0.7, 1] }}
                           >
                             <div className="bg-blue-50 dark:bg-blue-900/30 px-2 py-1 rounded-full flex items-center space-x-1.5">
                               <motion.div
@@ -247,7 +253,7 @@ export default function ProcessAnimation() {
                             className="absolute inset-0 flex items-center justify-center"
                             initial={{ opacity: 0 }}
                             animate={{ opacity: 1 }}
-                            transition={{ delay: 2.05, duration: 0.02 }}
+                            transition={{ delay: LIVE_CALL_DELAY, duration: 0.02 }}
                           >
                             <div className="bg-green-50 dark:bg-green-900/30 px-2 py-1 rounded-full flex items-center space-x-1.5">
                               <motion.div
