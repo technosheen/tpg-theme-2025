@@ -365,9 +365,9 @@ export default function ProcessAnimation() {
                     borderColor: ['hsl(25 95% 53%)', 'hsl(25 95% 53%)', 'hsl(142 71% 45%)']
                   }}
                   transition={{ 
-                    delay: 1,
-                    duration: 1.5,
-                    ease: "easeOut",
+                    delay: 0.8,
+                    duration: 0.8,
+                    ease: [0.25, 0.46, 0.45, 0.94],
                     borderColor: { delay: 5.2, duration: 1.0, times: [0, 0.7, 1] }
                   }}
                 >
