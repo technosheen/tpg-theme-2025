@@ -3,7 +3,7 @@ import ProcessAnimation from "@/components/ProcessAnimation";
 
 export default function HeroSection() {
   return (
-    <section className="py-24 px-8">
+    <section className="py-18 px-8">
       <div className="max-w-6xl mx-auto">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           <div className="space-y-8">
