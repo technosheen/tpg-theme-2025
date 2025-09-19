@@ -23,10 +23,10 @@ export default function ProcessAnimation() {
         <motion.div
           key={currentStep}
           className="absolute inset-0 flex items-center justify-center"
-          initial={{ opacity: 0, x: 50 }}
+          initial={{ opacity: 0, x: 30 }}
           animate={{ opacity: 1, x: 0 }}
-          exit={{ opacity: 0, x: -50 }}
-          transition={{ duration: 1, ease: "easeInOut" }}
+          exit={{ opacity: 0, x: -30 }}
+          transition={{ duration: 0.4, ease: "easeInOut" }}
         >
           
           {/* Step 1: Multiple AI Calls */}
