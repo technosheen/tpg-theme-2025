@@ -1,6 +1,6 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { useState, useEffect } from "react";
-import { Phone, Users, Calendar, Building2, DollarSign } from "lucide-react";
+import { Phone, Users, Calendar, Building2, DollarSign, Mic } from "lucide-react";
 
 export default function ProcessAnimation() {
   const [currentStep, setCurrentStep] = useState(0);
@@ -152,13 +152,13 @@ export default function ProcessAnimation() {
           {/* Step 2: Human Conversation Flow */}
           {currentStep === 1 && (
             <div className="relative w-full h-full flex items-center justify-center">
-              <div className="flex items-center space-x-20">
+              <div className="flex items-center space-x-24">
                 {/* Seller (xDR) */}
                 <motion.div
                   className="relative"
                   initial={{ scale: 0, x: -100 }}
                   animate={{ scale: 1, x: 0 }}
-                  transition={{ delay: 1, type: "spring", stiffness: 150, damping: 12 }}
+                  transition={{ delay: 0.5, type: "spring", stiffness: 150, damping: 12 }}
                 >
                   <div className="w-20 h-20 rounded-full flex items-center justify-center border-4" 
                        style={{ 
@@ -172,87 +172,93 @@ export default function ProcessAnimation() {
                     style={{ color: 'hsl(142 71% 45%)' }}
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
-                    transition={{ delay: 0.5 }}
+                    transition={{ delay: 0.8 }}
                   >
                     xDR
                   </motion.div>
+                  
+                  {/* xDR's Microphone - appears when speaking */}
+                  <motion.div
+                    className="absolute -right-8 top-4"
+                    initial={{ scale: 0, opacity: 0 }}
+                    animate={{ 
+                      scale: [0, 1, 1, 0, 0, 1, 1, 0],
+                      opacity: [0, 1, 1, 0, 0, 1, 1, 0]
+                    }}
+                    transition={{ 
+                      times: [0, 0.1, 0.35, 0.45, 0.55, 0.65, 0.9, 1],
+                      duration: 5,
+                      delay: 1.2,
+                      repeat: Infinity,
+                      repeatDelay: 0.5
+                    }}
+                  >
+                    <div className="relative">
+                      <Mic className="w-6 h-6" style={{ color: 'hsl(142 71% 45%)' }} />
+                      
+                      {/* Sound waves from xDR's microphone */}
+                      {[0, 1, 2].map((index) => (
+                        <motion.div
+                          key={`xdr-wave-${index}`}
+                          className="absolute rounded-full"
+                          style={{ 
+                            width: '4px',
+                            height: `${8 + index * 2}px`,
+                            backgroundColor: 'hsl(142 71% 45%)',
+                            left: `${25 + index * 8}px`,
+                            top: '50%',
+                            transformOrigin: 'center',
+                            transform: 'translateY(-50%)'
+                          }}
+                          initial={{ scaleY: 0.3, opacity: 0.4 }}
+                          animate={{ 
+                            scaleY: [0.3, 1.8, 0.5, 1.2, 0.3],
+                            opacity: [0.4, 1, 0.6, 1, 0.4]
+                          }}
+                          transition={{ 
+                            duration: 0.8,
+                            delay: index * 0.1,
+                            repeat: Infinity,
+                            repeatDelay: 0.3,
+                            ease: "easeInOut"
+                          }}
+                        />
+                      ))}
+                    </div>
+                  </motion.div>
                 </motion.div>
 
-                {/* Connection Animation */}
-                <div className="relative flex-1 max-w-40 flex items-center justify-center">
-                  {/* Audio/Voice waves flowing between them */}
+                {/* Conversation Flow Indicator */}
+                <motion.div
+                  className="flex flex-col items-center space-y-2"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ delay: 1.5 }}
+                >
                   <motion.div
-                    className="relative w-full h-16 flex items-center justify-center"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ delay: 2 }}
+                    className="text-xs font-medium text-gray-600 dark:text-gray-300"
+                    animate={{ opacity: [0.5, 1, 0.5] }}
+                    transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
                   >
-                    {/* Multiple voice wave lines flowing left to right */}
-                    {[0, 1, 2, 3].map((index) => (
-                      <motion.div
-                        key={`wave-${index}`}
-                        className="absolute rounded-full"
-                        style={{ 
-                          width: '8px',
-                          height: `${12 + index * 4}px`,
-                          backgroundColor: 'hsl(142 71% 45%)',
-                          left: `${index * 20 + 10}px`,
-                          top: '50%',
-                          transformOrigin: 'center'
-                        }}
-                        initial={{ scaleY: 0.2, opacity: 0.3 }}
-                        animate={{ 
-                          scaleY: [0.2, 1.5, 0.8, 1.2, 0.2],
-                          opacity: [0.3, 1, 0.7, 1, 0.3],
-                          y: [-20, 0, -10, 5, -20]
-                        }}
-                        transition={{ 
-                          duration: 1.8,
-                          delay: 1.5 + index * 0.05,  // Faster conversation flow
-                          repeat: Infinity,
-                          repeatDelay: 0.5,
-                          ease: "easeInOut"
-                        }}
-                      />
-                    ))}
-                    
-                    {/* Return voice waves (prospect talking back) */}
-                    {[0, 1, 2].map((index) => (
-                      <motion.div
-                        key={`return-wave-${index}`}
-                        className="absolute rounded-full"
-                        style={{ 
-                          width: '6px',
-                          height: `${8 + index * 3}px`,
-                          backgroundColor: 'hsl(220 100% 50%)',
-                          right: `${index * 15 + 15}px`,
-                          top: '50%',
-                          transformOrigin: 'center'
-                        }}
-                        initial={{ scaleY: 0.2, opacity: 0.3 }}
-                        animate={{ 
-                          scaleY: [0.2, 1.2, 0.6, 1, 0.2],
-                          opacity: [0.3, 0.9, 0.6, 0.9, 0.3],
-                          y: [15, -5, 10, -2, 15]
-                        }}
-                        transition={{ 
-                          duration: 1.5,
-                          delay: 1.8 + index * 0.05,  // Faster conversation flow
-                          repeat: Infinity,
-                          repeatDelay: 0.8,
-                          ease: "easeInOut"
-                        }}
-                      />
-                    ))}
+                    Live Conversation
                   </motion.div>
-                </div>
+                  <motion.div
+                    className="w-2 h-2 rounded-full"
+                    style={{ backgroundColor: 'hsl(142 71% 45%)' }}
+                    animate={{ 
+                      scale: [1, 1.5, 1],
+                      opacity: [0.6, 1, 0.6]
+                    }}
+                    transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
+                  />
+                </motion.div>
 
                 {/* Prospect */}
                 <motion.div
                   className="relative"
                   initial={{ scale: 0, x: 100 }}
                   animate={{ scale: 1, x: 0 }}
-                  transition={{ delay: 1.5, type: "spring", stiffness: 150, damping: 12 }}
+                  transition={{ delay: 0.8, type: "spring", stiffness: 150, damping: 12 }}
                 >
                   <div className="w-20 h-20 rounded-full flex items-center justify-center border-4" 
                        style={{ 
@@ -266,9 +272,59 @@ export default function ProcessAnimation() {
                     style={{ color: 'hsl(220 100% 50%)' }}
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
-                    transition={{ delay: 0.8 }}
+                    transition={{ delay: 1.1 }}
                   >
                     Prospect
+                  </motion.div>
+                  
+                  {/* Prospect's Microphone - appears when speaking (alternating with xDR) */}
+                  <motion.div
+                    className="absolute -left-8 top-4"
+                    initial={{ scale: 0, opacity: 0 }}
+                    animate={{ 
+                      scale: [0, 0, 0, 1, 1, 0, 0, 1, 1, 0],
+                      opacity: [0, 0, 0, 1, 1, 0, 0, 1, 1, 0]
+                    }}
+                    transition={{ 
+                      times: [0, 0.45, 0.5, 0.55, 0.8, 0.85, 0.9, 0.95, 1, 1],
+                      duration: 5,
+                      delay: 1.2,
+                      repeat: Infinity,
+                      repeatDelay: 0.5
+                    }}
+                  >
+                    <div className="relative">
+                      <Mic className="w-6 h-6" style={{ color: 'hsl(220 100% 50%)' }} />
+                      
+                      {/* Sound waves from prospect's microphone */}
+                      {[0, 1, 2].map((index) => (
+                        <motion.div
+                          key={`prospect-wave-${index}`}
+                          className="absolute rounded-full"
+                          style={{ 
+                            width: '4px',
+                            height: `${6 + index * 2}px`,
+                            backgroundColor: 'hsl(220 100% 50%)',
+                            right: `${25 + index * 8}px`,
+                            top: '50%',
+                            transformOrigin: 'center',
+                            transform: 'translateY(-50%)'
+                          }}
+                          initial={{ scaleY: 0.3, opacity: 0.4 }}
+                          animate={{ 
+                            scaleY: [0.3, 1.5, 0.4, 1, 0.3],
+                            opacity: [0.4, 1, 0.5, 1, 0.4]
+                          }}
+                          transition={{ 
+                            duration: 0.7,
+                            delay: index * 0.08,
+                            repeat: Infinity,
+                            repeatDelay: 0.4,
+                            ease: "easeInOut"
+                          }}
+                        />
+                      ))}
+                    </div>
                   </motion.div>
                 </motion.div>
               </div>
