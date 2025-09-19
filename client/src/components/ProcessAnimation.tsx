@@ -9,7 +9,7 @@ export default function ProcessAnimation() {
   const [dateValue, setDateValue] = useState("Oct 15, 2025");
   const totalSteps = 5;
 
-  const BOUNCE_S = 3.0;
+  const BOUNCE_S = 2.5;
   
   // Unified green transition timing - ALL elements turn green together
   const GREEN_START = 3.2; // When everything turns green simultaneously - faster closed won
