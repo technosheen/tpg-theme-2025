@@ -291,7 +291,6 @@ export default function ProcessAnimation() {
                   animate={{ opacity: 1 }}
                   transition={{ delay: 0.1 }}
                 >
-                  <div className="w-2 h-2 rounded-full mr-2" style={{ backgroundColor: 'hsl(142 71% 45%)' }} />
                   <span className="text-xs font-medium text-gray-600 dark:text-gray-400">Live Call</span>
                   <motion.div
                     className="w-1.5 h-1.5 rounded-full ml-2"
