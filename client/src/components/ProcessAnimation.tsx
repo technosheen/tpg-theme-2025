@@ -401,7 +401,7 @@ export default function ProcessAnimation() {
                         }}
                         transition={{ 
                           opacity: { delay: 1.8, duration: 0.6 },
-                          color: { delay: 4.2, duration: 0.8, times: [0, 0.7, 1] }
+                          color: { delay: 5.2, duration: 1.0, times: [0, 0.7, 1] }
                         }}
                       >
                         Sales Opportunity
