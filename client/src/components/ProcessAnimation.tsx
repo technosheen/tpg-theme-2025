@@ -394,10 +394,15 @@ export default function ProcessAnimation() {
                       {/* Sales Opportunity text fades in directly after Initial Meeting */}
                       <motion.div
                         className="absolute inset-0 flex items-center justify-center"
-                        style={{ color: 'hsl(25 95% 53%)' }}
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        transition={{ delay: 1.8, duration: 0.6 }}
+                        initial={{ opacity: 0, color: 'hsl(25 95% 53%)' }}
+                        animate={{ 
+                          opacity: 1,
+                          color: ['hsl(25 95% 53%)', 'hsl(25 95% 53%)', 'hsl(142 71% 45%)']
+                        }}
+                        transition={{ 
+                          opacity: { delay: 1.8, duration: 0.6 },
+                          color: { delay: 4.2, duration: 0.8, times: [0, 0.7, 1] }
+                        }}
                       >
                         Sales Opportunity
                       </motion.div>
