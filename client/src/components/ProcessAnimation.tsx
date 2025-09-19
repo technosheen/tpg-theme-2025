@@ -43,8 +43,8 @@ export default function ProcessAnimation() {
                       </div>
                       <div className="space-y-1">
                         {[
-                          { name: "Sarah Johnson", company: "InnovateCo" },
                           { name: "John Smith", company: "TechCorp" },
+                          { name: "Sarah Johnson", company: "InnovateCo" },
                           { name: "Mike Wilson", company: "DataFlow" },
                           { name: "Lisa Chen", company: "CloudTech" },
                           { name: "David Brown", company: "StartupX" }
@@ -54,7 +54,7 @@ export default function ProcessAnimation() {
                             className="flex items-center justify-between p-1 rounded text-xs"
                             initial={{ backgroundColor: 'hsl(0 0% 100% / 0)' }}
                             animate={{ 
-                              backgroundColor: index === 0 ? [
+                              backgroundColor: index === 1 ? [
                                 'hsl(0 0% 100% / 0)', 
                                 'hsl(220 100% 95%)', 
                                 'hsl(25 95% 90%)',  // Orange for dialing
@@ -68,9 +68,9 @@ export default function ProcessAnimation() {
                               ]
                             }}
                             transition={{ 
-                              duration: index === 0 ? 3 : 2, 
+                              duration: index === 1 ? 3 : 2, 
                               delay: index * 0.5,  // Faster progression to fit in 3 seconds
-                              times: index === 0 ? [0, 0.3, 0.6, 0.85, 1] : [0, 0.4, 0.8, 1],
+                              times: index === 1 ? [0, 0.3, 0.6, 0.85, 1] : [0, 0.4, 0.8, 1],
                               repeat: 0
                             }}
                           >
