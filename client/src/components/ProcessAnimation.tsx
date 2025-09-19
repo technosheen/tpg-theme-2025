@@ -545,23 +545,23 @@ export default function ProcessAnimation() {
                         <span className="text-gray-600 dark:text-gray-400">Stage:</span>
                         
                         
-                        {/* Qualified Lead disappears at bounce time */}
+                        {/* Qualified Lead disappears at bottom of bounce */}
                         <motion.span
                           className="font-medium absolute right-2"
                           initial={{ opacity: 0 }}
                           animate={{ opacity: [0, 1, 1, 0] }}
-                          transition={{ delay: 2.4, duration: 2.4, times: [0, 0.2, 0.999, 1] }}
+                          transition={{ delay: 2.4, duration: 2.65, times: [0, 0.18, 0.999, 1] }}
                         >
                           Qualified Lead
                         </motion.span>
                         
-                        {/* Closed Won appears at bounce time */}
+                        {/* Closed Won appears at bottom of bounce */}
                         <motion.span
                           className="font-bold absolute right-2"
                           style={{ color: 'hsl(142 71% 45%)' }}
                           initial={{ opacity: 0 }}
                           animate={{ opacity: 1 }}
-                          transition={{ delay: BOUNCE_S, duration: 0.1 }}
+                          transition={{ delay: BOUNCE_S + 0.25, duration: 0.1 }}
                         >
                           Closed Won
                         </motion.span>
