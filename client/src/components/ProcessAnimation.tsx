@@ -17,7 +17,7 @@ export default function ProcessAnimation() {
   // Live Call timing constants
   const SARAH_INDEX = 1;
   const DIAL_ROW_DELAY = 0.3; // Must match list item delay
-  const SARAH_BG_DURATION = 2.5; // Must match Sarah's row duration
+  const SARAH_BG_DURATION = 2.0; // Must match Sarah's row duration
   const LIVE_CALL_DELAY = SARAH_INDEX * DIAL_ROW_DELAY + SARAH_BG_DURATION; // 2.8s - exactly when Sarah turns green
   
   // Proper duration for each step to allow animations to complete
