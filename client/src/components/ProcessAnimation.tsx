@@ -7,7 +7,7 @@ export default function ProcessAnimation() {
   const totalSteps = 5;
   
   // Proper duration for each step to allow animations to complete
-  const stepDurations = [7000, 6500, 5500, 4500, 9000]; // [AI Dialer, Conversation, Calendar, Flow to CRM, Revenue]
+  const stepDurations = [6000, 5500, 5500, 4500, 9000]; // [AI Dialer, Conversation, Calendar, Flow to CRM, Revenue]
 
   useEffect(() => {
     const timeout = setTimeout(() => {
@@ -207,10 +207,10 @@ export default function ProcessAnimation() {
                           y: [-20, 0, -10, 5, -20]
                         }}
                         transition={{ 
-                          duration: 2.5,
-                          delay: 2.5 + index * 0.1,  // Proper timing for voice waves
+                          duration: 1.8,
+                          delay: 1.5 + index * 0.05,  // Faster conversation flow
                           repeat: Infinity,
-                          repeatDelay: 1,
+                          repeatDelay: 0.5,
                           ease: "easeInOut"
                         }}
                       />
@@ -236,10 +236,10 @@ export default function ProcessAnimation() {
                           y: [15, -5, 10, -2, 15]
                         }}
                         transition={{ 
-                          duration: 2,
-                          delay: 2.8 + index * 0.1,  // Proper timing for voice waves
+                          duration: 1.5,
+                          delay: 1.8 + index * 0.05,  // Faster conversation flow
                           repeat: Infinity,
-                          repeatDelay: 1.5,
+                          repeatDelay: 0.8,
                           ease: "easeInOut"
                         }}
                       />
@@ -385,84 +385,59 @@ export default function ProcessAnimation() {
           {/* Step 4: Meeting Flows to CRM Opportunity */}
           {currentStep === 3 && (
             <div className="relative w-full h-full flex items-center justify-center">
-
-              <div className="flex items-center space-x-16">
-                {/* Calendar/Meeting */}
+              {/* Calendar/Meeting - appears first, then fades out */}
+              <motion.div
+                className="relative"
+                initial={{ scale: 0, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ delay: 0.2, type: "spring", stiffness: 150, damping: 12 }}
+              >
                 <motion.div
-                  className="relative"
-                  initial={{ scale: 0, x: -100 }}
-                  animate={{ scale: 1, x: 0 }}
-                  transition={{ delay: 1, type: "spring", stiffness: 150, damping: 12 }}
+                  initial={{ opacity: 1 }}
+                  animate={{ opacity: [1, 1, 0] }}
+                  transition={{ delay: 0, duration: 3, times: [0, 0.7, 1] }}
                 >
                   <Calendar className="w-16 h-16" style={{ color: 'hsl(142 71% 45%)' }} />
                   <motion.div
                     className="absolute -bottom-6 left-1/2 transform -translate-x-1/2 text-sm font-bold whitespace-nowrap"
                     style={{ color: 'hsl(142 71% 45%)' }}
                     initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ delay: 0.3 }}
+                    animate={{ opacity: [0, 1, 0] }}
+                    transition={{ delay: 0.5, duration: 2.5, times: [0, 0.3, 1] }}
                   >
                     Initial Meeting
                   </motion.div>
                 </motion.div>
+              </motion.div>
 
-                {/* Flow Arrow */}
+              {/* CRM/Salesforce - slides to center */}
+              <motion.div
+                className="absolute"
+                initial={{ scale: 0, x: 200, opacity: 0 }}
+                animate={{ scale: 1, x: 0, opacity: 1 }}
+                transition={{ delay: 2, type: "spring", stiffness: 150, damping: 12 }}
+              >
+                <Building2 className="w-20 h-20" style={{ color: 'hsl(25 95% 53%)' }} />
                 <motion.div
-                  className="relative"
-                  initial={{ scaleX: 0, opacity: 0 }}
-                  animate={{ scaleX: 1, opacity: 1 }}
-                  transition={{ delay: 1.5, duration: 1.5 }}
+                  className="absolute -top-2 -right-2 w-6 h-6 rounded-sm flex items-center justify-center"
+                  style={{ backgroundColor: 'hsl(25 95% 53%)' }}
+                  initial={{ scale: 0, rotate: -90 }}
+                  animate={{ scale: 1, rotate: 0 }}
+                  transition={{ delay: 2.5, type: "spring", stiffness: 200 }}
                 >
-                  <svg width="80" height="20" viewBox="0 0 80 20">
-                    <defs>
-                      <linearGradient id="flowArrowGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-                        <stop offset="0%" style={{stopColor: "hsl(142 71% 45%)", stopOpacity: 0.3}} />
-                        <stop offset="70%" style={{stopColor: "hsl(25 95% 53%)", stopOpacity: 0.8}} />
-                        <stop offset="100%" style={{stopColor: "hsl(25 95% 53%)", stopOpacity: 1}} />
-                      </linearGradient>
-                    </defs>
-                    <motion.path
-                      d="M 5 10 L 65 10 L 60 5 M 65 10 L 60 15"
-                      stroke="url(#flowArrowGradient)"
-                      strokeWidth="3"
-                      fill="none"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      initial={{ pathLength: 0 }}
-                      animate={{ pathLength: 1 }}
-                      transition={{ delay: 1, duration: 0.8 }}
-                    />
-                  </svg>
+                  <span className="text-white text-xs font-bold">$</span>
                 </motion.div>
-
-                {/* CRM/Salesforce */}
                 <motion.div
-                  className="relative"
-                  initial={{ scale: 0, x: 50 }}
-                  animate={{ scale: 1, x: 0 }}
-                  transition={{ delay: 1.2, type: "spring", stiffness: 150, damping: 12 }}
+                  className="absolute -bottom-6 left-1/2 transform -translate-x-1/2 text-sm font-bold"
+                  style={{ color: 'hsl(25 95% 53%)' }}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ delay: 3 }}
                 >
-                  <Building2 className="w-20 h-20" style={{ color: 'hsl(25 95% 53%)' }} />
-                  <motion.div
-                    className="absolute -top-2 -right-2 w-6 h-6 rounded-sm flex items-center justify-center"
-                    style={{ backgroundColor: 'hsl(25 95% 53%)' }}
-                    initial={{ scale: 0, rotate: -90 }}
-                    animate={{ scale: 1, rotate: 0 }}
-                    transition={{ delay: 1.5, type: "spring", stiffness: 200 }}
-                  >
-                    <span className="text-white text-xs font-bold">$</span>
-                  </motion.div>
-                  <motion.div
-                    className="absolute -bottom-6 left-1/2 transform -translate-x-1/2 text-sm font-bold"
-                    style={{ color: 'hsl(25 95% 53%)' }}
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ delay: 1.7 }}
-                  >
-                    Opportunity
-                  </motion.div>
+                  Opportunity
                 </motion.div>
-              </div>
+              </motion.div>
             </div>
           )}
 
