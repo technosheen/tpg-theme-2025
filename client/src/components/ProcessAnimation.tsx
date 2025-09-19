@@ -4,7 +4,10 @@ import { Phone, Users, Calendar, Building2, DollarSign, Mic, MousePointerClick }
 
 export default function ProcessAnimation() {
   const [currentStep, setCurrentStep] = useState(0);
+  const [stageText, setStageText] = useState("Qualified Lead");
   const totalSteps = 5;
+
+  const BOUNCE_S = 4.8;
   
   // Proper duration for each step to allow animations to complete
   const stepDurations = [4800, 5200, 3500, 7000, 6000]; // [AI Dialer, Conversation, Calendar, Meeting→CRM→ClosedWon, Sales Chart]
@@ -15,6 +18,21 @@ export default function ProcessAnimation() {
     }, stepDurations[currentStep]);
 
     return () => clearTimeout(timeout);
+  }, [currentStep]);
+
+  // Handle stage text timing synchronization
+  useEffect(() => {
+    if (currentStep === 3) {
+      // Reset text when entering step 3
+      setStageText("Qualified Lead");
+      
+      // Schedule text change at exact bounce time
+      const textTimeout = setTimeout(() => {
+        setStageText("Closed Won");
+      }, BOUNCE_S * 1000);
+
+      return () => clearTimeout(textTimeout);
+    }
   }, [currentStep]);
 
   return (
@@ -521,39 +539,29 @@ export default function ProcessAnimation() {
                         initial={{ opacity: 0, y: 8, scale: 0.95 }}
                         animate={{ 
                           opacity: 1, 
-                          y: [0, 0, 1, -1, 0], 
-                          scale: [1, 1, 0.96, 1.02, 1],
+                          y: [0, 0, -2, 0], 
+                          scale: [1, 1, 0.97, 1],
                           backgroundColor: ['hsl(25 95% 95%)', 'hsl(25 95% 95%)', 'hsl(142 71% 95%)']
                         }}
                         transition={{ 
                           opacity: { delay: 2.0, duration: 0.4, ease: "easeOut" },
-                          y: { delay: 4.8, duration: 0.5, ease: [0.25, 0.46, 0.45, 0.94] },
-                          scale: { delay: 4.8, duration: 0.5, ease: [0.25, 0.46, 0.45, 0.94] },
-                          backgroundColor: { delay: 4.8, duration: 0.1 }
+                          y: { delay: BOUNCE_S, duration: 0.38, ease: [0.22, 0.61, 0.36, 1] },
+                          scale: { delay: BOUNCE_S, duration: 0.38, ease: [0.22, 0.61, 0.36, 1] },
+                          backgroundColor: { delay: BOUNCE_S + 0.04, duration: 0.16, ease: "easeOut" }
                         }}
                       >
                         <span className="text-gray-600 dark:text-gray-400">Stage:</span>
                         
                         
-                        {/* Qualified Lead shows initially, then disappears exactly at bounce */}
+                        {/* Stage text controlled by state */}
                         <motion.span
-                          className="font-medium absolute right-2"
+                          className={`absolute right-2 ${stageText === "Closed Won" ? "font-bold" : "font-medium"}`}
+                          style={{ color: stageText === "Closed Won" ? 'hsl(142 71% 45%)' : 'inherit' }}
                           initial={{ opacity: 0 }}
-                          animate={{ opacity: [0, 1, 1, 0] }}
-                          transition={{ delay: 2.4, duration: 2.4, times: [0, 0.2, 0.999, 1] }}
+                          animate={{ opacity: 1 }}
+                          transition={{ delay: 2.4, duration: 0.1 }}
                         >
-                          Qualified Lead
-                        </motion.span>
-                        
-                        {/* Closed Won appears instantly with click */}
-                        <motion.span
-                          className="font-bold absolute right-2"
-                          style={{ color: 'hsl(142 71% 45%)' }}
-                          initial={{ opacity: 0, scale: 1 }}
-                          animate={{ opacity: 1, scale: 1 }}
-                          transition={{ delay: 4.8, duration: 0.05 }}
-                        >
-                          Closed Won
+                          {stageText}
                         </motion.span>
                       </motion.div>
                     </div>
