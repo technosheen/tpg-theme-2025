@@ -73,26 +73,29 @@ export default function ProcessAnimation() {
                             className="flex items-center justify-between p-1 rounded text-xs"
                             initial={{ backgroundColor: 'hsl(0 0% 100% / 0)' }}
                             animate={{ 
-                              backgroundColor: index === 1 ? [
+                              backgroundColor: [
                                 'hsl(0 0% 100% / 0)', 
                                 'hsl(220 100% 95%)', 
-                                'hsl(25 95% 90%)',  // Orange for dialing
-                                'hsl(25 95% 90%)',  // Stay orange briefly
-                                'hsl(142 71% 95%)'  // Then green for connected
-                              ] : [
-                                'hsl(0 0% 100% / 0)', 
-                                'hsl(220 100% 95%)', 
-                                'hsl(25 95% 90%)',   // All others turn orange for dialing
+                                'hsl(25 95% 90%)',   // All turn orange for dialing
                                 'hsl(25 95% 90%)'    // Stay orange
                               ]
                             }}
                             transition={{ 
-                              duration: index === 1 ? 1.5 : 1.2, 
-                              delay: index === 1 ? 2.0 : index * 0.3,  // Sarah waits for all phones to load
-                              times: index === 1 ? [0, 0.3, 0.6, 0.8, 1] : [0, 0.3, 0.7, 1],
+                              duration: 1.2, 
+                              delay: index * 0.3,  // All follow sequence
+                              times: [0, 0.3, 0.7, 1],
                               repeat: 0
                             }}
                           >
+                            {/* Sarah's separate green connection animation */}
+                            {index === 1 && (
+                              <motion.div
+                                className="absolute inset-0 rounded"
+                                initial={{ backgroundColor: 'hsl(25 95% 90%)' }}
+                                animate={{ backgroundColor: 'hsl(142 71% 95%)' }}
+                                transition={{ delay: 2.0, duration: 0.3 }}
+                              />
+                            )}
                             <div className="flex-1">
                               <div className="font-medium text-gray-800 dark:text-gray-200">
                                 {prospect.name}
@@ -122,9 +125,9 @@ export default function ProcessAnimation() {
                                   ] : 'hsl(25 95% 53%)'  // Others stay orange
                                 }}
                                 transition={{ 
-                                  duration: index === 1 ? 1.5 : 0,
-                                  delay: index === 1 ? 2.0 : 0,  // Match Sarah's background timing
-                                  times: index === 1 ? [0, 0.8, 1] : undefined
+                                  duration: index === 1 ? 0.3 : 0,
+                                  delay: index === 1 ? 2.0 : 0,  // Match Sarah's green transition
+                                  times: index === 1 ? [0, 1] : undefined
                                 }}
                               >
                                 <Phone className="w-3 h-3" />
@@ -247,7 +250,7 @@ export default function ProcessAnimation() {
                             className="absolute inset-0 flex items-center justify-center"
                             initial={{ opacity: 0 }}
                             animate={{ opacity: 1 }}
-                            transition={{ delay: 3.2, duration: 0.02 }}
+                            transition={{ delay: 2.3, duration: 0.02 }}
                           >
                             <div className="bg-green-50 dark:bg-green-900/30 px-2 py-1 rounded-full flex items-center space-x-1.5">
                               <motion.div
