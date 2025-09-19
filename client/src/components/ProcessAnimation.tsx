@@ -112,7 +112,7 @@ export default function ProcessAnimation() {
                     <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl p-6 w-40 shadow-lg">
                       <div className="text-center">
                         <motion.div 
-                          className="w-24 h-24 mx-auto rounded-2xl flex flex-col items-center justify-center mb-3 relative overflow-hidden" 
+                          className="w-28 h-20 mx-auto rounded-2xl flex flex-col items-center justify-center mb-3 relative overflow-hidden" 
                           style={{ 
                             background: 'linear-gradient(135deg, hsl(220 100% 50%) 0%, hsl(260 100% 60%) 100%)', 
                             color: 'white'
@@ -615,7 +615,7 @@ export default function ProcessAnimation() {
                     style={{ backgroundColor: 'hsl(25 95% 53%)' }}
                     initial={{ height: 0 }}
                     animate={{ height: 120 }}
-                    transition={{ delay: 0.5, duration: 1, ease: "easeOut" }}
+                    transition={{ delay: 0.3, duration: 0.6, ease: "easeOut" }}
                   />
                   <div className="mt-3 text-center">
                     <div className="w-4 h-4 rounded-full mx-auto mb-1" style={{ backgroundColor: 'hsl(25 95% 53%)' }} />
@@ -631,7 +631,7 @@ export default function ProcessAnimation() {
                     style={{ backgroundColor: 'hsl(142 71% 45%)' }}
                     initial={{ height: 0 }}
                     animate={{ height: 150 }}
-                    transition={{ delay: 1.5, duration: 1.5, ease: "easeOut" }}
+                    transition={{ delay: 0.8, duration: 0.8, ease: "easeOut" }}
                   >
                   </motion.div>
                   <div className="mt-3 text-center">
