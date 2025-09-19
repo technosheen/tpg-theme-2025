@@ -535,8 +535,8 @@ export default function ProcessAnimation() {
                         <motion.span
                           className="font-medium absolute right-2"
                           initial={{ opacity: 0 }}
-                          animate={{ opacity: currentStep >= 4 ? 0 : 1 }}
-                          transition={{ delay: 2.4, duration: 0.1 }}
+                          animate={{ opacity: [0, 1, 1, 0] }}
+                          transition={{ delay: 2.4, duration: 2.4, times: [0, 0.2, 0.999, 1] }}
                         >
                           Qualified Lead
                         </motion.span>
