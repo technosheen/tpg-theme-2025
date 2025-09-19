@@ -603,7 +603,12 @@ export default function ProcessAnimation() {
                 >
                   {/* Simple Salesforce Opportunity Header */}
                   <div className="text-center border-b pb-3 mb-4">
-                    <h3 className="text-lg font-bold" style={{ color: 'hsl(25 95% 53%)' }}>
+                    <h3 
+                      className="text-lg font-bold"
+                      style={{ 
+                        color: stageText === 'Closed Won' ? 'hsl(142 71% 45%)' : 'hsl(25 95% 53%)'
+                      }}
+                    >
                       Sales Opportunity
                     </h3>
                   </div>
@@ -661,7 +666,7 @@ export default function ProcessAnimation() {
 
                     {/* Stage Field - The key field that changes */}
                     <motion.div
-                      className="flex justify-between items-center p-3 rounded cursor-pointer"
+                      className="flex justify-between items-center p-3 rounded cursor-pointer relative"
                       style={{ 
                         backgroundColor: stageText === 'Closed Won' ? 'hsl(142 71% 95%)' : 'hsl(25 95% 95%)'
                       }}
@@ -684,6 +689,44 @@ export default function ProcessAnimation() {
                       >
                         {stageText}
                       </span>
+
+                      {/* CRM Cursor Click Animation */}
+                      <motion.div
+                        className="absolute -top-2 -right-2 pointer-events-none"
+                        initial={{ opacity: 0, scale: 0 }}
+                        animate={{ 
+                          opacity: [0, 1, 1, 0],
+                          scale: [0, 1, 1, 0],
+                          y: [0, 2, 0, -2]
+                        }}
+                        transition={{
+                          duration: 1.5,
+                          delay: 2.5,
+                          times: [0, 0.3, 0.7, 1]
+                        }}
+                      >
+                        <MousePointerClick className="w-5 h-5 text-blue-600" />
+                      </motion.div>
+
+                      {/* CRM Selection Indicator */}
+                      <AnimatePresence>
+                        {stageText === 'Qualified Lead' && (
+                          <motion.div
+                            className="absolute inset-0 border-2 border-blue-500 rounded-md pointer-events-none"
+                            initial={{ opacity: 0 }}
+                            animate={{ 
+                              opacity: [0, 0.6, 0.6, 0],
+                              scale: [1, 1.02, 1.02, 1]
+                            }}
+                            transition={{
+                              duration: 1.5,
+                              delay: 2.3,
+                              times: [0, 0.2, 0.8, 1]
+                            }}
+                            exit={{ opacity: 0 }}
+                          />
+                        )}
+                      </AnimatePresence>
                     </motion.div>
                   </div>
 
@@ -744,35 +787,6 @@ export default function ProcessAnimation() {
                           />
                         ))}
 
-                        {/* Sparkle Effects */}
-                        {[...Array(6)].map((_, i) => (
-                          <motion.div
-                            key={`sparkle-${i}`}
-                            className="absolute text-yellow-400 text-xs font-bold"
-                            data-testid={`sparkle-effect-${i}`}
-                            style={{
-                              top: `${30 + Math.random() * 40}%`,
-                              left: `${20 + Math.random() * 60}%`
-                            }}
-                            initial={{ 
-                              opacity: 0,
-                              scale: 0,
-                              rotate: 0
-                            }}
-                            animate={{
-                              opacity: [0, 1, 1, 0],
-                              scale: [0, 1.2, 1, 0],
-                              rotate: [0, 180, 360]
-                            }}
-                            transition={{
-                              duration: 1.5,
-                              delay: 0.8 + i * 0.2,
-                              ease: "easeOut"
-                            }}
-                          >
-                            ✨
-                          </motion.div>
-                        ))}
                       </>
                     )}
                   </AnimatePresence>
