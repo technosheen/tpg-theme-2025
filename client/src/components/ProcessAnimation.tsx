@@ -9,7 +9,7 @@ export default function ProcessAnimation() {
   const [dateValue, setDateValue] = useState("Oct 15, 2025");
   const totalSteps = 5;
 
-  const BOUNCE_S = 3.1;
+  const BOUNCE_S = 3.0;
   
   // Unified green transition timing - ALL elements turn green together
   const GREEN_START = 3.2; // When everything turns green simultaneously - faster closed won
@@ -47,10 +47,10 @@ export default function ProcessAnimation() {
         setDateValue("Nov 15, 2025");
       }, 500); // Change date when title changes
       
-      // Switch to "Closed Won" right when green transition starts
+      // Switch to "Closed Won" right after bounce, before green transition
       const stageTimeout = setTimeout(() => {
         setStageText("Closed Won");
-      }, GREEN_START * 1000); // Exactly when green transition starts
+      }, (BOUNCE_S + 0.1) * 1000); // Right after bounce completes
       
       return () => {
         clearTimeout(dateTimeout);
