@@ -154,7 +154,7 @@ export default function ProcessAnimation() {
                             transition={{ duration: 2, repeat: Infinity }}
                           >
                             <Phone className="w-4 h-4 opacity-80" />
-                            <span className="font-bold text-2xl tracking-wider">AI</span>
+                            <span className="font-bold text-3xl tracking-wider">AI</span>
                           </motion.div>
                           
                           {/* Animated data streams */}
