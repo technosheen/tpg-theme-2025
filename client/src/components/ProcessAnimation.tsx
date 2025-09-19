@@ -20,18 +20,10 @@ export default function ProcessAnimation() {
     return () => clearTimeout(timeout);
   }, [currentStep]);
 
-  // Handle stage text timing synchronization
+  // Reset stage text when entering step 3
   useEffect(() => {
     if (currentStep === 3) {
-      // Reset text when entering step 3
       setStageText("Qualified Lead");
-      
-      // Schedule text change at exact bounce time
-      const textTimeout = setTimeout(() => {
-        setStageText("Closed Won");
-      }, BOUNCE_S * 1000);
-
-      return () => clearTimeout(textTimeout);
     }
   }, [currentStep]);
 
@@ -549,6 +541,7 @@ export default function ProcessAnimation() {
                           scale: { delay: BOUNCE_S, duration: 0.38, ease: [0.22, 0.61, 0.36, 1] },
                           backgroundColor: { delay: BOUNCE_S + 0.04, duration: 0.16, ease: "easeOut" }
                         }}
+                        onAnimationStart={() => setStageText("Closed Won")}
                       >
                         <span className="text-gray-600 dark:text-gray-400">Stage:</span>
                         
