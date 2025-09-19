@@ -453,50 +453,60 @@ export default function ProcessAnimation() {
                     transition={{ delay: 1.5, duration: 1.5 }}
                   >
                     {/* Meeting title transforms to opportunity name */}
-                    <motion.div
-                      className="font-bold text-center border-b pb-2"
-                      initial={{ color: 'hsl(142 71% 45%)' }}
-                      animate={{ color: 'hsl(25 95% 53%)' }}
-                      transition={{ delay: 2, duration: 1 }}
-                    >
-                      <motion.span
+                    <div className="font-bold text-center border-b pb-2 relative h-8">
+                      {/* Initial Meeting text fades out */}
+                      <motion.div
+                        className="absolute inset-0 flex items-center justify-center"
+                        style={{ color: 'hsl(142 71% 45%)' }}
                         initial={{ opacity: 1 }}
-                        animate={{ opacity: [1, 0, 1] }}
-                        transition={{ delay: 2, duration: 1.5, times: [0, 0.5, 1] }}
+                        animate={{ opacity: 0 }}
+                        transition={{ delay: 1.8, duration: 0.8 }}
                       >
-                        Initial Meeting → Sales Opportunity
-                      </motion.span>
-                    </motion.div>
+                        Initial Meeting
+                      </motion.div>
+                      
+                      {/* Create Opportunity text fades in */}
+                      <motion.div
+                        className="absolute inset-0 flex items-center justify-center"
+                        style={{ color: 'hsl(25 95% 53%)' }}
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        transition={{ delay: 2.6, duration: 0.8 }}
+                      >
+                        Create Opportunity
+                      </motion.div>
+                    </div>
 
                     {/* Meeting details become opportunity fields */}
                     <div className="space-y-2 text-sm">
+                      {/* Existing meeting fields that smoothly transition */}
                       <motion.div
-                        className="flex justify-between items-center p-2 rounded"
+                        className="flex justify-between items-center p-2 rounded transition-colors duration-1000"
                         initial={{ backgroundColor: 'hsl(142 71% 95%)' }}
                         animate={{ backgroundColor: 'hsl(25 95% 95%)' }}
-                        transition={{ delay: 2.2, duration: 0.8 }}
+                        transition={{ delay: 2.2, duration: 1 }}
                       >
                         <span className="text-gray-600 dark:text-gray-400">Date:</span>
                         <span className="font-medium">Dec 15, 2024</span>
                       </motion.div>
 
                       <motion.div
-                        className="flex justify-between items-center p-2 rounded"
+                        className="flex justify-between items-center p-2 rounded transition-colors duration-1000"
                         initial={{ backgroundColor: 'hsl(142 71% 95%)' }}
                         animate={{ backgroundColor: 'hsl(25 95% 95%)' }}
-                        transition={{ delay: 2.4, duration: 0.8 }}
+                        transition={{ delay: 2.4, duration: 1 }}
                       >
                         <span className="text-gray-600 dark:text-gray-400">Contact:</span>
                         <span className="font-medium">John Smith</span>
                       </motion.div>
 
-                      {/* New CRM fields appear */}
+                      {/* New CRM fields appear smoothly */}
                       <motion.div
                         className="flex justify-between items-center p-2 rounded"
                         style={{ backgroundColor: 'hsl(25 95% 95%)' }}
-                        initial={{ opacity: 0, y: 10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 2.6, duration: 0.6 }}
+                        initial={{ opacity: 0, y: 8, scale: 0.95 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        transition={{ delay: 2.8, duration: 0.6, ease: "easeOut" }}
                       >
                         <span className="text-gray-600 dark:text-gray-400">Value:</span>
                         <span className="font-bold" style={{ color: 'hsl(25 95% 53%)' }}>$50,000</span>
@@ -505,9 +515,9 @@ export default function ProcessAnimation() {
                       <motion.div
                         className="flex justify-between items-center p-2 rounded"
                         style={{ backgroundColor: 'hsl(25 95% 95%)' }}
-                        initial={{ opacity: 0, y: 10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 2.8, duration: 0.6 }}
+                        initial={{ opacity: 0, y: 8, scale: 0.95 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        transition={{ delay: 3.1, duration: 0.6, ease: "easeOut" }}
                       >
                         <span className="text-gray-600 dark:text-gray-400">Stage:</span>
                         <span className="font-medium">Qualified Lead</span>
