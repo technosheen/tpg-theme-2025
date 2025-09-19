@@ -420,7 +420,7 @@ export default function ProcessAnimation() {
                     delay: 0.8,
                     duration: 0.8,
                     ease: [0.25, 0.46, 0.45, 0.94],
-                    borderColor: { delay: 5.2, duration: 1.0, times: [0, 0.7, 1] }
+                    borderColor: { delay: 4.8, duration: 1.0, times: [0, 0.7, 1] }
                   }}
                 >
                   {/* Meeting details that expand into opportunity fields */}
@@ -453,7 +453,7 @@ export default function ProcessAnimation() {
                         }}
                         transition={{ 
                           opacity: { delay: 1.8, duration: 0.6 },
-                          color: { delay: 5.2, duration: 1.0, times: [0, 0.7, 1] }
+                          color: { delay: 4.8, duration: 1.0, times: [0, 0.7, 1] }
                         }}
                       >
                         Sales Opportunity
@@ -510,7 +510,7 @@ export default function ProcessAnimation() {
                           opacity: { delay: 2.4, duration: 0.6, ease: "easeOut" },
                           y: { delay: 2.4, duration: 0.6, ease: "easeOut" },
                           scale: { delay: 2.4, duration: 0.6, ease: "easeOut" },
-                          backgroundColor: { delay: 4.5, duration: 1.2 }
+                          backgroundColor: { delay: 4.8, duration: 1.0 }
                         }}
                       >
                         <span className="text-gray-600 dark:text-gray-400">Stage:</span>
@@ -546,7 +546,7 @@ export default function ProcessAnimation() {
                           style={{ color: 'hsl(142 71% 45%)' }}
                           initial={{ opacity: 0 }}
                           animate={{ opacity: 1 }}
-                          transition={{ delay: 4.2, duration: 0.6 }}
+                          transition={{ delay: 4.8, duration: 0.6 }}
                         >
                           Closed Won
                         </motion.span>
