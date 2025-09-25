@@ -185,6 +185,55 @@ export default function SolutionsSection() {
                   transition={{ duration: 0.8, ease: "easeInOut" }}
                 />
 
+                {/* Current Step Status - Above Icons */}
+                <motion.div
+                  className="text-center mb-12"
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: 1 }}
+                >
+                  <motion.div 
+                    className="text-xl font-medium text-foreground mb-2"
+                    key={activeStep}
+                    initial={{ opacity: 0, y: 10, scale: 0.95 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: -10, scale: 1.05 }}
+                    transition={{ duration: 0.4, ease: "easeOut" }}
+                  >
+                    {activeStep === 0 && (
+                      <span className="bg-gradient-to-r from-primary to-primary/80 bg-clip-text text-transparent">
+                        ✨ Watch our process unfold...
+                      </span>
+                    )}
+                    {activeStep === 1 && (
+                      <span className="bg-gradient-to-r from-blue-500 to-cyan-500 bg-clip-text text-transparent">
+                        🔍 Capturing every data point across your GTM
+                      </span>
+                    )}
+                    {activeStep === 2 && (
+                      <span className="bg-gradient-to-r from-green-500 to-emerald-500 bg-clip-text text-transparent">
+                        🧠 AI analyzing patterns and identifying opportunities
+                      </span>
+                    )}
+                    {activeStep === 3 && (
+                      <span className="bg-gradient-to-r from-orange-500 to-red-500 bg-clip-text text-transparent">
+                        🎯 Optimizing and steering your revenue engine
+                      </span>
+                    )}
+                  </motion.div>
+                  
+                  {/* Animated underline */}
+                  <motion.div
+                    className="h-0.5 bg-gradient-to-r from-transparent via-primary to-transparent mx-auto"
+                    initial={{ width: 0, opacity: 0 }}
+                    animate={{ 
+                      width: activeStep > 0 ? "200px" : "100px",
+                      opacity: 1 
+                    }}
+                    transition={{ duration: 0.6, ease: "easeOut" }}
+                  />
+                </motion.div>
+
                 {/* Process Steps */}
                 <div className="flex justify-between items-center relative z-20">
                   {processSteps.map((step, index) => {
@@ -392,27 +441,6 @@ export default function SolutionsSection() {
                   })}
                 </div>
 
-                {/* Current Step Status */}
-                <motion.div
-                  className="absolute bottom-0 left-1/2 transform -translate-x-1/2 text-center"
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: 1 }}
-                >
-                  <motion.div 
-                    className="text-sm text-muted-foreground mb-2"
-                    key={activeStep}
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -10 }}
-                    transition={{ duration: 0.3 }}
-                  >
-                    {activeStep === 0 && "Watch our process unfold..."}
-                    {activeStep === 1 && "🔍 Capturing every data point across your GTM"}
-                    {activeStep === 2 && "🧠 AI analyzing patterns and identifying opportunities"}
-                    {activeStep === 3 && "🎯 Optimizing and steering your revenue engine"}
-                  </motion.div>
-                </motion.div>
               </div>
             </div>
           </motion.div>
