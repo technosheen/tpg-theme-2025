@@ -177,19 +177,7 @@ export default function ResultsSection() {
 
               
 
-              {/* Corner data indicators */}
-              <div className="absolute -bottom-4 -left-4">
-                <motion.div
-                  className="bg-background/90 backdrop-blur-sm border rounded-lg p-2 shadow-lg"
-                  animate={{ scale: [1, 1.1, 1] }}
-                  transition={{ duration: 2, repeat: Infinity }}
-                >
-                  <div className="flex items-center gap-1">
-                    <TrendingUp className="w-3 h-3 text-green-500" />
-                    <span className="text-xs font-mono text-foreground">+34.2%</span>
-                  </div>
-                </motion.div>
-              </div>
+              
             </motion.div>
           </div>
         </div>
