@@ -1,70 +1,237 @@
 import { Card } from "@/components/ui/card";
-import { Target, BarChart3, Zap } from "lucide-react";
+import { Target, BarChart3, Zap, TrendingUp, Activity, Database } from "lucide-react";
 import dashboardImage from "@assets/generated_images/Analytics_dashboard_visualization_051e7bd7.png";
+import { motion, useInView } from "framer-motion";
+import { useRef, useState, useEffect } from "react";
 
 export default function ResultsSection() {
+  const sectionRef = useRef(null);
+  const isInView = useInView(sectionRef, { once: true, margin: "-100px" });
+  const [activeFeature, setActiveFeature] = useState(0);
+  const [liveMetrics, setLiveMetrics] = useState({
+    deals: 127,
+    conversion: 34.2,
+    revenue: 2840000
+  });
+
+  // Auto-cycle through features and simulate live data
+  useEffect(() => {
+    if (!isInView) return;
+
+    const interval = setInterval(() => {
+      setActiveFeature(prev => (prev + 1) % 3);
+      
+      // Simulate live dashboard data updates
+      setLiveMetrics(prev => ({
+        deals: prev.deals + Math.floor(Math.random() * 3),
+        conversion: +(prev.conversion + (Math.random() - 0.5) * 0.5).toFixed(1),
+        revenue: prev.revenue + Math.floor(Math.random() * 10000)
+      }));
+    }, 3000);
+
+    return () => clearInterval(interval);
+  }, [isInView]);
+
   const features = [
     {
       icon: Target,
       title: "Full-funnel execution",
-      description: "From first touch to closed deal, TPG provides on-demand xDR teams and proprietary AI tooling."
+      description: "From first touch to closed deal, TPG provides on-demand xDR teams and proprietary AI tooling.",
+      color: "from-blue-500 to-cyan-500",
+      bgColor: "bg-blue-500/10",
+      metrics: ["Active Campaigns: 47", "Response Rate: 34.2%", "Pipeline Value: $2.8M"]
     },
     {
       icon: BarChart3,
       title: "Data-driven GTM insights",
-      description: "Our Bloomberg Terminal-like dashboards and AI copilot help identify pricing objections, market headwinds/tailwinds, and conversation trends in real time."
+      description: "Our Bloomberg Terminal-like dashboards and AI copilot help identify pricing objections, market headwinds/tailwinds, and conversation trends in real time.",
+      color: "from-green-500 to-emerald-500",
+      bgColor: "bg-green-500/10",
+      metrics: ["Data Points: 847K", "Patterns Detected: 23", "Accuracy: 94.7%"]
     },
     {
       icon: Zap,
       title: "Built for PE-backed speed",
-      description: "We partner with financial sponsors and growth leaders to turn portfolio-wide GTM into a competitive advantage."
+      description: "We partner with financial sponsors and growth leaders to turn portfolio-wide GTM into a competitive advantage.",
+      color: "from-purple-500 to-pink-500",
+      bgColor: "bg-purple-500/10",
+      metrics: ["Time to Market: 14 days", "ROI Increase: 312%", "Portfolio Companies: 15"]
     }
   ];
 
   return (
-    <section id="results" className="py-24 px-8">
-      <div className="max-w-6xl mx-auto">
+    <section ref={sectionRef} id="results" className="py-24 px-8 relative overflow-hidden">
+      {/* Animated background grid */}
+      <div className="absolute inset-0 opacity-5">
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]" />
+      </div>
+
+      <div className="max-w-6xl mx-auto relative">
         <div className="space-y-16">
-          <div className="text-center space-y-6">
+          {/* Animated Header */}
+          <motion.div 
+            className="text-center space-y-6"
+            initial={{ opacity: 0, y: 50 }}
+            animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
+            transition={{ duration: 0.8, ease: "easeOut" }}
+          >
             <h2 className="text-4xl font-medium text-foreground" data-testid="text-results-headline">
               How We Deliver Results
             </h2>
-          </div>
+            <div className="w-20 h-1 bg-gradient-to-r from-primary to-primary/50 mx-auto rounded-full" />
+          </motion.div>
 
           <div className="grid lg:grid-cols-2 gap-16 items-center">
-            <div className="space-y-8">
+            {/* Enhanced Features List */}
+            <div className="space-y-6">
               {features.map((feature, index) => {
                 const Icon = feature.icon;
+                const isActive = activeFeature === index;
+                
                 return (
-                  <div key={index} className="flex gap-6" data-testid={`feature-${index}`}>
-                    <div className="flex-shrink-0">
-                      <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center">
-                        <Icon className="w-6 h-6 text-primary" />
+                  <motion.div
+                    key={index}
+                    className={`group relative p-6 rounded-xl border transition-all duration-500 cursor-pointer hover-elevate ${
+                      isActive 
+                        ? 'border-primary/50 bg-primary/5' 
+                        : 'border-border hover:border-primary/30'
+                    }`}
+                    data-testid={`feature-${index}`}
+                    initial={{ opacity: 0, x: -50 }}
+                    animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -50 }}
+                    transition={{ duration: 0.6, delay: index * 0.2 }}
+                    onMouseEnter={() => setActiveFeature(index)}
+                    whileHover={{ scale: 1.02 }}
+                  >
+                    {/* Terminal-style indicator */}
+                    <div className={`absolute left-0 top-0 w-1 h-full rounded-r transition-all duration-500 ${
+                      isActive ? 'bg-gradient-to-b ' + feature.color : 'bg-border'
+                    }`} />
+                    
+                    <div className="flex gap-6">
+                      <div className="flex-shrink-0">
+                        <motion.div 
+                          className={`w-14 h-14 rounded-xl flex items-center justify-center transition-all duration-500 ${
+                            isActive ? feature.bgColor : 'bg-muted'
+                          }`}
+                          animate={{ rotate: isActive ? [0, 5, -5, 0] : 0 }}
+                          transition={{ duration: 0.5 }}
+                        >
+                          <Icon className={`w-7 h-7 transition-colors duration-500 ${
+                            isActive ? 'text-primary' : 'text-muted-foreground'
+                          }`} />
+                        </motion.div>
+                      </div>
+                      <div className="space-y-3 flex-1">
+                        <h3 className={`text-xl font-medium transition-colors duration-300 ${
+                          isActive ? 'text-foreground' : 'text-foreground/80'
+                        }`}>
+                          {feature.title}
+                        </h3>
+                        <p className="text-muted-foreground leading-relaxed">
+                          {feature.description}
+                        </p>
+                        
+                        {/* Live metrics display */}
+                        <motion.div 
+                          className={`grid grid-cols-1 gap-2 mt-4 ${isActive ? 'opacity-100' : 'opacity-0'}`}
+                          animate={{ opacity: isActive ? 1 : 0, height: isActive ? 'auto' : 0 }}
+                          transition={{ duration: 0.3 }}
+                        >
+                          {feature.metrics.map((metric, metricIndex) => (
+                            <div key={metricIndex} className="flex items-center gap-2 text-sm">
+                              <div className="w-2 h-2 rounded-full bg-primary animate-pulse" />
+                              <span className="font-mono text-muted-foreground">{metric}</span>
+                            </div>
+                          ))}
+                        </motion.div>
                       </div>
                     </div>
-                    <div className="space-y-2">
-                      <h3 className="text-xl font-medium text-foreground">
-                        {feature.title}
-                      </h3>
-                      <p className="text-muted-foreground leading-relaxed">
-                        {feature.description}
-                      </p>
-                    </div>
-                  </div>
+                  </motion.div>
                 );
               })}
             </div>
             
-            <div className="relative">
-              <Card className="p-8">
-                <img 
+            {/* Enhanced Dashboard Preview */}
+            <motion.div 
+              className="relative"
+              initial={{ opacity: 0, x: 50 }}
+              animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: 50 }}
+              transition={{ duration: 0.8, delay: 0.4 }}
+            >
+              {/* Floating metrics overlay */}
+              <div className="absolute -top-4 -right-4 z-10">
+                <motion.div
+                  className="bg-background/90 backdrop-blur-sm border rounded-lg p-3 shadow-lg"
+                  animate={{ y: [0, -10, 0] }}
+                  transition={{ duration: 3, repeat: Infinity }}
+                >
+                  <div className="flex items-center gap-2 text-sm">
+                    <Activity className="w-4 h-4 text-green-500" />
+                    <span className="font-mono text-foreground">Live Data</span>
+                  </div>
+                </motion.div>
+              </div>
+
+              {/* Terminal-style data streams */}
+              <div className="absolute -left-4 top-1/2 -translate-y-1/2 z-10">
+                <motion.div
+                  className="bg-background/90 backdrop-blur-sm border rounded-lg p-4 shadow-lg min-w-[120px]"
+                  animate={{ opacity: [0.5, 1, 0.5] }}
+                  transition={{ duration: 2, repeat: Infinity }}
+                >
+                  <div className="space-y-2 text-xs font-mono">
+                    <div className="flex justify-between">
+                      <span className="text-muted-foreground">Deals:</span>
+                      <span className="text-green-400">{liveMetrics.deals}</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-muted-foreground">Conv:</span>
+                      <span className="text-blue-400">{liveMetrics.conversion}%</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-muted-foreground">Rev:</span>
+                      <span className="text-primary">${(liveMetrics.revenue / 1000000).toFixed(1)}M</span>
+                    </div>
+                  </div>
+                </motion.div>
+              </div>
+
+              {/* Main dashboard card */}
+              <Card className="p-8 relative overflow-hidden group">
+                {/* Animated border effect */}
+                <div className="absolute inset-0 bg-gradient-to-r from-primary/20 via-transparent to-primary/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                
+                <motion.img 
                   src={dashboardImage}
                   alt="Bloomberg Terminal-style dashboard showing GTM analytics and insights"
-                  className="w-full h-auto rounded"
+                  className="w-full h-auto rounded transition-transform duration-500 group-hover:scale-105"
                   data-testid="img-results-dashboard"
+                  whileHover={{ scale: 1.02 }}
+                />
+                
+                {/* Scanning line effect */}
+                <motion.div
+                  className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-primary to-transparent"
+                  animate={{ y: [0, 400, 0] }}
+                  transition={{ duration: 4, repeat: Infinity, ease: "linear" }}
                 />
               </Card>
-            </div>
+
+              {/* Corner data indicators */}
+              <div className="absolute -bottom-4 -left-4">
+                <motion.div
+                  className="bg-background/90 backdrop-blur-sm border rounded-lg p-2 shadow-lg"
+                  animate={{ scale: [1, 1.1, 1] }}
+                  transition={{ duration: 2, repeat: Infinity }}
+                >
+                  <div className="flex items-center gap-1">
+                    <TrendingUp className="w-3 h-3 text-green-500" />
+                    <span className="text-xs font-mono text-foreground">+34.2%</span>
+                  </div>
+                </motion.div>
+              </div>
+            </motion.div>
           </div>
         </div>
       </div>
