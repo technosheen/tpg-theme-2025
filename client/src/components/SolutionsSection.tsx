@@ -1,17 +1,14 @@
-import { Eye, TrendingUp, Navigation, Sparkles, Zap, Target, ArrowRight, ChevronRight } from "lucide-react";
+import { Eye, TrendingUp, Navigation } from "lucide-react";
 import { Card } from "@/components/ui/card";
-import { motion, useMotionValue, useTransform } from "framer-motion";
+import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef, useState, useEffect } from "react";
 
 export default function SolutionsSection() {
   const solutionsRef = useRef(null);
   const isInView = useInView(solutionsRef, { once: true, margin: "-100px" });
-  const [hoveredCard, setHoveredCard] = useState<number | null>(null);
   const [activeStep, setActiveStep] = useState(0);
   const [showDataFlow, setShowDataFlow] = useState(false);
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
 
   // Auto-cycle through steps with creative animations
   useEffect(() => {
@@ -61,40 +58,29 @@ export default function SolutionsSection() {
     {
       step: "01",
       icon: Eye,
-      hoverIcon: Sparkles,
       title: "See It All",
       description: "Gain 100% visibility across your go-to-market efforts. Every lead dispositioned. Every action tracked.",
       detail: "Complete data capture across all touchpoints",
-      color: "from-blue-500 to-cyan-500",
-      particles: 8
+      color: "blue-500, cyan-500"
     },
     {
       step: "02",
       icon: TrendingUp,
-      hoverIcon: Zap,
       title: "Spot the Patterns",
       description: "Uncover the plays, behaviors, and disciplines that consistently convert or block progress.",
       detail: "AI-powered pattern recognition and insights",
-      color: "from-green-500 to-emerald-500",
-      particles: 6
+      color: "green-500, emerald-500"
     },
     {
       step: "03",
       icon: Navigation,
-      hoverIcon: Target,
       title: "Steer the GTM",
       description: "Direct people, processes, and investment where they matter most so pipeline turns into predictable revenue.",
       detail: "Data-driven optimization and resource allocation",
-      color: "from-orange-500 to-red-500",
-      particles: 10
+      color: "orange-500, red-500"
     }
   ];
 
-  const handleMouseMove = (event: React.MouseEvent) => {
-    const rect = event.currentTarget.getBoundingClientRect();
-    mouseX.set(event.clientX - rect.left);
-    mouseY.set(event.clientY - rect.top);
-  };
 
   return (
     <section id="solutions" className="py-24 px-8 bg-card">
@@ -120,7 +106,6 @@ export default function SolutionsSection() {
           <motion.div 
             ref={solutionsRef}
             className="space-y-8 relative"
-            onMouseMove={handleMouseMove}
           >
             {/* Animated Background Elements */}
             <div className="absolute inset-0 overflow-hidden pointer-events-none">
@@ -205,10 +190,8 @@ export default function SolutionsSection() {
                   {processSteps.map((step, index) => {
                     const stepNumber = index + 1;
                     const Icon = step.icon;
-                    const HoverIcon = step.hoverIcon;
                     const isActive = activeStep === stepNumber;
                     const isCompleted = activeStep > stepNumber;
-                    const isUpcoming = activeStep < stepNumber;
 
                     return (
                       <div key={index} className="flex flex-col items-center relative">
@@ -230,11 +213,7 @@ export default function SolutionsSection() {
                           {/* Pulsing Ring for Active Step */}
                           {isActive && (
                             <motion.div
-                              className="absolute inset-0 rounded-full"
-                              style={{ 
-                                background: `linear-gradient(135deg, ${step.color.replace('from-', '').replace(' to-', ', ')})`,
-                                filter: 'blur(8px)'
-                              }}
+                              className="absolute inset-0 rounded-full blur-md bg-primary/40"
                               animate={{
                                 scale: [1, 1.3, 1],
                                 opacity: [0.3, 0.7, 0.3]
@@ -249,15 +228,11 @@ export default function SolutionsSection() {
 
                           {/* Step Circle */}
                           <motion.div
-                            className="w-24 h-24 rounded-full flex items-center justify-center relative z-10 border-4"
-                            style={{
-                              background: isActive ? 
-                                `linear-gradient(135deg, ${step.color.replace('from-', '').replace(' to-', ', ')})` :
-                                isCompleted ? 
-                                `linear-gradient(135deg, hsl(25 95% 53%), hsl(25 95% 43%))` :
-                                'hsl(var(--muted))',
-                              borderColor: isActive ? 'white' : isCompleted ? 'hsl(25 95% 53%)' : 'hsl(var(--border))'
-                            }}
+                            className={`w-24 h-24 rounded-full flex items-center justify-center relative z-10 border-4 ${
+                              isActive ? 'bg-primary border-white' :
+                              isCompleted ? 'bg-primary border-primary' :
+                              'bg-muted border-border'
+                            }`}
                             animate={{
                               boxShadow: isActive ? 
                                 '0 0 40px hsl(25 95% 53% / 0.5)' : 
@@ -267,11 +242,9 @@ export default function SolutionsSection() {
                           >
                             {/* Step Number Badge */}
                             <motion.div 
-                              className="absolute -top-2 -right-2 w-8 h-8 rounded-full flex items-center justify-center text-white font-bold text-sm z-20"
-                              style={{ 
-                                background: `linear-gradient(135deg, hsl(25 95% 53%), hsl(25 95% 43%))`,
-                                boxShadow: isActive ? '0 0 20px hsl(25 95% 53% / 0.6)' : 'none'
-                              }}
+                              className={`absolute -top-2 -right-2 w-8 h-8 rounded-full flex items-center justify-center text-white font-bold text-sm z-20 bg-primary ${
+                                isActive ? 'shadow-lg shadow-primary/60' : ''
+                              }`}
                               animate={{
                                 scale: isActive ? 1.1 : 1,
                                 rotate: isActive ? 360 : 0
@@ -293,19 +266,18 @@ export default function SolutionsSection() {
                               }}
                             >
                               <Icon 
-                                className="w-10 h-10"
-                                style={{ 
-                                  color: isActive || isCompleted ? 'white' : 'hsl(var(--muted-foreground))'
-                                }}
+                                className={`w-10 h-10 ${
+                                  isActive || isCompleted ? 'text-white' : 'text-muted-foreground'
+                                }`}
                               />
                             </motion.div>
                           </motion.div>
 
                           {/* Floating Particles for Active Step */}
-                          {isActive && Array.from({ length: 12 }).map((_, i) => (
+                          {isActive && Array.from({ length: 8 }).map((_, i) => (
                             <motion.div
                               key={i}
-                              className={`absolute w-2 h-2 bg-gradient-to-r ${step.color} rounded-full`}
+                              className="absolute w-2 h-2 bg-primary rounded-full"
                               initial={{ 
                                 x: 0, 
                                 y: 0,
@@ -313,15 +285,15 @@ export default function SolutionsSection() {
                                 opacity: 0
                               }}
                               animate={{
-                                x: Math.cos(i * 30 * Math.PI / 180) * (60 + Math.random() * 40),
-                                y: Math.sin(i * 30 * Math.PI / 180) * (60 + Math.random() * 40),
+                                x: Math.cos(i * 45 * Math.PI / 180) * 80,
+                                y: Math.sin(i * 45 * Math.PI / 180) * 80,
                                 scale: [0, 1, 0],
                                 opacity: [0, 1, 0]
                               }}
                               transition={{
-                                duration: 2 + Math.random(),
+                                duration: 2.5,
                                 repeat: Infinity,
-                                delay: Math.random() * 2,
+                                delay: i * 0.2,
                                 ease: "easeInOut"
                               }}
                             />
@@ -340,12 +312,8 @@ export default function SolutionsSection() {
                           className="relative"
                         >
                           <Card className={`w-72 p-6 text-center space-y-4 relative overflow-hidden ${
-                            isActive ? 'border-primary shadow-2xl' : 'border-muted'
-                          }`} style={{
-                            background: isActive ? 
-                              `linear-gradient(135deg, ${step.color.replace('from-', '').replace(' to-', ', ')} / 0.05)` :
-                              'hsl(var(--card))'
-                          }}>
+                            isActive ? 'border-primary shadow-2xl bg-primary/5' : 'border-muted bg-card'
+                          }`}>
                             {/* Spotlight Effect for Active Step */}
                             {isActive && (
                               <motion.div
@@ -358,10 +326,9 @@ export default function SolutionsSection() {
 
                             <div className="relative z-10">
                               <motion.h4 
-                                className="text-lg font-semibold"
-                                style={{ 
-                                  color: isActive ? 'hsl(var(--foreground))' : 'hsl(var(--muted-foreground))'
-                                }}
+                                className={`text-lg font-semibold ${
+                                  isActive ? 'text-foreground' : 'text-muted-foreground'
+                                }`}
                                 animate={{
                                   scale: isActive ? 1.05 : 1
                                 }}
@@ -371,10 +338,7 @@ export default function SolutionsSection() {
                               </motion.h4>
                               
                               <motion.p 
-                                className="text-sm leading-relaxed"
-                                style={{ 
-                                  color: isActive ? 'hsl(var(--muted-foreground))' : 'hsl(var(--muted-foreground))'
-                                }}
+                                className="text-sm leading-relaxed text-muted-foreground"
                                 animate={{
                                   opacity: isActive ? 1 : 0.6
                                 }}
@@ -384,7 +348,7 @@ export default function SolutionsSection() {
                               </motion.p>
 
                               <motion.div
-                                className={`text-xs font-medium bg-gradient-to-r ${step.color} bg-clip-text text-transparent`}
+                                className="text-xs font-medium text-primary"
                                 animate={{
                                   opacity: isActive ? 1 : 0.4,
                                   scale: isActive ? 1 : 0.95
