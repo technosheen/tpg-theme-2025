@@ -1,30 +1,48 @@
-import { Eye, TrendingUp, Navigation } from "lucide-react";
+import { Eye, TrendingUp, Navigation, Sparkles, Zap, Target } from "lucide-react";
 import { Card } from "@/components/ui/card";
-import { motion } from "framer-motion";
+import { motion, useMotionValue, useTransform } from "framer-motion";
 import { useInView } from "framer-motion";
-import { useRef } from "react";
+import { useRef, useState, useEffect } from "react";
 
 export default function SolutionsSection() {
   const solutionsRef = useRef(null);
   const isInView = useInView(solutionsRef, { once: true, margin: "-100px" });
+  const [hoveredCard, setHoveredCard] = useState<number | null>(null);
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
 
   const solutions = [
     {
       icon: Eye,
+      hoverIcon: Sparkles,
       title: "See It All",
-      description: "Gain 100% visibility across your go-to-market efforts. Every lead dispositioned. Every action tracked."
+      description: "Gain 100% visibility across your go-to-market efforts. Every lead dispositioned. Every action tracked.",
+      color: "from-blue-500 to-cyan-500",
+      particles: 8
     },
     {
       icon: TrendingUp,
+      hoverIcon: Zap,
       title: "Spot the Patterns",
-      description: "Uncover the plays, behaviors, and disciplines that consistently convert or block progress."
+      description: "Uncover the plays, behaviors, and disciplines that consistently convert or block progress.",
+      color: "from-green-500 to-emerald-500",
+      particles: 6
     },
     {
       icon: Navigation,
+      hoverIcon: Target,
       title: "Steer the GTM",
-      description: "Direct people, processes, and investment where they matter most so pipeline turns into predictable revenue."
+      description: "Direct people, processes, and investment where they matter most so pipeline turns into predictable revenue.",
+      color: "from-orange-500 to-red-500",
+      particles: 10
     }
   ];
+
+  const handleMouseMove = (event: React.MouseEvent) => {
+    const rect = event.currentTarget.getBoundingClientRect();
+    mouseX.set(event.clientX - rect.left);
+    mouseY.set(event.clientY - rect.top);
+  };
 
   return (
     <section id="solutions" className="py-24 px-8 bg-card">
@@ -49,93 +67,238 @@ export default function SolutionsSection() {
 
           <motion.div 
             ref={solutionsRef}
-            className="space-y-8"
+            className="space-y-8 relative"
+            onMouseMove={handleMouseMove}
           >
+            {/* Animated Background Elements */}
+            <div className="absolute inset-0 overflow-hidden pointer-events-none">
+              {Array.from({ length: 20 }).map((_, i) => (
+                <motion.div
+                  key={i}
+                  className="absolute w-1 h-1 bg-primary/20 rounded-full"
+                  initial={{ 
+                    x: Math.random() * 1000, 
+                    y: Math.random() * 600,
+                    scale: 0 
+                  }}
+                  animate={isInView ? {
+                    y: [null, Math.random() * 600 - 50],
+                    scale: [0, 1, 0],
+                    opacity: [0, 0.6, 0]
+                  } : {}}
+                  transition={{
+                    duration: 3 + Math.random() * 2,
+                    repeat: Infinity,
+                    delay: Math.random() * 2,
+                    ease: "easeInOut"
+                  }}
+                />
+              ))}
+            </div>
+
             <motion.h3 
-              className="text-2xl font-medium text-foreground" 
+              className="text-2xl font-medium text-foreground relative z-10" 
               data-testid="text-our-solutions"
               initial={{ opacity: 0, y: 30 }}
               animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
               transition={{ duration: 0.6, ease: "easeOut" }}
             >
-              Our Solutions
+              <motion.span
+                initial={{ backgroundSize: "0% 100%" }}
+                animate={isInView ? { backgroundSize: "100% 100%" } : {}}
+                transition={{ duration: 1.2, delay: 0.5 }}
+                className="bg-gradient-to-r from-primary/20 to-primary/10 bg-no-repeat bg-left-bottom"
+                style={{ backgroundImage: `linear-gradient(120deg, hsl(25 95% 53% / 0.3) 0%, transparent 100%)` }}
+              >
+                Our Solutions
+              </motion.span>
             </motion.h3>
-            <div className="grid md:grid-cols-3 gap-8">
+            
+            <div className="grid md:grid-cols-3 gap-8 relative z-10">
               {solutions.map((solution, index) => {
                 const Icon = solution.icon;
+                const HoverIcon = solution.hoverIcon;
                 return (
                   <motion.div
                     key={index}
-                    initial={{ opacity: 0, y: 50, scale: 0.95 }}
+                    initial={{ opacity: 0, y: 80, scale: 0.8 }}
                     animate={isInView ? { 
                       opacity: 1, 
                       y: 0, 
                       scale: 1 
                     } : { 
                       opacity: 0, 
-                      y: 50, 
-                      scale: 0.95 
+                      y: 80, 
+                      scale: 0.8 
                     }}
                     transition={{ 
-                      duration: 0.6, 
+                      duration: 0.8, 
                       delay: index * 0.2, 
-                      ease: "easeOut" 
+                      ease: [0.22, 1, 0.36, 1]
                     }}
                     whileHover={{ 
-                      y: -5, 
-                      scale: 1.02,
-                      transition: { duration: 0.2 } 
+                      y: -10, 
+                      scale: 1.05,
+                      rotateY: 5,
+                      transition: { duration: 0.3, ease: "easeOut" } 
                     }}
-                    className="group"
+                    onHoverStart={() => setHoveredCard(index)}
+                    onHoverEnd={() => setHoveredCard(null)}
+                    className="group cursor-pointer perspective-1000"
                   >
-                    <Card className="p-8 text-center space-y-6 hover-elevate h-full" data-testid={`card-solution-${index}`}>
-                      <div className="flex justify-center">
+                    <Card className="p-8 text-center space-y-6 h-full relative overflow-hidden border-0 bg-gradient-to-br from-background to-background/50 backdrop-blur-sm" data-testid={`card-solution-${index}`}>
+                      {/* Floating Particles */}
+                      {hoveredCard === index && Array.from({ length: solution.particles }).map((_, i) => (
+                        <motion.div
+                          key={i}
+                          className={`absolute w-1 h-1 bg-gradient-to-r ${solution.color} rounded-full`}
+                          initial={{ 
+                            x: Math.random() * 300, 
+                            y: Math.random() * 400,
+                            scale: 0,
+                            opacity: 0
+                          }}
+                          animate={{
+                            y: [null, Math.random() * 400 - 50],
+                            x: [null, Math.random() * 300 - 50],
+                            scale: [0, 1, 0],
+                            opacity: [0, 1, 0]
+                          }}
+                          transition={{
+                            duration: 2 + Math.random(),
+                            repeat: Infinity,
+                            delay: Math.random() * 0.5,
+                            ease: "easeInOut"
+                          }}
+                        />
+                      ))}
+
+                      {/* Dynamic Background Gradient */}
+                      <motion.div
+                        className={`absolute inset-0 bg-gradient-to-br ${solution.color} opacity-0 group-hover:opacity-5`}
+                        transition={{ duration: 0.5 }}
+                      />
+
+                      {/* Animated Border */}
+                      <motion.div
+                        className={`absolute inset-0 bg-gradient-to-r ${solution.color} opacity-0 group-hover:opacity-30`}
+                        style={{
+                          mask: "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
+                          maskComposite: "xor",
+                          WebkitMask: "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
+                          WebkitMaskComposite: "xor",
+                          padding: "2px"
+                        }}
+                        transition={{ duration: 0.3 }}
+                      />
+
+                      <div className="flex justify-center relative z-10">
                         <motion.div 
-                          className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center relative overflow-hidden"
-                          whileHover={{ scale: 1.1 }}
-                          transition={{ duration: 0.2 }}
+                          className="w-16 h-16 rounded-2xl flex items-center justify-center relative overflow-hidden"
+                          style={{
+                            background: `linear-gradient(135deg, hsl(25 95% 53% / 0.1), hsl(25 95% 53% / 0.05))`
+                          }}
+                          whileHover={{ 
+                            scale: 1.2,
+                            rotate: 10,
+                            transition: { duration: 0.3 }
+                          }}
+                          animate={{
+                            boxShadow: hoveredCard === index 
+                              ? "0 0 30px hsl(25 95% 53% / 0.3)" 
+                              : "0 0 0px hsl(25 95% 53% / 0)"
+                          }}
+                          transition={{ duration: 0.3 }}
                         >
-                          <motion.div
-                            className="absolute inset-0 bg-gradient-to-r from-primary/20 to-primary/30 opacity-0 group-hover:opacity-100"
-                            transition={{ duration: 0.3 }}
-                          />
-                          <motion.div
-                            initial={{ rotate: 0 }}
-                            animate={{ rotate: isInView ? 360 : 0 }}
-                            transition={{ 
-                              duration: 0.8, 
-                              delay: index * 0.2 + 0.3,
-                              ease: "easeInOut"
-                            }}
-                          >
-                            <Icon className="w-6 h-6 text-primary relative z-10" />
+                          {/* Icon Morphing Animation */}
+                          <motion.div className="relative">
+                            <motion.div
+                              initial={{ scale: 1, opacity: 1 }}
+                              animate={{ 
+                                scale: hoveredCard === index ? 0 : 1,
+                                opacity: hoveredCard === index ? 0 : 1,
+                                rotate: hoveredCard === index ? 180 : 0
+                              }}
+                              transition={{ duration: 0.2 }}
+                              className="absolute inset-0 flex items-center justify-center"
+                            >
+                              <Icon className="w-8 h-8 text-primary" />
+                            </motion.div>
+                            <motion.div
+                              initial={{ scale: 0, opacity: 0 }}
+                              animate={{ 
+                                scale: hoveredCard === index ? 1 : 0,
+                                opacity: hoveredCard === index ? 1 : 0,
+                                rotate: hoveredCard === index ? 0 : -180
+                              }}
+                              transition={{ duration: 0.2, delay: 0.1 }}
+                              className="flex items-center justify-center"
+                            >
+                              <HoverIcon className={`w-8 h-8 bg-gradient-to-r ${solution.color} bg-clip-text text-transparent`} />
+                            </motion.div>
                           </motion.div>
                         </motion.div>
                       </div>
-                      <div className="space-y-3">
+
+                      <div className="space-y-4 relative z-10">
                         <motion.h4 
-                          className="text-xl font-medium text-foreground"
-                          initial={{ opacity: 0 }}
-                          animate={isInView ? { opacity: 1 } : { opacity: 0 }}
+                          className="text-xl font-semibold text-foreground"
+                          initial={{ opacity: 0, y: 20 }}
+                          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
                           transition={{ 
-                            duration: 0.4, 
+                            duration: 0.5, 
                             delay: index * 0.2 + 0.4 
                           }}
+                          whileHover={{ 
+                            scale: 1.05,
+                            transition: { duration: 0.2 }
+                          }}
                         >
-                          {solution.title}
+                          <motion.span
+                            animate={{
+                              backgroundSize: hoveredCard === index ? "100% 100%" : "0% 100%"
+                            }}
+                            transition={{ duration: 0.3 }}
+                            className={`bg-gradient-to-r ${solution.color} bg-clip-text text-transparent bg-no-repeat bg-left-bottom`}
+                            style={{ 
+                              backgroundImage: hoveredCard === index 
+                                ? `linear-gradient(120deg, transparent 0%, transparent 100%)`
+                                : undefined
+                            }}
+                          >
+                            {solution.title}
+                          </motion.span>
                         </motion.h4>
+                        
                         <motion.p 
                           className="text-muted-foreground leading-relaxed"
-                          initial={{ opacity: 0 }}
-                          animate={isInView ? { opacity: 1 } : { opacity: 0 }}
+                          initial={{ opacity: 0, y: 20 }}
+                          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
                           transition={{ 
-                            duration: 0.4, 
+                            duration: 0.5, 
                             delay: index * 0.2 + 0.6 
                           }}
                         >
                           {solution.description}
                         </motion.p>
                       </div>
+
+                      {/* Pulse Effect on Hover */}
+                      {hoveredCard === index && (
+                        <motion.div
+                          className={`absolute inset-0 bg-gradient-to-r ${solution.color} rounded-lg opacity-20`}
+                          initial={{ scale: 1, opacity: 0.2 }}
+                          animate={{ 
+                            scale: [1, 1.05, 1],
+                            opacity: [0.2, 0.1, 0.2]
+                          }}
+                          transition={{
+                            duration: 2,
+                            repeat: Infinity,
+                            ease: "easeInOut"
+                          }}
+                        />
+                      )}
                     </Card>
                   </motion.div>
                 );
