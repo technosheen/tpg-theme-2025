@@ -152,21 +152,22 @@ export default function ResultsSection() {
               })}
             </div>
             
-            {/* Enhanced Dashboard Preview */}
-            <motion.div 
-              className="relative"
-              initial={{ opacity: 0, x: 50 }}
-              animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: 50 }}
-              transition={{ duration: 0.8, delay: 0.4 }}
-            >
-              
-
-              
-
-              
-
-              
-            </motion.div>
+            {/* Clean minimalist space */}
+            <div className="flex items-center justify-center h-96">
+              <motion.div
+                className="text-center space-y-4"
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={isInView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.8 }}
+                transition={{ duration: 0.8, delay: 0.4 }}
+              >
+                <div className="w-16 h-16 mx-auto rounded-full bg-gradient-to-br from-primary/20 to-primary/10 flex items-center justify-center">
+                  <BarChart3 className="w-8 h-8 text-primary" />
+                </div>
+                <p className="text-muted-foreground text-sm">
+                  Interactive dashboard experiences are best demonstrated live
+                </p>
+              </motion.div>
+            </div>
           </div>
         </div>
       </div>

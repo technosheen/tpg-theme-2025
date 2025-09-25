@@ -81,16 +81,41 @@ export default function ProofBar() {
             <p className="text-sm text-muted-foreground font-medium" data-testid="text-trusted-by">
               Trusted by over 125 companies
             </p>
-            <div className="flex flex-wrap justify-center items-center gap-8 opacity-60">
-              {clientLogos.map((logo, index) => (
-                <div 
-                  key={index}
-                  className="text-sm text-muted-foreground font-medium px-3"
-                  data-testid={`text-client-logo-${index}`}
-                >
-                  {logo}
-                </div>
-              ))}
+            <div className="relative h-32 overflow-hidden">
+              <motion.div
+                className="flex flex-col items-center justify-center space-y-4"
+                animate={{ y: [0, -50, -100, -150, -200, -250, -300, -350] }}
+                transition={{
+                  duration: 20,
+                  ease: "linear",
+                  repeat: Infinity
+                }}
+              >
+                {/* First set of logos */}
+                {clientLogos.map((logo, index) => (
+                  <div 
+                    key={`first-${index}`}
+                    className="text-sm text-muted-foreground font-medium px-3 whitespace-nowrap opacity-60"
+                    data-testid={`text-client-logo-${index}`}
+                  >
+                    {logo}
+                  </div>
+                ))}
+                {/* Duplicate set for seamless scrolling */}
+                {clientLogos.map((logo, index) => (
+                  <div 
+                    key={`second-${index}`}
+                    className="text-sm text-muted-foreground font-medium px-3 whitespace-nowrap opacity-60"
+                    data-testid={`text-client-logo-duplicate-${index}`}
+                  >
+                    {logo}
+                  </div>
+                ))}
+              </motion.div>
+              
+              {/* Gradient fade effects */}
+              <div className="absolute top-0 left-0 right-0 h-8 bg-gradient-to-b from-background to-transparent pointer-events-none" />
+              <div className="absolute bottom-0 left-0 right-0 h-8 bg-gradient-to-t from-background to-transparent pointer-events-none" />
             </div>
           </div>
           
