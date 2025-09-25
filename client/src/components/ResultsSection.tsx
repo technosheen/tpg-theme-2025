@@ -173,29 +173,7 @@ export default function ResultsSection() {
                 </motion.div>
               </div>
 
-              {/* Terminal-style data streams */}
-              <div className="absolute -left-4 top-1/2 -translate-y-1/2 z-10">
-                <motion.div
-                  className="bg-background/90 backdrop-blur-sm border rounded-lg p-4 shadow-lg min-w-[120px]"
-                  animate={{ opacity: [0.5, 1, 0.5] }}
-                  transition={{ duration: 2, repeat: Infinity }}
-                >
-                  <div className="space-y-2 text-xs font-mono">
-                    <div className="flex justify-between">
-                      <span className="text-muted-foreground">Deals:</span>
-                      <span className="text-green-400">{liveMetrics.deals}</span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="text-muted-foreground">Conv:</span>
-                      <span className="text-blue-400">{liveMetrics.conversion}%</span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="text-muted-foreground">Rev:</span>
-                      <span className="text-primary">${(liveMetrics.revenue / 1000000).toFixed(1)}M</span>
-                    </div>
-                  </div>
-                </motion.div>
-              </div>
+              
 
               
 
