@@ -159,19 +159,7 @@ export default function ResultsSection() {
               animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: 50 }}
               transition={{ duration: 0.8, delay: 0.4 }}
             >
-              {/* Floating metrics overlay */}
-              <div className="absolute -top-4 -right-4 z-10">
-                <motion.div
-                  className="bg-background/90 backdrop-blur-sm border rounded-lg p-3 shadow-lg"
-                  animate={{ y: [0, -10, 0] }}
-                  transition={{ duration: 3, repeat: Infinity }}
-                >
-                  <div className="flex items-center gap-2 text-sm">
-                    <Activity className="w-4 h-4 text-green-500" />
-                    <span className="font-mono text-foreground">Live Data</span>
-                  </div>
-                </motion.div>
-              </div>
+              
 
               
 
