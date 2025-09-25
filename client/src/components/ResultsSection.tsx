@@ -199,9 +199,6 @@ export default function ResultsSection() {
 
               {/* Main dashboard card */}
               <Card className="p-8 relative overflow-hidden group">
-                {/* Animated border effect */}
-                <div className="absolute inset-0 bg-gradient-to-r from-primary/20 via-transparent to-primary/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                
                 <motion.img 
                   src={dashboardImage}
                   alt="Bloomberg Terminal-style dashboard showing GTM analytics and insights"
