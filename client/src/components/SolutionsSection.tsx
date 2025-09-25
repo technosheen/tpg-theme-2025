@@ -8,8 +8,54 @@ export default function SolutionsSection() {
   const solutionsRef = useRef(null);
   const isInView = useInView(solutionsRef, { once: true, margin: "-100px" });
   const [hoveredCard, setHoveredCard] = useState<number | null>(null);
+  const [activeStep, setActiveStep] = useState(0);
+  const [showDataFlow, setShowDataFlow] = useState(false);
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
+
+  // Auto-cycle through steps with creative animations
+  useEffect(() => {
+    if (!isInView) return;
+    
+    const sequence = async () => {
+      // Initial delay
+      await new Promise(resolve => setTimeout(resolve, 1000));
+      
+      // Step 1: Data Collection
+      setActiveStep(1);
+      await new Promise(resolve => setTimeout(resolve, 2500));
+      
+      // Show data flowing to step 2
+      setShowDataFlow(true);
+      await new Promise(resolve => setTimeout(resolve, 800));
+      
+      // Step 2: Pattern Recognition
+      setActiveStep(2);
+      setShowDataFlow(false);
+      await new Promise(resolve => setTimeout(resolve, 2500));
+      
+      // Show insights flowing to step 3
+      setShowDataFlow(true);
+      await new Promise(resolve => setTimeout(resolve, 800));
+      
+      // Step 3: GTM Steering
+      setActiveStep(3);
+      setShowDataFlow(false);
+      await new Promise(resolve => setTimeout(resolve, 2500));
+      
+      // Reset and loop
+      setActiveStep(0);
+      await new Promise(resolve => setTimeout(resolve, 1500));
+    };
+    
+    const runSequence = () => {
+      sequence().then(() => {
+        runSequence(); // Loop
+      });
+    };
+    
+    runSequence();
+  }, [isInView]);
 
   const processSteps = [
     {
@@ -130,324 +176,279 @@ export default function SolutionsSection() {
               A systematic approach to transforming your go-to-market engine into a predictable revenue machine
             </motion.p>
             
-            {/* Process Flow Layout */}
-            <div className="relative z-10">
-              {/* Desktop Process Flow */}
-              <div className="hidden md:flex items-center justify-center space-x-8 lg:space-x-16">
-                {processSteps.map((step, index) => {
-                  const Icon = step.icon;
-                  const HoverIcon = step.hoverIcon;
-                  const isLastStep = index === processSteps.length - 1;
-                  
-                  return (
-                    <div key={index} className="flex items-center">
-                      {/* Process Step Card */}
-                      <motion.div
-                        initial={{ opacity: 0, y: 80, scale: 0.8 }}
-                        animate={isInView ? { 
-                          opacity: 1, 
-                          y: 0, 
-                          scale: 1 
-                        } : { 
-                          opacity: 0, 
-                          y: 80, 
-                          scale: 0.8 
-                        }}
-                        transition={{ 
-                          duration: 0.8, 
-                          delay: index * 0.3, 
-                          ease: [0.22, 1, 0.36, 1]
-                        }}
-                        whileHover={{ 
-                          y: -10, 
-                          scale: 1.05,
-                          transition: { duration: 0.3, ease: "easeOut" } 
-                        }}
-                        onHoverStart={() => setHoveredCard(index)}
-                        onHoverEnd={() => setHoveredCard(null)}
-                        className="group cursor-pointer relative"
-                      >
-                        <Card className="w-80 p-8 text-center space-y-6 relative overflow-hidden border-0 bg-gradient-to-br from-background to-background/50 backdrop-blur-sm" data-testid={`card-solution-${index}`}>
-                          {/* Step Number Badge */}
-                          <motion.div 
-                            className="absolute -top-4 -left-4 w-12 h-12 rounded-full flex items-center justify-center text-white font-bold text-lg z-10"
-                            style={{ background: `linear-gradient(135deg, hsl(25 95% 53%), hsl(25 95% 43%))` }}
-                            initial={{ scale: 0, rotate: -180 }}
-                            animate={isInView ? { 
-                              scale: 1, 
-                              rotate: 0 
-                            } : { 
-                              scale: 0, 
-                              rotate: -180 
+            {/* Creative Animated Process Flow */}
+            <div className="relative z-10 min-h-[600px] flex items-center justify-center">
+              {/* Process Flow Container */}
+              <div className="relative w-full max-w-5xl">
+                {/* Timeline Base */}
+                <motion.div 
+                  className="absolute top-1/2 left-0 right-0 h-1 bg-gradient-to-r from-muted to-muted/50 rounded-full transform -translate-y-1/2"
+                  initial={{ scaleX: 0 }}
+                  animate={isInView ? { scaleX: 1 } : { scaleX: 0 }}
+                  transition={{ duration: 1, delay: 0.5 }}
+                />
+
+                {/* Progress Indicator */}
+                <motion.div 
+                  className="absolute top-1/2 left-0 h-1 bg-gradient-to-r from-primary to-primary/80 rounded-full transform -translate-y-1/2 z-10"
+                  initial={{ scaleX: 0 }}
+                  animate={isInView ? { 
+                    scaleX: activeStep === 0 ? 0 : 
+                           activeStep === 1 ? 0.33 : 
+                           activeStep === 2 ? 0.66 : 1 
+                  } : { scaleX: 0 }}
+                  transition={{ duration: 0.8, ease: "easeInOut" }}
+                />
+
+                {/* Process Steps */}
+                <div className="flex justify-between items-center relative z-20">
+                  {processSteps.map((step, index) => {
+                    const stepNumber = index + 1;
+                    const Icon = step.icon;
+                    const HoverIcon = step.hoverIcon;
+                    const isActive = activeStep === stepNumber;
+                    const isCompleted = activeStep > stepNumber;
+                    const isUpcoming = activeStep < stepNumber;
+
+                    return (
+                      <div key={index} className="flex flex-col items-center relative">
+                        {/* Step Node */}
+                        <motion.div
+                          className="relative mb-8"
+                          initial={{ scale: 0.8, opacity: 0 }}
+                          animate={isInView ? { 
+                            scale: isActive ? 1.2 : 1, 
+                            opacity: 1 
+                          } : { scale: 0.8, opacity: 0 }}
+                          transition={{ 
+                            duration: 0.6, 
+                            delay: index * 0.2,
+                            type: "spring",
+                            stiffness: 200
+                          }}
+                        >
+                          {/* Pulsing Ring for Active Step */}
+                          {isActive && (
+                            <motion.div
+                              className="absolute inset-0 rounded-full"
+                              style={{ 
+                                background: `linear-gradient(135deg, ${step.color.replace('from-', '').replace(' to-', ', ')})`,
+                                filter: 'blur(8px)'
+                              }}
+                              animate={{
+                                scale: [1, 1.3, 1],
+                                opacity: [0.3, 0.7, 0.3]
+                              }}
+                              transition={{
+                                duration: 2,
+                                repeat: Infinity,
+                                ease: "easeInOut"
+                              }}
+                            />
+                          )}
+
+                          {/* Step Circle */}
+                          <motion.div
+                            className="w-24 h-24 rounded-full flex items-center justify-center relative z-10 border-4"
+                            style={{
+                              background: isActive ? 
+                                `linear-gradient(135deg, ${step.color.replace('from-', '').replace(' to-', ', ')})` :
+                                isCompleted ? 
+                                `linear-gradient(135deg, hsl(25 95% 53%), hsl(25 95% 43%))` :
+                                'hsl(var(--muted))',
+                              borderColor: isActive ? 'white' : isCompleted ? 'hsl(25 95% 53%)' : 'hsl(var(--border))'
                             }}
-                            transition={{ 
-                              duration: 0.6, 
-                              delay: index * 0.3 + 0.2,
-                              ease: "easeOut"
+                            animate={{
+                              boxShadow: isActive ? 
+                                '0 0 40px hsl(25 95% 53% / 0.5)' : 
+                                '0 0 0px hsl(25 95% 53% / 0)'
                             }}
-                            whileHover={{ 
-                              scale: 1.1,
-                              boxShadow: "0 0 20px hsl(25 95% 53% / 0.5)"
-                            }}
+                            transition={{ duration: 0.4 }}
                           >
-                            {step.step}
+                            {/* Step Number Badge */}
+                            <motion.div 
+                              className="absolute -top-2 -right-2 w-8 h-8 rounded-full flex items-center justify-center text-white font-bold text-sm z-20"
+                              style={{ 
+                                background: `linear-gradient(135deg, hsl(25 95% 53%), hsl(25 95% 43%))`,
+                                boxShadow: isActive ? '0 0 20px hsl(25 95% 53% / 0.6)' : 'none'
+                              }}
+                              animate={{
+                                scale: isActive ? 1.1 : 1,
+                                rotate: isActive ? 360 : 0
+                              }}
+                              transition={{ duration: 0.6 }}
+                            >
+                              {step.step}
+                            </motion.div>
+
+                            {/* Icon */}
+                            <motion.div
+                              animate={{
+                                scale: isActive ? 1.1 : 1,
+                                rotate: isActive ? [0, 10, -10, 0] : 0
+                              }}
+                              transition={{ 
+                                scale: { duration: 0.3 },
+                                rotate: { duration: 1, repeat: isActive ? Infinity : 0 }
+                              }}
+                            >
+                              <Icon 
+                                className="w-10 h-10"
+                                style={{ 
+                                  color: isActive || isCompleted ? 'white' : 'hsl(var(--muted-foreground))'
+                                }}
+                              />
+                            </motion.div>
                           </motion.div>
 
-                          {/* Floating Particles */}
-                          {hoveredCard === index && Array.from({ length: step.particles }).map((_, i) => (
+                          {/* Floating Particles for Active Step */}
+                          {isActive && Array.from({ length: 12 }).map((_, i) => (
                             <motion.div
                               key={i}
-                              className={`absolute w-1 h-1 bg-gradient-to-r ${step.color} rounded-full`}
+                              className={`absolute w-2 h-2 bg-gradient-to-r ${step.color} rounded-full`}
                               initial={{ 
-                                x: Math.random() * 320, 
-                                y: Math.random() * 400,
+                                x: 0, 
+                                y: 0,
                                 scale: 0,
                                 opacity: 0
                               }}
                               animate={{
-                                y: [null, Math.random() * 400 - 50],
-                                x: [null, Math.random() * 320 - 50],
+                                x: Math.cos(i * 30 * Math.PI / 180) * (60 + Math.random() * 40),
+                                y: Math.sin(i * 30 * Math.PI / 180) * (60 + Math.random() * 40),
                                 scale: [0, 1, 0],
                                 opacity: [0, 1, 0]
                               }}
                               transition={{
                                 duration: 2 + Math.random(),
                                 repeat: Infinity,
-                                delay: Math.random() * 0.5,
+                                delay: Math.random() * 2,
                                 ease: "easeInOut"
                               }}
                             />
                           ))}
+                        </motion.div>
 
-                          {/* Dynamic Background */}
-                          <motion.div
-                            className={`absolute inset-0 bg-gradient-to-br ${step.color} opacity-0 group-hover:opacity-5`}
-                            transition={{ duration: 0.5 }}
-                          />
+                        {/* Step Card */}
+                        <motion.div
+                          initial={{ opacity: 0, y: 30, scale: 0.9 }}
+                          animate={{
+                            opacity: isActive ? 1 : 0.4,
+                            y: isActive ? 0 : 30,
+                            scale: isActive ? 1 : 0.9
+                          }}
+                          transition={{ duration: 0.6, ease: "easeOut" }}
+                          className="relative"
+                        >
+                          <Card className={`w-72 p-6 text-center space-y-4 relative overflow-hidden ${
+                            isActive ? 'border-primary shadow-2xl' : 'border-muted'
+                          }`} style={{
+                            background: isActive ? 
+                              `linear-gradient(135deg, ${step.color.replace('from-', '').replace(' to-', ', ')} / 0.05)` :
+                              'hsl(var(--card))'
+                          }}>
+                            {/* Spotlight Effect for Active Step */}
+                            {isActive && (
+                              <motion.div
+                                className="absolute inset-0 bg-gradient-to-br from-primary/10 to-transparent"
+                                initial={{ opacity: 0 }}
+                                animate={{ opacity: 1 }}
+                                transition={{ duration: 0.5 }}
+                              />
+                            )}
 
-                          {/* Icon Container */}
-                          <div className="flex justify-center relative z-10">
-                            <motion.div 
-                              className="w-20 h-20 rounded-2xl flex items-center justify-center relative overflow-hidden"
-                              style={{
-                                background: `linear-gradient(135deg, hsl(25 95% 53% / 0.1), hsl(25 95% 53% / 0.05))`
-                              }}
-                              whileHover={{ 
-                                scale: 1.1,
-                                rotate: 5,
-                                transition: { duration: 0.3 }
-                              }}
-                              animate={{
-                                boxShadow: hoveredCard === index 
-                                  ? "0 0 30px hsl(25 95% 53% / 0.3)" 
-                                  : "0 0 0px hsl(25 95% 53% / 0)"
-                              }}
-                              transition={{ duration: 0.3 }}
-                            >
-                              {/* Icon Morphing */}
-                              <motion.div className="relative">
-                                <motion.div
-                                  initial={{ scale: 1, opacity: 1 }}
-                                  animate={{ 
-                                    scale: hoveredCard === index ? 0 : 1,
-                                    opacity: hoveredCard === index ? 0 : 1,
-                                    rotate: hoveredCard === index ? 180 : 0
-                                  }}
-                                  transition={{ duration: 0.2 }}
-                                  className="absolute inset-0 flex items-center justify-center"
-                                >
-                                  <Icon className="w-10 h-10 text-primary" />
-                                </motion.div>
-                                <motion.div
-                                  initial={{ scale: 0, opacity: 0 }}
-                                  animate={{ 
-                                    scale: hoveredCard === index ? 1 : 0,
-                                    opacity: hoveredCard === index ? 1 : 0,
-                                    rotate: hoveredCard === index ? 0 : -180
-                                  }}
-                                  transition={{ duration: 0.2, delay: 0.1 }}
-                                  className="flex items-center justify-center"
-                                >
-                                  <HoverIcon className={`w-10 h-10 bg-gradient-to-r ${step.color} bg-clip-text text-transparent`} />
-                                </motion.div>
+                            <div className="relative z-10">
+                              <motion.h4 
+                                className="text-lg font-semibold"
+                                style={{ 
+                                  color: isActive ? 'hsl(var(--foreground))' : 'hsl(var(--muted-foreground))'
+                                }}
+                                animate={{
+                                  scale: isActive ? 1.05 : 1
+                                }}
+                                transition={{ duration: 0.3 }}
+                              >
+                                {step.title}
+                              </motion.h4>
+                              
+                              <motion.p 
+                                className="text-sm leading-relaxed"
+                                style={{ 
+                                  color: isActive ? 'hsl(var(--muted-foreground))' : 'hsl(var(--muted-foreground))'
+                                }}
+                                animate={{
+                                  opacity: isActive ? 1 : 0.6
+                                }}
+                                transition={{ duration: 0.3 }}
+                              >
+                                {step.description}
+                              </motion.p>
+
+                              <motion.div
+                                className={`text-xs font-medium bg-gradient-to-r ${step.color} bg-clip-text text-transparent`}
+                                animate={{
+                                  opacity: isActive ? 1 : 0.4,
+                                  scale: isActive ? 1 : 0.95
+                                }}
+                                transition={{ duration: 0.3 }}
+                              >
+                                {step.detail}
                               </motion.div>
-                            </motion.div>
-                          </div>
+                            </div>
+                          </Card>
+                        </motion.div>
 
-                          {/* Content */}
-                          <div className="space-y-4 relative z-10">
-                            <motion.h4 
-                              className="text-xl font-semibold text-foreground"
-                              initial={{ opacity: 0, y: 20 }}
-                              animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-                              transition={{ 
-                                duration: 0.5, 
-                                delay: index * 0.3 + 0.4 
-                              }}
-                            >
-                              {step.title}
-                            </motion.h4>
-                            
-                            <motion.p 
-                              className="text-muted-foreground leading-relaxed text-sm"
-                              initial={{ opacity: 0, y: 20 }}
-                              animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-                              transition={{ 
-                                duration: 0.5, 
-                                delay: index * 0.3 + 0.6 
-                              }}
-                            >
-                              {step.description}
-                            </motion.p>
-
-                            <motion.div
-                              className={`text-xs font-medium bg-gradient-to-r ${step.color} bg-clip-text text-transparent`}
-                              initial={{ opacity: 0 }}
-                              animate={isInView ? { opacity: 1 } : { opacity: 0 }}
-                              transition={{ 
-                                duration: 0.4, 
-                                delay: index * 0.3 + 0.8 
-                              }}
-                            >
-                              {step.detail}
-                            </motion.div>
-                          </div>
-                        </Card>
-                      </motion.div>
-
-                      {/* Connecting Arrow (not for last step) */}
-                      {!isLastStep && (
-                        <motion.div 
-                          className="flex items-center mx-4 lg:mx-8"
-                          initial={{ opacity: 0, scale: 0.5 }}
-                          animate={isInView ? { 
-                            opacity: 1, 
-                            scale: 1 
-                          } : { 
-                            opacity: 0, 
-                            scale: 0.5 
-                          }}
-                          transition={{ 
-                            duration: 0.6, 
-                            delay: index * 0.3 + 0.5,
-                            ease: "easeOut"
-                          }}
-                        >
+                        {/* Data Flow Animation */}
+                        {showDataFlow && index < processSteps.length - 1 && activeStep === stepNumber && (
                           <motion.div
-                            animate={{
-                              x: [0, 5, 0],
-                            }}
-                            transition={{
-                              duration: 2,
-                              repeat: Infinity,
-                              ease: "easeInOut"
-                            }}
+                            className="absolute top-12 left-full w-32 h-1 overflow-hidden"
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            transition={{ duration: 0.2 }}
                           >
-                            <ArrowRight 
-                              className="w-8 h-8 text-primary" 
-                              style={{ color: 'hsl(25 95% 53%)' }}
-                            />
+                            {Array.from({ length: 8 }).map((_, i) => (
+                              <motion.div
+                                key={i}
+                                className="absolute w-2 h-2 bg-primary rounded-full"
+                                initial={{ x: -10, scale: 0 }}
+                                animate={{ 
+                                  x: 140,
+                                  scale: [0, 1, 0]
+                                }}
+                                transition={{
+                                  duration: 0.8,
+                                  delay: i * 0.1,
+                                  ease: "easeInOut"
+                                }}
+                              />
+                            ))}
                           </motion.div>
-                        </motion.div>
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
 
-              {/* Mobile Process Flow (Vertical) */}
-              <div className="md:hidden space-y-8">
-                {processSteps.map((step, index) => {
-                  const Icon = step.icon;
-                  const HoverIcon = step.hoverIcon;
-                  const isLastStep = index === processSteps.length - 1;
-                  
-                  return (
-                    <div key={index} className="relative">
-                      {/* Process Step Card */}
-                      <motion.div
-                        initial={{ opacity: 0, y: 50, scale: 0.9 }}
-                        animate={isInView ? { 
-                          opacity: 1, 
-                          y: 0, 
-                          scale: 1 
-                        } : { 
-                          opacity: 0, 
-                          y: 50, 
-                          scale: 0.9 
-                        }}
-                        transition={{ 
-                          duration: 0.8, 
-                          delay: index * 0.2, 
-                          ease: [0.22, 1, 0.36, 1]
-                        }}
-                        onHoverStart={() => setHoveredCard(index)}
-                        onHoverEnd={() => setHoveredCard(null)}
-                        className="group cursor-pointer relative"
-                      >
-                        <Card className="p-6 text-center space-y-4 relative overflow-hidden border-0 bg-gradient-to-br from-background to-background/50 backdrop-blur-sm" data-testid={`card-solution-mobile-${index}`}>
-                          {/* Step Number Badge */}
-                          <motion.div 
-                            className="absolute -top-3 -left-3 w-10 h-10 rounded-full flex items-center justify-center text-white font-bold text-sm z-10"
-                            style={{ background: `linear-gradient(135deg, hsl(25 95% 53%), hsl(25 95% 43%))` }}
-                            initial={{ scale: 0 }}
-                            animate={isInView ? { scale: 1 } : { scale: 0 }}
-                            transition={{ 
-                              duration: 0.5, 
-                              delay: index * 0.2 + 0.2 
-                            }}
-                          >
-                            {step.step}
-                          </motion.div>
-
-                          <div className="flex justify-center">
-                            <motion.div 
-                              className="w-16 h-16 rounded-xl flex items-center justify-center"
-                              style={{
-                                background: `linear-gradient(135deg, hsl(25 95% 53% / 0.1), hsl(25 95% 53% / 0.05))`
-                              }}
-                            >
-                              <Icon className="w-8 h-8 text-primary" />
-                            </motion.div>
-                          </div>
-
-                          <div className="space-y-3">
-                            <h4 className="text-lg font-semibold text-foreground">
-                              {step.title}
-                            </h4>
-                            <p className="text-muted-foreground text-sm leading-relaxed">
-                              {step.description}
-                            </p>
-                          </div>
-                        </Card>
-                      </motion.div>
-
-                      {/* Connecting Line (not for last step) */}
-                      {!isLastStep && (
-                        <motion.div 
-                          className="flex justify-center py-4"
-                          initial={{ opacity: 0, scaleY: 0 }}
-                          animate={isInView ? { 
-                            opacity: 1, 
-                            scaleY: 1 
-                          } : { 
-                            opacity: 0, 
-                            scaleY: 0 
-                          }}
-                          transition={{ 
-                            duration: 0.5, 
-                            delay: index * 0.2 + 0.3 
-                          }}
-                        >
-                          <ChevronRight 
-                            className="w-6 h-6 text-primary rotate-90" 
-                            style={{ color: 'hsl(25 95% 53%)' }}
-                          />
-                        </motion.div>
-                      )}
-                    </div>
-                  );
-                })}
+                {/* Current Step Status */}
+                <motion.div
+                  className="absolute bottom-0 left-1/2 transform -translate-x-1/2 text-center"
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: 1 }}
+                >
+                  <motion.div 
+                    className="text-sm text-muted-foreground mb-2"
+                    key={activeStep}
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -10 }}
+                    transition={{ duration: 0.3 }}
+                  >
+                    {activeStep === 0 && "Watch our process unfold..."}
+                    {activeStep === 1 && "🔍 Capturing every data point across your GTM"}
+                    {activeStep === 2 && "🧠 AI analyzing patterns and identifying opportunities"}
+                    {activeStep === 3 && "🎯 Optimizing and steering your revenue engine"}
+                  </motion.div>
+                </motion.div>
               </div>
             </div>
           </motion.div>
