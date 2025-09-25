@@ -199,14 +199,6 @@ export default function ResultsSection() {
 
               {/* Main dashboard card */}
               <Card className="p-8 relative overflow-hidden group">
-                <motion.img 
-                  src={dashboardImage}
-                  alt="Bloomberg Terminal-style dashboard showing GTM analytics and insights"
-                  className="w-full h-auto rounded transition-transform duration-500 group-hover:scale-105"
-                  data-testid="img-results-dashboard"
-                  whileHover={{ scale: 1.02 }}
-                />
-                
                 {/* Scanning line effect */}
                 <motion.div
                   className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-primary to-transparent"
