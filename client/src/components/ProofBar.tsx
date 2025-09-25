@@ -10,6 +10,14 @@ export default function ProofBar() {
     "Westcon", "Invictus Capital", "Taleo Capital", "Falfurrias Capital Partners"
   ];
 
+  // Create enough logos to ensure complete rows for all responsive breakpoints
+  // LCM of 2,3,4,5,6 = 60, so we need 60 logos total for perfect rows
+  const extendedLogos = [];
+  while (extendedLogos.length < 60) {
+    extendedLogos.push(...clientLogos);
+  }
+  const completeLogos = extendedLogos.slice(0, 60); // Exactly 60 logos
+
   const metricsRef = useRef(null);
   const isInView = useInView(metricsRef, { once: true });
 
@@ -84,20 +92,20 @@ export default function ProofBar() {
             <div className="relative h-40 overflow-hidden">
               <motion.div
                 className="space-y-4"
-                animate={{ y: [0, -320] }}
+                animate={{ y: [0, -1200] }}
                 transition={{
-                  duration: 20,
+                  duration: 25,
                   ease: "linear",
                   repeat: Infinity
                 }}
               >
                 {/* Create multiple complete sets to ensure seamless looping */}
-                {Array.from({ length: 5 }, (_, setIndex) => (
+                {Array.from({ length: 3 }, (_, setIndex) => (
                   <div 
                     key={`set-${setIndex}`}
                     className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3"
                   >
-                    {clientLogos.map((logo, logoIndex) => (
+                    {completeLogos.map((logo, logoIndex) => (
                       <div 
                         key={`set-${setIndex}-logo-${logoIndex}`}
                         className="bg-muted/30 border border-border rounded-lg p-3 flex items-center justify-center min-h-[60px] hover-elevate transition-all duration-300 opacity-60 hover:opacity-100"
