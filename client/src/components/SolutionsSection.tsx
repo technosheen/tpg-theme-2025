@@ -110,22 +110,7 @@ export default function SolutionsSection() {
     <section id="solutions" className="py-24 px-8 bg-card">
       <div className="max-w-6xl mx-auto">
         <div className="text-center space-y-16">
-          <div className="space-y-6">
-            <h2 className="text-4xl font-medium text-foreground" data-testid="text-solutions-headline">
-              Get to Know TPG
-            </h2>
-            <div className="space-y-4">
-              <h3 className="text-xl font-medium text-foreground" data-testid="text-solutions-subheading">
-                The headaches we eliminate
-              </h3>
-              <p className="text-lg text-muted-foreground max-w-3xl mx-auto leading-relaxed" data-testid="text-solutions-description">
-                Missed forecasts. Leads with no owner. Marketing ROI you can't prove. Pipeline that looks healthy but leaks everywhere.
-              </p>
-              <p className="text-lg text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-                These are the issues that drive CROs, CMOs, and PE operating partners crazy—and they all stem from the same root cause: a go-to-market engine you can't fully see or steer.
-              </p>
-            </div>
-          </div>
+          
 
           <motion.div 
             ref={solutionsRef}
