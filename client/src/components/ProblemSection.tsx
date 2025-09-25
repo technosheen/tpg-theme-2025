@@ -1,9 +1,11 @@
 import { Card } from "@/components/ui/card";
-import { motion, AnimatePresence } from "framer-motion";
-import { useState, useEffect } from "react";
-import { BarChart3, TrendingUp, Users, DollarSign, Eye, MousePointer, ChevronRight, Activity } from "lucide-react";
+import { motion, AnimatePresence, useInView } from "framer-motion";
+import { useState, useEffect, useRef } from "react";
+import { BarChart3, TrendingUp, Users, DollarSign, Eye, MousePointer, ChevronRight, Activity, Database } from "lucide-react";
 
 export default function ProblemSection() {
+  const sectionRef = useRef(null);
+  const isInView = useInView(sectionRef, { once: true, margin: "-100px" });
   const [currentView, setCurrentView] = useState("overview");
   const [selectedMetric, setSelectedMetric] = useState(null);
 
@@ -35,7 +37,7 @@ export default function ProblemSection() {
   }, []);
 
   return (
-    <section className="py-24 px-8">
+    <section ref={sectionRef} className="py-24 px-8">
       <div className="max-w-6xl mx-auto">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
           <div className="space-y-8">
