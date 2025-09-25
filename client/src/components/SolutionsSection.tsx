@@ -14,44 +14,66 @@ export default function SolutionsSection() {
   useEffect(() => {
     if (!isInView) return;
     
-    const sequence = async () => {
-      // Initial delay
-      await new Promise(resolve => setTimeout(resolve, 1000));
-      
-      // Step 1: Data Collection
-      setActiveStep(1);
-      await new Promise(resolve => setTimeout(resolve, 2500));
-      
-      // Show data flowing to step 2
-      setShowDataFlow(true);
-      await new Promise(resolve => setTimeout(resolve, 800));
-      
-      // Step 2: Pattern Recognition
-      setActiveStep(2);
-      setShowDataFlow(false);
-      await new Promise(resolve => setTimeout(resolve, 2500));
-      
-      // Show insights flowing to step 3
-      setShowDataFlow(true);
-      await new Promise(resolve => setTimeout(resolve, 800));
-      
-      // Step 3: GTM Steering
-      setActiveStep(3);
-      setShowDataFlow(false);
-      await new Promise(resolve => setTimeout(resolve, 2500));
-      
-      // Reset and loop
-      setActiveStep(0);
-      await new Promise(resolve => setTimeout(resolve, 1500));
-    };
+    let isActive = true;
+    let timeoutIds: NodeJS.Timeout[] = [];
     
-    const runSequence = () => {
-      sequence().then(() => {
-        runSequence(); // Loop
+    const delay = (ms: number) => {
+      return new Promise<void>((resolve) => {
+        const id = setTimeout(() => {
+          if (isActive) resolve();
+        }, ms);
+        timeoutIds.push(id);
       });
     };
     
+    const runSequence = async () => {
+      while (isActive) {
+        // Initial delay
+        await delay(1000);
+        if (!isActive) break;
+        
+        // Step 1: Data Collection
+        setActiveStep(1);
+        await delay(2500);
+        if (!isActive) break;
+        
+        // Show data flowing to step 2
+        setShowDataFlow(true);
+        await delay(800);
+        if (!isActive) break;
+        
+        // Step 2: Pattern Recognition
+        setActiveStep(2);
+        setShowDataFlow(false);
+        await delay(2500);
+        if (!isActive) break;
+        
+        // Show insights flowing to step 3
+        setShowDataFlow(true);
+        await delay(800);
+        if (!isActive) break;
+        
+        // Step 3: GTM Steering
+        setActiveStep(3);
+        setShowDataFlow(false);
+        await delay(2500);
+        if (!isActive) break;
+        
+        // Reset and loop
+        setActiveStep(0);
+        await delay(1500);
+      }
+    };
+    
     runSequence();
+    
+    // Cleanup function
+    return () => {
+      isActive = false;
+      timeoutIds.forEach(id => clearTimeout(id));
+      setActiveStep(0);
+      setShowDataFlow(false);
+    };
   }, [isInView]);
 
   const processSteps = [
