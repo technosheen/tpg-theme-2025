@@ -84,42 +84,32 @@ export default function ProofBar() {
             <div className="relative h-40 overflow-hidden">
               <motion.div
                 className="space-y-4"
-                animate={{ y: [0, -200] }}
+                animate={{ y: [0, -320] }}
                 transition={{
-                  duration: 15,
+                  duration: 20,
                   ease: "linear",
                   repeat: Infinity
                 }}
               >
-                {/* First set of logos in rows */}
-                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3">
-                  {clientLogos.map((logo, index) => (
-                    <div 
-                      key={`first-${index}`}
-                      className="bg-muted/30 border border-border rounded-lg p-3 flex items-center justify-center min-h-[60px] hover-elevate transition-all duration-300 opacity-60 hover:opacity-100"
-                      data-testid={`text-client-logo-${index}`}
-                    >
-                      <span className="text-xs text-muted-foreground font-medium text-center leading-tight">
-                        {logo}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-                
-                {/* Duplicate set for seamless scrolling */}
-                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3">
-                  {clientLogos.map((logo, index) => (
-                    <div 
-                      key={`second-${index}`}
-                      className="bg-muted/30 border border-border rounded-lg p-3 flex items-center justify-center min-h-[60px] hover-elevate transition-all duration-300 opacity-60 hover:opacity-100"
-                      data-testid={`text-client-logo-duplicate-${index}`}
-                    >
-                      <span className="text-xs text-muted-foreground font-medium text-center leading-tight">
-                        {logo}
-                      </span>
-                    </div>
-                  ))}
-                </div>
+                {/* Create multiple complete sets to ensure seamless looping */}
+                {Array.from({ length: 5 }, (_, setIndex) => (
+                  <div 
+                    key={`set-${setIndex}`}
+                    className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3"
+                  >
+                    {clientLogos.map((logo, logoIndex) => (
+                      <div 
+                        key={`set-${setIndex}-logo-${logoIndex}`}
+                        className="bg-muted/30 border border-border rounded-lg p-3 flex items-center justify-center min-h-[60px] hover-elevate transition-all duration-300 opacity-60 hover:opacity-100"
+                        data-testid={`text-client-logo-${setIndex}-${logoIndex}`}
+                      >
+                        <span className="text-xs text-muted-foreground font-medium text-center leading-tight">
+                          {logo}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                ))}
               </motion.div>
               
               {/* Gradient fade effects */}
