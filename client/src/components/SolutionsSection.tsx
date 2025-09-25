@@ -9,6 +9,7 @@ export default function SolutionsSection() {
   const isInView = useInView(solutionsRef, { once: true, margin: "-100px" });
   const [activeStep, setActiveStep] = useState(0);
   const [showDataFlow, setShowDataFlow] = useState(false);
+  const [hasCompletedFirstCycle, setHasCompletedFirstCycle] = useState(false);
 
   // Auto-cycle through steps with creative animations
   useEffect(() => {
@@ -61,6 +62,7 @@ export default function SolutionsSection() {
         
         // Reset and loop
         setActiveStep(0);
+        setHasCompletedFirstCycle(true);
         await delay(1500);
       }
     };
@@ -224,7 +226,10 @@ export default function SolutionsSection() {
                   >
                     {activeStep === 0 && (
                       <span className="bg-gradient-to-r from-primary to-primary/80 bg-clip-text text-transparent">
-                        ✨ Watch our process unfold...
+                        {hasCompletedFirstCycle ? 
+                          "🔄 Reiterate, and continually improve" : 
+                          "✨ Watch our process unfold..."
+                        }
                       </span>
                     )}
                     {activeStep === 1 && (
