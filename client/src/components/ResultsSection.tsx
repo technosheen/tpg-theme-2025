@@ -197,7 +197,15 @@ export default function ResultsSection() {
                 </motion.div>
               </div>
 
-              
+              {/* Main dashboard card */}
+              <Card className="p-8 relative overflow-hidden group">
+                {/* Scanning line effect */}
+                <motion.div
+                  className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-primary to-transparent"
+                  animate={{ y: [0, 400, 0] }}
+                  transition={{ duration: 4, repeat: Infinity, ease: "linear" }}
+                />
+              </Card>
 
               {/* Corner data indicators */}
               <div className="absolute -bottom-4 -left-4">
