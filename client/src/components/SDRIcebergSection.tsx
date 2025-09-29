@@ -13,13 +13,55 @@ export default function SDRIcebergSection() {
   ];
 
   const hiddenLayers = [
-    { icon: Users, label: "MANAGEMENT", colorClasses: "bg-slate-100 border-slate-300 text-slate-700" },
-    { icon: Database, label: "DATA", colorClasses: "bg-slate-200 border-slate-400 text-slate-800" },
-    { icon: Mic, label: "VOICE", colorClasses: "bg-orange-100 border-orange-300 text-orange-700" },
-    { icon: Settings, label: "SYSTEMS", colorClasses: "bg-orange-200 border-orange-400 text-orange-800" },
-    { icon: FileText, label: "CONTENT", colorClasses: "bg-orange-300 border-orange-500 text-orange-900" },
-    { icon: Globe, label: "DIGITAL", colorClasses: "bg-red-100 border-red-300 text-red-700" },
-    { icon: Shield, label: "BACKUP", colorClasses: "bg-red-200 border-red-400 text-red-800" },
+    { 
+      icon: Users, 
+      label: "MANAGEMENT", 
+      description: "xDR Manager & Operations Manager",
+      details: ["Performance monitoring", "Team coaching", "Process optimization"],
+      colorClasses: "bg-blue-50 border-2 border-blue-200 text-blue-900"
+    },
+    { 
+      icon: Database, 
+      label: "DATA", 
+      description: "1000 Records/Month per xDR",
+      details: ["28+ Data Resources", "Lead enrichment", "Contact verification"],
+      colorClasses: "bg-green-50 border-2 border-green-200 text-green-900"
+    },
+    { 
+      icon: Mic, 
+      label: "VOICE", 
+      description: "TCPA Compliant Technology",
+      details: ["Auto-dialer systems", "Call recording", "Voice analytics"],
+      colorClasses: "bg-orange-50 border-2 border-orange-200 text-orange-900"
+    },
+    { 
+      icon: Settings, 
+      label: "SYSTEMS", 
+      description: "Automated Executive Reporting",
+      details: ["CRM integration", "Performance dashboards", "Workflow automation"],
+      colorClasses: "bg-purple-50 border-2 border-purple-200 text-purple-900"
+    },
+    { 
+      icon: FileText, 
+      label: "CONTENT", 
+      description: "Conversation Guide Templates",
+      details: ["Email sequences", "Call scripts", "Social messaging"],
+      colorClasses: "bg-pink-50 border-2 border-pink-200 text-pink-900"
+    },
+    { 
+      icon: Globe, 
+      label: "DIGITAL", 
+      description: "Authentic Email & LinkedIn Messages",
+      details: ["Multi-channel outreach", "Social selling", "Digital presence"],
+      colorClasses: "bg-cyan-50 border-2 border-cyan-200 text-cyan-900"
+    },
+    { 
+      icon: Shield, 
+      label: "BACKUP", 
+      description: "xDR backup & redundancy",
+      details: ["Seamless coverage", "Performance continuity", "Risk mitigation"],
+      colorClasses: "bg-red-50 border-2 border-red-200 text-red-900"
+    },
   ];
 
   return (
@@ -93,35 +135,48 @@ export default function SDRIcebergSection() {
 
               {/* Hidden Portion (Below Water) */}
               <motion.div
-                className="relative bg-gradient-to-b from-slate-100 via-slate-200 to-slate-300 rounded-b-full p-8 shadow-2xl"
+                className="relative bg-gradient-to-b from-slate-300 via-slate-400 to-slate-500 rounded-b-full p-8 shadow-2xl"
                 initial={{ y: -20, opacity: 0 }}
                 animate={isInView ? { y: 0, opacity: 1 } : { y: -20, opacity: 0 }}
                 transition={{ duration: 0.8, delay: 0.7 }}
               >
-                <div className="text-center mb-6">
-                  <div className="flex items-center justify-center gap-2 text-2xl font-bold text-slate-700">
-                    <EyeOff className="w-6 h-6 text-red-600" />
+                <div className="text-center mb-8">
+                  <div className="flex items-center justify-center gap-2 text-3xl font-bold text-white">
+                    <EyeOff className="w-8 h-8 text-red-200" />
                     <span>What's Hidden</span>
                   </div>
-                  <div className="text-red-600 font-semibold mt-2">The Real Infrastructure</div>
+                  <div className="text-red-200 font-semibold mt-2 text-lg">The Real Infrastructure</div>
                 </div>
 
                 {/* Hidden Cost Layers */}
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-3 mb-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
                   {hiddenLayers.map((layer, index) => {
                     const Icon = layer.icon;
                     return (
                       <motion.div
                         key={index}
-                        className={`flex items-center gap-2 p-3 rounded-lg ${layer.colorClasses}`}
+                        className={`p-5 rounded-xl ${layer.colorClasses} shadow-lg hover:shadow-xl transition-all duration-300`}
                         initial={{ opacity: 0, x: index % 2 === 0 ? -20 : 20 }}
                         animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: index % 2 === 0 ? -20 : 20 }}
                         transition={{ duration: 0.6, delay: 0.9 + index * 0.1 }}
                       >
-                        <Icon className="w-4 h-4" />
-                        <span className="text-sm font-medium">
-                          {layer.label}
-                        </span>
+                        <div className="flex items-start gap-3 mb-3">
+                          <div className="flex-shrink-0">
+                            <Icon className="w-6 h-6" />
+                          </div>
+                          <div className="flex-1">
+                            <h4 className="font-bold text-lg mb-1">{layer.label}</h4>
+                            <p className="text-sm font-medium opacity-80 mb-2">{layer.description}</p>
+                          </div>
+                        </div>
+                        <ul className="space-y-1">
+                          {layer.details.map((detail, detailIndex) => (
+                            <li key={detailIndex} className="text-xs flex items-center gap-2">
+                              <div className="w-1 h-1 bg-current rounded-full flex-shrink-0" />
+                              <span>{detail}</span>
+                            </li>
+                          ))}
+                        </ul>
                       </motion.div>
                     );
                   })}
