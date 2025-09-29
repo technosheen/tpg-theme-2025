@@ -76,9 +76,7 @@ export default function CompactCostSection() {
             animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
             transition={{ duration: 0.6 }}
           >
-            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-3">
-              The True Cost of an SDR
-            </h2>
+            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-3">Our SDR-as-a-Service model helps companies save money and scale faster</h2>
             <p className="text-lg text-muted-foreground">
               Most companies only see the salary. Here's what's really required.
             </p>
@@ -169,7 +167,6 @@ export default function CompactCostSection() {
                               <p className="text-xs text-slate-600 mb-2">{cost.description}</p>
                             </div>
                           </div>
-                          
                           {/* Details List */}
                           <div className="space-y-1 pl-11">
                             {cost.details.map((detail, detailIndex) => (
