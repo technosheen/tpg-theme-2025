@@ -1,6 +1,7 @@
 import Header from "@/components/Header";
 import HeroSection from "@/components/HeroSection";
 import ProofBar from "@/components/ProofBar";
+import SDRIcebergSection from "@/components/SDRIcebergSection";
 import ProblemSection from "@/components/ProblemSection";
 import SolutionsSection from "@/components/SolutionsSection";
 import ResultsSection from "@/components/ResultsSection";
@@ -14,6 +15,7 @@ export default function Home() {
       <main>
         <HeroSection />
         <ProofBar />
+        <SDRIcebergSection />
         <ProblemSection />
         <SolutionsSection />
         <ResultsSection />
