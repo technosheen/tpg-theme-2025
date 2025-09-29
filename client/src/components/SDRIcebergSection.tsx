@@ -77,9 +77,7 @@ export default function CompactCostSection() {
             transition={{ duration: 0.6 }}
           >
             <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-3">Our SDR-as-a-Service model helps companies save money and scale faster</h2>
-            <p className="text-lg text-muted-foreground">
-              Most companies only see the salary. Here's what's really required.
-            </p>
+            <p className="text-lg text-muted-foreground">TPG was founded because we saw companies paying over-the-odds for SDR teams.</p>
           </motion.div>
 
           {/* Cost Summary Bar */}
