@@ -119,7 +119,7 @@ export default function ProofBar() {
           
           <div className="border-t pt-12" ref={comparisonRef}>
             <motion.h3 
-              className="text-2xl md:text-3xl font-bold text-center mb-3" 
+              className="text-2xl md:text-3xl font-bold text-center mb-2" 
               data-testid="text-comparison-header"
               initial={{ opacity: 0, y: 20 }}
               animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
@@ -128,7 +128,7 @@ export default function ProofBar() {
               See Why Leading Companies Are Making The Switch
             </motion.h3>
             <motion.p 
-              className="text-center text-muted-foreground mb-12"
+              className="text-center text-muted-foreground mb-8 text-sm"
               initial={{ opacity: 0 }}
               animate={isInView ? { opacity: 1 } : { opacity: 0 }}
               transition={{ duration: 0.6, delay: 0.2 }}
@@ -136,76 +136,41 @@ export default function ProofBar() {
               Compare what you get with TPG versus traditional outsourced SDR providers
             </motion.p>
             
-            <div className="max-w-5xl mx-auto">
-              {/* Header Row */}
-              <div className="grid grid-cols-2 gap-6 mb-6">
-                <motion.div
-                  className="text-center p-4 bg-slate-100 rounded-lg border-2 border-slate-300"
-                  initial={{ opacity: 0, x: -30 }}
-                  animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -30 }}
-                  transition={{ duration: 0.6, delay: 0.3 }}
-                >
-                  <h4 className="font-bold text-lg text-slate-700">Other Outsourced Companies</h4>
-                </motion.div>
-                <motion.div
-                  className="text-center p-4 bg-gradient-to-r from-primary/10 to-orange-500/10 rounded-lg border-2 border-primary"
-                  initial={{ opacity: 0, x: 30 }}
-                  animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: 30 }}
-                  transition={{ duration: 0.6, delay: 0.3 }}
-                >
-                  <h4 className="font-bold text-lg text-primary">What You Get With TPG</h4>
-                </motion.div>
+            <div className="max-w-6xl mx-auto">
+              {/* Compact Column Labels */}
+              <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-4 xl:grid-cols-6 gap-2 mb-3">
+                {/* Labels repeat for each pair on larger screens */}
+                <div className="text-center py-2 text-xs font-semibold text-slate-500 uppercase tracking-wide">Others</div>
+                <div className="text-center py-2 text-xs font-semibold text-primary uppercase tracking-wide">TPG</div>
+                <div className="hidden md:block text-center py-2 text-xs font-semibold text-slate-500 uppercase tracking-wide">Others</div>
+                <div className="hidden md:block text-center py-2 text-xs font-semibold text-primary uppercase tracking-wide">TPG</div>
+                <div className="hidden xl:block text-center py-2 text-xs font-semibold text-slate-500 uppercase tracking-wide">Others</div>
+                <div className="hidden xl:block text-center py-2 text-xs font-semibold text-primary uppercase tracking-wide">TPG</div>
               </div>
 
-              {/* Comparison Rows */}
-              <div className="space-y-3">
+              {/* Dense Comparison Grid */}
+              <motion.div
+                className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-4 xl:grid-cols-6 gap-2"
+                initial={{ opacity: 0, y: 16 }}
+                animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
+                transition={{ duration: 0.6, delay: 0.3 }}
+              >
                 {comparisonData.map((item, index) => (
-                  <motion.div
-                    key={index}
-                    className="grid grid-cols-2 gap-6 group"
-                    data-testid={`comparison-row-${index}`}
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-                    transition={{ duration: 0.5, delay: 0.4 + index * 0.08 }}
-                  >
-                    {/* Competitor Column */}
-                    <motion.div
-                      className="flex items-start gap-3 p-4 bg-white border border-slate-200 rounded-lg hover-elevate transition-all duration-300"
-                      whileHover={{ scale: 1.02 }}
-                    >
-                      <div className="flex-shrink-0 mt-0.5">
-                        <div className="w-6 h-6 rounded-full bg-red-100 flex items-center justify-center">
-                          <X className="w-4 h-4 text-red-600" />
-                        </div>
-                      </div>
-                      <p className="text-sm text-slate-600 leading-relaxed">{item.competitor}</p>
-                    </motion.div>
+                  <div key={index} className="contents" data-testid={`comparison-row-${index}`}>
+                    {/* Competitor Cell */}
+                    <div className={`flex items-start gap-2 p-2 border-t ${index % 2 === 0 ? 'bg-muted/20' : ''}`}>
+                      <X className="w-4 h-4 text-red-600 flex-shrink-0 mt-0.5" />
+                      <p className="text-[13px] text-slate-600 leading-snug">{item.competitor}</p>
+                    </div>
 
-                    {/* TPG Column */}
-                    <motion.div
-                      className="flex items-start gap-3 p-4 bg-gradient-to-br from-primary/5 to-orange-50/30 border-2 border-primary/20 rounded-lg hover-elevate transition-all duration-300"
-                      whileHover={{ scale: 1.02 }}
-                    >
-                      <div className="flex-shrink-0 mt-0.5">
-                        <motion.div 
-                          className="w-6 h-6 rounded-full bg-primary flex items-center justify-center"
-                          animate={{
-                            scale: [1, 1.1, 1],
-                          }}
-                          transition={{
-                            duration: 2,
-                            repeat: Infinity,
-                            delay: index * 0.2,
-                          }}
-                        >
-                          <Check className="w-4 h-4 text-white" />
-                        </motion.div>
-                      </div>
-                      <p className="text-sm text-slate-800 font-medium leading-relaxed">{item.tpg}</p>
-                    </motion.div>
-                  </motion.div>
+                    {/* TPG Cell */}
+                    <div className={`flex items-start gap-2 p-2 border-l-2 border-primary/50 border-t ${index % 2 === 0 ? 'bg-primary/5' : 'bg-primary/[0.02]'}`}>
+                      <Check className="w-4 h-4 text-primary flex-shrink-0 mt-0.5" />
+                      <p className="text-[13px] text-slate-800 font-medium leading-snug">{item.tpg}</p>
+                    </div>
+                  </div>
                 ))}
-              </div>
+              </motion.div>
             </div>
           </div>
         </div>
