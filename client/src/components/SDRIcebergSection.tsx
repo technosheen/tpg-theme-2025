@@ -92,13 +92,25 @@ export default function CompactCostSection() {
                 <div className="relative">
                   <div className="flex rounded-lg overflow-hidden h-16 shadow-inner">
                     {/* Visible Portion (26.7%) */}
-                    <div className="bg-gradient-to-r from-green-400 to-green-500 flex items-center justify-center text-white font-bold text-sm" style={{ width: '26.7%' }}>
+                    <motion.div 
+                      className="bg-gradient-to-r from-green-400 to-green-500 flex items-center justify-center text-white font-bold text-sm overflow-hidden" 
+                      style={{ width: '26.7%' }}
+                      initial={{ x: -200, opacity: 0 }}
+                      animate={isInView ? { x: 0, opacity: 1 } : { x: -200, opacity: 0 }}
+                      transition={{ duration: 0.8, delay: 0.4, ease: "easeOut" }}
+                    >
                       <span>Visible: $80K</span>
-                    </div>
+                    </motion.div>
                     {/* Hidden Portion (73.3%) */}
-                    <div className="bg-gradient-to-r from-red-500 to-red-600 flex items-center justify-center text-white font-bold text-sm" style={{ width: '73.3%' }}>
+                    <motion.div 
+                      className="bg-gradient-to-r from-red-500 to-red-600 flex items-center justify-center text-white font-bold text-sm overflow-hidden" 
+                      style={{ width: '73.3%' }}
+                      initial={{ x: 200, opacity: 0 }}
+                      animate={isInView ? { x: 0, opacity: 1 } : { x: 200, opacity: 0 }}
+                      transition={{ duration: 0.8, delay: 0.5, ease: "easeOut" }}
+                    >
                       <span>Hidden Infrastructure: $220K</span>
-                    </div>
+                    </motion.div>
                   </div>
                   
                   {/* Ratio Pill */}
