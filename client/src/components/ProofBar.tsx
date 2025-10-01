@@ -24,19 +24,19 @@ export default function ProofBar() {
   const comparisonData = [
     {
       competitor: "Basic appointment setting",
-      tpg: "Complete SDR-as-a-Service solution",
+      tpg: "Full-funnel SDR-as-a-Service solution",
       competitorHas: false,
       tpgHas: true,
     },
     {
-      competitor: "Unverified data sources",
-      tpg: "Access to 28+ validated data sources (out of 75 evaluated)",
+      competitor: "Limited data sources",
+      tpg: "Access to 28+ validated data sources",
       competitorHas: false,
       tpgHas: true,
     },
     {
-      competitor: "No propensity modeling",
-      tpg: "Sophisticated propensity modeling with 60+ signals",
+      competitor: "No buyer intent modeling",
+      tpg: "Sophisticated propensity modeling with 1000+ signals",
       competitorHas: false,
       tpgHas: true,
     },
