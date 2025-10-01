@@ -65,7 +65,7 @@ export default function ProblemSection() {
           
           <div className="relative">
             {/* Modern Analytics Dashboard */}
-            <Card className="p-6 bg-slate-900 border-slate-700 h-[520px] flex flex-col">
+            <Card className="p-6 bg-slate-900 border-slate-700">
               <AnimatePresence mode="wait">
                 {/* Executive Overview */}
                 {currentView === "overview" && (
@@ -74,7 +74,7 @@ export default function ProblemSection() {
                     initial={{ opacity: 0, scale: 0.95 }}
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0, scale: 1.05 }}
-                    className="space-y-4 h-full overflow-hidden flex flex-col"
+                    className="space-y-4"
                   >
                     <div className="flex items-center justify-between mb-4">
                       <h3 className="text-lg font-semibold text-white">Executive Overview</h3>
@@ -128,7 +128,7 @@ export default function ProblemSection() {
                     </div>
                     
                     {/* Pipeline Velocity */}
-                    <div className="bg-slate-800 border border-slate-700 rounded-lg p-4 mt-auto">
+                    <div className="bg-slate-800 border border-slate-700 rounded-lg p-4">
                       <div className="text-sm font-medium text-white mb-3">Pipeline by Stage</div>
                       <div className="space-y-2.5">
                         {[
@@ -142,11 +142,10 @@ export default function ProblemSection() {
                               <span className="text-gray-400">{item.stage}</span>
                               <span className="text-white font-medium">{item.value}</span>
                             </div>
-                            <div className="bg-slate-700 h-2 rounded-full overflow-visible">
+                            <div className="bg-slate-700 h-2 rounded-full">
                               <motion.div
                                 className={`h-full ${item.color} rounded-full`}
-                                style={{ width: `${item.percentage}%` }}
-                                initial={{ width: 0 }}
+                                initial={{ width: "0%" }}
                                 animate={{ width: `${item.percentage}%` }}
                                 transition={{ delay: i * 0.15, duration: 0.8, ease: "easeOut" }}
                               />
@@ -197,9 +196,9 @@ export default function ProblemSection() {
                     </div>
                     
                     {/* Disposition Breakdown Chart */}
-                    <div className="bg-slate-800 border border-slate-700 rounded-lg p-4 mt-4">
+                    <div className="bg-slate-800 border border-slate-700 rounded-lg p-4">
                       <div className="text-sm font-medium text-white mb-3">Lead Status Distribution</div>
-                      <div className="space-y-3">
+                      <div className="space-y-2.5">
                         {[
                           { label: "Qualified", value: 48, color: "bg-green-500" },
                           { label: "Nurturing", value: 32, color: "bg-blue-500" },
@@ -211,10 +210,10 @@ export default function ProblemSection() {
                               <span className="text-gray-400">{item.label}</span>
                               <span className="text-white font-medium">{item.value}%</span>
                             </div>
-                            <div className="bg-slate-700 h-2.5 rounded-full overflow-hidden">
+                            <div className="bg-slate-700 h-2 rounded-full">
                               <motion.div
-                                className={item.color}
-                                initial={{ width: 0 }}
+                                className={`${item.color} h-full rounded-full`}
+                                initial={{ width: "0%" }}
                                 animate={{ width: `${item.value}%` }}
                                 transition={{ delay: 0.2 + i * 0.1, duration: 0.8 }}
                               />
@@ -266,9 +265,9 @@ export default function ProblemSection() {
                     </div>
                     
                     {/* Conversion Rates */}
-                    <div className="bg-slate-800 border border-slate-700 rounded-lg p-4 mt-4">
+                    <div className="bg-slate-800 border border-slate-700 rounded-lg p-4">
                       <div className="text-sm font-medium text-white mb-3">Stage Conversion Rates</div>
-                      <div className="space-y-3">
+                      <div className="space-y-2.5">
                         {[
                           { from: "Lead → Qualified", rate: 72, color: "bg-blue-500" },
                           { from: "Qualified → Proposal", rate: 58, color: "bg-purple-500" },
@@ -280,10 +279,10 @@ export default function ProblemSection() {
                               <span className="text-gray-400">{item.from}</span>
                               <span className="text-white font-medium">{item.rate}%</span>
                             </div>
-                            <div className="bg-slate-700 h-2 rounded-full overflow-hidden">
+                            <div className="bg-slate-700 h-2 rounded-full">
                               <motion.div
-                                className={item.color}
-                                initial={{ width: 0 }}
+                                className={`${item.color} h-full rounded-full`}
+                                initial={{ width: "0%" }}
                                 animate={{ width: `${item.rate}%` }}
                                 transition={{ delay: 0.2 + i * 0.1, duration: 0.8 }}
                               />
@@ -328,23 +327,24 @@ export default function ProblemSection() {
                     </div>
                     
                     {/* Team Performance */}
-                    <div className="bg-slate-800 border border-slate-700 rounded-lg p-4 mt-4">
+                    <div className="bg-slate-800 border border-slate-700 rounded-lg p-4">
                       <div className="text-sm font-medium text-white mb-3">Team Performance vs Targets</div>
-                      <div className="space-y-3">
+                      <div className="space-y-2.5">
                         {[
                           { team: "Enterprise Sales", achievement: 106, target: "$3.2M", color: "bg-green-500" },
                           { team: "Mid-Market", achievement: 98, target: "$1.8M", color: "bg-green-500" },
-                          { team: "SMB", achievement: 92, target: "$950K", color: "bg-blue-500" }
+                          { team: "SMB", achievement: 92, target: "$950K", color: "bg-blue-500" },
+                          { team: "Channel Partners", achievement: 88, target: "$720K", color: "bg-blue-500" }
                         ].map((item, i) => (
                           <div key={i} className="space-y-1">
                             <div className="flex justify-between text-sm">
                               <span className="text-gray-400">{item.team}</span>
                               <span className="text-white font-medium">{item.achievement}% ({item.target})</span>
                             </div>
-                            <div className="bg-slate-700 h-2.5 rounded-full overflow-hidden">
+                            <div className="bg-slate-700 h-2 rounded-full">
                               <motion.div
-                                className={item.color}
-                                initial={{ width: 0 }}
+                                className={`${item.color} h-full rounded-full`}
+                                initial={{ width: "0%" }}
                                 animate={{ width: `${Math.min(item.achievement, 100)}%` }}
                                 transition={{ delay: 0.2 + i * 0.1, duration: 0.8 }}
                               />
