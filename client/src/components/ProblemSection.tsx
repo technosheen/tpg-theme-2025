@@ -65,7 +65,7 @@ export default function ProblemSection() {
           
           <div className="relative">
             {/* Modern Analytics Dashboard */}
-            <Card className="p-6 overflow-hidden bg-slate-900 border-slate-700 min-h-[520px] flex flex-col">
+            <Card className="p-6 bg-slate-900 border-slate-700 h-[520px] flex flex-col">
               <AnimatePresence mode="wait">
                 {/* Executive Overview */}
                 {currentView === "overview" && (
@@ -74,7 +74,7 @@ export default function ProblemSection() {
                     initial={{ opacity: 0, scale: 0.95 }}
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0, scale: 1.05 }}
-                    className="space-y-4"
+                    className="space-y-4 h-full overflow-hidden flex flex-col"
                   >
                     <div className="flex items-center justify-between mb-4">
                       <h3 className="text-lg font-semibold text-white">Executive Overview</h3>
@@ -128,9 +128,9 @@ export default function ProblemSection() {
                     </div>
                     
                     {/* Pipeline Velocity */}
-                    <div className="bg-slate-800 border border-slate-700 rounded-lg p-4 mt-4">
+                    <div className="bg-slate-800 border border-slate-700 rounded-lg p-4 mt-auto">
                       <div className="text-sm font-medium text-white mb-3">Pipeline by Stage</div>
-                      <div className="space-y-3">
+                      <div className="space-y-2.5">
                         {[
                           { stage: "Discovery", value: "$3.8M", percentage: 31, color: "bg-blue-500" },
                           { stage: "Qualification", value: "$3.4M", percentage: 27, color: "bg-purple-500" },
@@ -142,9 +142,10 @@ export default function ProblemSection() {
                               <span className="text-gray-400">{item.stage}</span>
                               <span className="text-white font-medium">{item.value}</span>
                             </div>
-                            <div className="bg-slate-700 h-2.5 rounded-full overflow-hidden">
+                            <div className="bg-slate-700 h-2 rounded-full overflow-visible">
                               <motion.div
-                                className={`h-full ${item.color}`}
+                                className={`h-full ${item.color} rounded-full`}
+                                style={{ width: `${item.percentage}%` }}
                                 initial={{ width: 0 }}
                                 animate={{ width: `${item.percentage}%` }}
                                 transition={{ delay: i * 0.15, duration: 0.8, ease: "easeOut" }}
