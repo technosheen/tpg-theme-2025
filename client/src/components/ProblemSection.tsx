@@ -74,14 +74,9 @@ export default function ProblemSection() {
                     initial={{ opacity: 0, scale: 0.95 }}
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0, scale: 1.05 }}
-                    className="space-y-4"
                   >
-                    <div className="flex items-center justify-between mb-4">
+                    <div className="h-8 flex items-center mb-4">
                       <h3 className="text-lg font-semibold text-white">Executive Overview</h3>
-                      <div className="flex items-center gap-2">
-                        <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
-                        <span className="text-sm text-gray-400">Live</span>
-                      </div>
                     </div>
                     
                     <div className="grid grid-cols-2 gap-3">
@@ -128,7 +123,7 @@ export default function ProblemSection() {
                     </div>
                     
                     {/* Pipeline Velocity */}
-                    <div className="bg-slate-800 border border-slate-700 rounded-lg p-4">
+                    <div className="bg-slate-800 border border-slate-700 rounded-lg p-4 mt-4">
                       <div className="text-sm font-medium text-white mb-3">Pipeline by Stage</div>
                       <div className="space-y-2.5">
                         {[
@@ -164,10 +159,8 @@ export default function ProblemSection() {
                     initial={{ opacity: 0, x: 20 }}
                     animate={{ opacity: 1, x: 0 }}
                     exit={{ opacity: 0, x: -20 }}
-                    className="space-y-4"
                   >
-                    <div className="flex items-center gap-2 mb-4">
-                      <ChevronRight className="w-5 h-5" style={{ color: 'hsl(25 95% 53%)' }} />
+                    <div className="h-8 flex items-center mb-4">
                       <h3 className="text-lg font-semibold text-white">Lead Disposition</h3>
                     </div>
                     
@@ -185,18 +178,15 @@ export default function ProblemSection() {
                           animate={{ opacity: 1, scale: 1 }}
                           transition={{ delay: i * 0.1 }}
                         >
-                          <div className="flex items-center justify-between mb-2">
-                            <div className="text-sm text-gray-400">{item.status}</div>
-                            <div className={`w-2 h-2 ${item.color} rounded-full`} />
-                          </div>
-                          <div className="text-2xl font-bold text-white mb-1">{item.percentage}</div>
+                          <div className="text-xs text-gray-400 mb-1">{item.status}</div>
+                          <div className="text-2xl font-bold text-white">{item.percentage}</div>
                           <div className="text-xs text-gray-400">{item.count} leads</div>
                         </motion.div>
                       ))}
                     </div>
                     
                     {/* Disposition Breakdown Chart */}
-                    <div className="bg-slate-800 border border-slate-700 rounded-lg p-4">
+                    <div className="bg-slate-800 border border-slate-700 rounded-lg p-4 mt-4">
                       <div className="text-sm font-medium text-white mb-3">Lead Status Distribution</div>
                       <div className="space-y-2.5">
                         {[
@@ -232,9 +222,10 @@ export default function ProblemSection() {
                     initial={{ opacity: 0, x: 20 }}
                     animate={{ opacity: 1, x: 0 }}
                     exit={{ opacity: 0, x: -20 }}
-                    className="space-y-4"
                   >
-                    <h3 className="text-lg font-semibold text-white mb-4">Pipeline Health</h3>
+                    <div className="h-8 flex items-center mb-4">
+                      <h3 className="text-lg font-semibold text-white">Pipeline Health</h3>
+                    </div>
                     
                     <div className="grid grid-cols-2 gap-3">
                       {[
@@ -261,7 +252,7 @@ export default function ProblemSection() {
                     </div>
                     
                     {/* Conversion Rates */}
-                    <div className="bg-slate-800 border border-slate-700 rounded-lg p-4">
+                    <div className="bg-slate-800 border border-slate-700 rounded-lg p-4 mt-4">
                       <div className="text-sm font-medium text-white mb-3">Stage Conversion Rates</div>
                       <div className="space-y-2.5">
                         {[
@@ -297,9 +288,10 @@ export default function ProblemSection() {
                     initial={{ opacity: 0, scale: 0.95 }}
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0, scale: 1.05 }}
-                    className="space-y-4"
                   >
-                    <h3 className="text-lg font-semibold text-white mb-4">Performance Summary</h3>
+                    <div className="h-8 flex items-center mb-4">
+                      <h3 className="text-lg font-semibold text-white">Performance Summary</h3>
+                    </div>
                     
                     <div className="grid grid-cols-2 gap-3">
                       {[
@@ -315,15 +307,15 @@ export default function ProblemSection() {
                           animate={{ opacity: 1, y: 0 }}
                           transition={{ delay: i * 0.1 }}
                         >
-                          <div className={`w-3 h-3 ${metric.color} rounded-full mb-2`} />
-                          <div className="text-xl font-bold text-white mb-1">{metric.value}</div>
-                          <div className="text-xs text-gray-400">{metric.label}</div>
+                          <div className="text-xs text-gray-400 mb-1">{metric.label}</div>
+                          <div className="text-2xl font-bold text-white">{metric.value}</div>
+                          <div className="text-xs text-gray-400">Target</div>
                         </motion.div>
                       ))}
                     </div>
                     
                     {/* Team Performance */}
-                    <div className="bg-slate-800 border border-slate-700 rounded-lg p-4">
+                    <div className="bg-slate-800 border border-slate-700 rounded-lg p-4 mt-4">
                       <div className="text-sm font-medium text-white mb-3">Team Performance vs Targets</div>
                       <div className="space-y-2.5">
                         {[
