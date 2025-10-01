@@ -1,13 +1,12 @@
 import { Card } from "@/components/ui/card";
 import { motion, AnimatePresence, useInView } from "framer-motion";
 import { useState, useEffect, useRef } from "react";
-import { BarChart3, TrendingUp, Users, DollarSign, Eye, MousePointer, ChevronRight, Activity, Database } from "lucide-react";
+import { MousePointer, ChevronRight } from "lucide-react";
 
 export default function ProblemSection() {
   const sectionRef = useRef(null);
   const isInView = useInView(sectionRef, { once: true, margin: "-100px" });
   const [currentView, setCurrentView] = useState("overview");
-  const [selectedMetric, setSelectedMetric] = useState(null);
 
   // Auto-cycle through drill down demo
   useEffect(() => {
@@ -65,182 +64,7 @@ export default function ProblemSection() {
           </div>
           
           <div className="relative">
-            {/* Visual Charts Section - For Visual Audience */}
-            <div className="space-y-6 mb-8">
-              {/* Live Metrics Header */}
-              <motion.div 
-                className="flex items-center justify-between p-4 bg-slate-900 border border-slate-700 rounded-lg"
-                initial={{ opacity: 0, y: -20 }}
-                animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: -20 }}
-                transition={{ duration: 0.6 }}
-              >
-                <div className="flex items-center gap-3">
-                  <div className="w-3 h-3 bg-green-500 rounded-full animate-pulse" />
-                  <span className="text-green-400 font-mono text-sm">LIVE GTM ANALYTICS</span>
-                </div>
-                <div className="flex items-center gap-4 text-xs font-mono">
-                  <span className="text-green-300">Pipeline: $12.4M</span>
-                  <span className="text-blue-300">Active: 847</span>
-                  <span className="text-yellow-300">Conv: 23.4%</span>
-                </div>
-              </motion.div>
-
-              {/* Interactive Chart Grid */}
-              <div className="grid md:grid-cols-2 gap-6">
-                {/* Pipeline Value Chart */}
-                <motion.div
-                  className="bg-slate-900 border border-slate-700 rounded-lg p-6"
-                  initial={{ opacity: 0, x: -50 }}
-                  animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -50 }}
-                  transition={{ duration: 0.8, delay: 0.2 }}
-                >
-                  <div className="flex items-center justify-between mb-4">
-                    <h3 className="text-green-400 font-mono text-sm">PIPELINE PROGRESSION</h3>
-                    <TrendingUp className="w-4 h-4 text-green-400" />
-                  </div>
-                  
-                  {/* Animated Bar Chart */}
-                  <div className="space-y-3">
-                    {[
-                      { label: "Discovery", value: 85, amount: "$8.2M", color: "bg-blue-500" },
-                      { label: "Proposal", value: 65, amount: "$2.4M", color: "bg-green-500" },
-                      { label: "Negotiation", value: 45, amount: "$1.8M", color: "bg-yellow-500" },
-                      { label: "Closed Won", value: 25, amount: "$1.2M", color: "bg-emerald-500" }
-                    ].map((stage, i) => (
-                      <div key={i} className="space-y-1">
-                        <div className="flex justify-between text-xs">
-                          <span className="text-gray-300 font-mono">{stage.label}</span>
-                          <span className="text-green-400 font-mono">{stage.amount}</span>
-                        </div>
-                        <div className="bg-slate-800 h-3 rounded-full overflow-hidden">
-                          <motion.div
-                            className={`h-full ${stage.color} rounded-full`}
-                            initial={{ width: 0 }}
-                            animate={isInView ? { width: `${stage.value}%` } : { width: 0 }}
-                            transition={{ duration: 1.2, delay: 0.5 + i * 0.2 }}
-                          />
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </motion.div>
-
-                {/* Activity Heat Map */}
-                <motion.div
-                  className="bg-slate-900 border border-slate-700 rounded-lg p-6"
-                  initial={{ opacity: 0, x: 50 }}
-                  animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: 50 }}
-                  transition={{ duration: 0.8, delay: 0.4 }}
-                >
-                  <div className="flex items-center justify-between mb-4">
-                    <h3 className="text-green-400 font-mono text-sm">ENGAGEMENT HEATMAP</h3>
-                    <Activity className="w-4 h-4 text-green-400" />
-                  </div>
-                  
-                  {/* Circular Progress Indicators */}
-                  <div className="grid grid-cols-2 gap-4">
-                    {[
-                      { label: "Email", value: 87, color: "text-blue-400" },
-                      { label: "Calls", value: 73, color: "text-green-400" },
-                      { label: "LinkedIn", value: 94, color: "text-purple-400" },
-                      { label: "Demos", value: 56, color: "text-yellow-400" }
-                    ].map((metric, i) => (
-                      <div key={i} className="text-center">
-                        <div className="relative w-16 h-16 mx-auto mb-2">
-                          <svg className="w-16 h-16 transform -rotate-90">
-                            <circle
-                              cx="32"
-                              cy="32"
-                              r="28"
-                              stroke="rgb(30 41 59)"
-                              strokeWidth="4"
-                              fill="none"
-                            />
-                            <motion.circle
-                              cx="32"
-                              cy="32"
-                              r="28"
-                              stroke="currentColor"
-                              strokeWidth="4"
-                              fill="none"
-                              strokeLinecap="round"
-                              className={metric.color}
-                              initial={{ strokeDasharray: "0 175.929" }}
-                              animate={isInView ? { 
-                                strokeDasharray: `${metric.value * 1.76} 175.929` 
-                              } : { strokeDasharray: "0 175.929" }}
-                              transition={{ duration: 1.5, delay: 0.8 + i * 0.2 }}
-                            />
-                          </svg>
-                          <div className={`absolute inset-0 flex items-center justify-center text-sm font-mono ${metric.color}`}>
-                            {metric.value}%
-                          </div>
-                        </div>
-                        <div className="text-gray-300 text-xs font-mono">{metric.label}</div>
-                      </div>
-                    ))}
-                  </div>
-                </motion.div>
-              </div>
-
-              {/* Real-time Deal Flow */}
-              <motion.div
-                className="bg-slate-900 border border-slate-700 rounded-lg p-6"
-                initial={{ opacity: 0, y: 50 }}
-                animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
-                transition={{ duration: 0.8, delay: 0.6 }}
-              >
-                <div className="flex items-center justify-between mb-4">
-                  <h3 className="text-green-400 font-mono text-sm">REAL-TIME DEAL FLOW</h3>
-                  <div className="flex items-center gap-2">
-                    <Database className="w-4 h-4 text-green-400" />
-                    <span className="text-green-300 font-mono text-xs">847 Active</span>
-                  </div>
-                </div>
-                
-                {/* Flowing Timeline */}
-                <div className="space-y-2 max-h-32 overflow-hidden">
-                  {[
-                    { time: "14:47", company: "Fortinet", action: "Moved to Proposal", value: "$2.4M", status: "hot" },
-                    { time: "14:45", company: "Palo Alto", action: "Demo Scheduled", value: "$1.8M", status: "warm" },
-                    { time: "14:42", company: "CrowdStrike", action: "Initial Contact", value: "$3.2M", status: "cold" },
-                    { time: "14:39", company: "Zscaler", action: "Contract Signed", value: "$1.1M", status: "won" },
-                    { time: "14:36", company: "SentinelOne", action: "Follow-up Email", value: "$890K", status: "warm" }
-                  ].map((activity, i) => (
-                    <motion.div
-                      key={i}
-                      className="flex items-center justify-between bg-slate-800 p-3 rounded border-l-2 border-green-500"
-                      initial={{ opacity: 0, x: -50 }}
-                      animate={isInView ? { 
-                        opacity: [0, 1, 1, 0.7], 
-                        x: 0 
-                      } : { opacity: 0, x: -50 }}
-                      transition={{ 
-                        duration: 0.8, 
-                        delay: 0.8 + i * 0.15,
-                        opacity: { duration: 2, repeat: Infinity }
-                      }}
-                    >
-                      <div className="flex items-center gap-3">
-                        <div className="text-green-300 font-mono text-xs">{activity.time}</div>
-                        <div className="text-white text-sm font-medium">{activity.company}</div>
-                        <div className="text-gray-400 text-xs">{activity.action}</div>
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <div className={`w-2 h-2 rounded-full ${
-                          activity.status === 'hot' ? 'bg-red-500' :
-                          activity.status === 'warm' ? 'bg-yellow-500' :
-                          activity.status === 'won' ? 'bg-green-500' : 'bg-blue-500'
-                        } animate-pulse`} />
-                        <div className="text-green-400 font-mono text-sm">{activity.value}</div>
-                      </div>
-                    </motion.div>
-                  ))}
-                </div>
-              </motion.div>
-            </div>
-
-            {/* Terminal Section - For Technical Audience */}
+            {/* Dynamic Terminal Dashboard */}
             <Card className="p-6 bg-slate-900 border-slate-700 overflow-hidden">
               {/* Terminal Header */}
               <div className="flex items-center justify-between mb-4 text-green-400 text-xs font-mono">
