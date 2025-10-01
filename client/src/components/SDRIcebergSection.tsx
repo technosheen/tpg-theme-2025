@@ -76,8 +76,8 @@ export default function CompactCostSection() {
             animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
             transition={{ duration: 0.6 }}
           >
-            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-3">Our SDR-as-a-Service solves the...</h2>
-            <p className="text-lg text-muted-foreground">TPG was founded because we saw companies paying over-the-odds for SDR teams.</p>
+            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-3">Why TPG Exists</h2>
+            <p className="text-lg text-muted-foreground">TPG was founded to solve the hidden cost problem in the pipeline generation industry.</p>
           </motion.div>
 
           {/* Cost Summary Bar */}
