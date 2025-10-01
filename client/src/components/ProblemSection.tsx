@@ -122,31 +122,58 @@ export default function ProblemSection() {
                       </motion.div>
                     </div>
                     
-                    {/* Pipeline Velocity */}
-                    <div className="bg-slate-800 border border-slate-700 rounded-lg p-4 mt-4">
-                      <div className="text-sm font-medium text-white mb-3">Pipeline by Stage</div>
-                      <div className="space-y-2.5">
-                        {[
-                          { stage: "Discovery", value: "$3.8M", percentage: 31, color: "bg-blue-500" },
-                          { stage: "Qualification", value: "$3.4M", percentage: 27, color: "bg-purple-500" },
-                          { stage: "Proposal", value: "$2.9M", percentage: 23, color: "bg-indigo-500" },
-                          { stage: "Negotiation", value: "$2.3M", percentage: 19, color: "bg-green-500" }
-                        ].map((item, i) => (
-                          <div key={i} className="space-y-1">
-                            <div className="flex justify-between text-sm">
-                              <span className="text-gray-400">{item.stage}</span>
-                              <span className="text-white font-medium">{item.value}</span>
-                            </div>
-                            <div className="bg-slate-700 h-2 rounded-full">
+                    {/* Pipeline Funnel & Key Metrics */}
+                    <div className="grid grid-cols-2 gap-3 mt-4">
+                      {/* Funnel Chart */}
+                      <div className="bg-slate-800 border border-slate-700 rounded-lg p-4">
+                        <div className="text-sm font-medium text-white mb-4">Pipeline by Stage</div>
+                        <div className="space-y-2">
+                          {[
+                            { stage: "Discovery", value: "$3.8M", width: 100, color: "bg-blue-500" },
+                            { stage: "Qualification", value: "$3.4M", width: 85, color: "bg-purple-500" },
+                            { stage: "Proposal", value: "$2.9M", width: 70, color: "bg-indigo-500" },
+                            { stage: "Negotiation", value: "$2.3M", width: 55, color: "bg-green-500" }
+                          ].map((item, i) => (
+                            <div key={i} className="flex flex-col items-center">
                               <motion.div
-                                className={`h-full ${item.color} rounded-full`}
-                                initial={{ width: "0%" }}
-                                animate={{ width: `${item.percentage}%` }}
-                                transition={{ delay: i * 0.15, duration: 0.8, ease: "easeOut" }}
-                              />
+                                className={`${item.color} rounded h-10 flex items-center justify-center`}
+                                style={{ width: `${item.width}%` }}
+                                initial={{ width: 0 }}
+                                animate={{ width: `${item.width}%` }}
+                                transition={{ delay: i * 0.15, duration: 0.6 }}
+                              >
+                                <span className="text-white text-xs font-medium">{item.stage}</span>
+                              </motion.div>
+                              <span className="text-xs text-gray-400 mt-1">{item.value}</span>
                             </div>
-                          </div>
-                        ))}
+                          ))}
+                        </div>
+                      </div>
+
+                      {/* Top Opportunities */}
+                      <div className="bg-slate-800 border border-slate-700 rounded-lg p-4">
+                        <div className="text-sm font-medium text-white mb-4">Top Opportunities</div>
+                        <div className="space-y-3">
+                          {[
+                            { company: "Acme Corp", value: "$450K", stage: "Negotiation" },
+                            { company: "TechStart", value: "$380K", stage: "Proposal" },
+                            { company: "SecureNet", value: "$295K", stage: "Qualification" }
+                          ].map((item, i) => (
+                            <motion.div
+                              key={i}
+                              className="flex justify-between items-center"
+                              initial={{ opacity: 0, x: 20 }}
+                              animate={{ opacity: 1, x: 0 }}
+                              transition={{ delay: i * 0.1 }}
+                            >
+                              <div>
+                                <div className="text-sm text-white font-medium">{item.company}</div>
+                                <div className="text-xs text-gray-400">{item.stage}</div>
+                              </div>
+                              <div className="text-sm font-bold text-white">{item.value}</div>
+                            </motion.div>
+                          ))}
+                        </div>
                       </div>
                     </div>
                   </motion.div>
@@ -185,31 +212,77 @@ export default function ProblemSection() {
                       ))}
                     </div>
                     
-                    {/* Disposition Breakdown Chart */}
-                    <div className="bg-slate-800 border border-slate-700 rounded-lg p-4 mt-4">
-                      <div className="text-sm font-medium text-white mb-3">Lead Status Distribution</div>
-                      <div className="space-y-2.5">
-                        {[
-                          { label: "Qualified", value: 48, color: "bg-green-500" },
-                          { label: "Nurturing", value: 32, color: "bg-blue-500" },
-                          { label: "Disqualified", value: 15, color: "bg-red-500" },
-                          { label: "Unresponsive", value: 5, color: "bg-gray-500" }
-                        ].map((item, i) => (
-                          <div key={i} className="space-y-1">
-                            <div className="flex justify-between text-sm">
-                              <span className="text-gray-400">{item.label}</span>
-                              <span className="text-white font-medium">{item.value}%</span>
-                            </div>
-                            <div className="bg-slate-700 h-2 rounded-full">
-                              <motion.div
-                                className={`${item.color} h-full rounded-full`}
-                                initial={{ width: "0%" }}
-                                animate={{ width: `${item.value}%` }}
-                                transition={{ delay: 0.2 + i * 0.1, duration: 0.8 }}
-                              />
-                            </div>
+                    {/* Pie Chart & Lead Quality */}
+                    <div className="grid grid-cols-2 gap-3 mt-4">
+                      {/* Pie Chart */}
+                      <div className="bg-slate-800 border border-slate-700 rounded-lg p-4">
+                        <div className="text-sm font-medium text-white mb-4">Lead Status Distribution</div>
+                        <div className="flex items-center justify-center">
+                          <div className="relative w-32 h-32">
+                            {/* Simple pie chart representation using conic gradient */}
+                            <motion.div
+                              className="w-full h-full rounded-full"
+                              style={{
+                                background: `conic-gradient(
+                                  #22c55e 0% 48%,
+                                  #3b82f6 48% 80%,
+                                  #ef4444 80% 95%,
+                                  #6b7280 95% 100%
+                                )`
+                              }}
+                              initial={{ opacity: 0, scale: 0.8 }}
+                              animate={{ opacity: 1, scale: 1 }}
+                              transition={{ duration: 0.6 }}
+                            />
                           </div>
-                        ))}
+                        </div>
+                        <div className="grid grid-cols-2 gap-2 mt-4">
+                          {[
+                            { label: "Qualified", value: "48%", color: "bg-green-500" },
+                            { label: "Nurturing", value: "32%", color: "bg-blue-500" },
+                            { label: "Disqualified", value: "15%", color: "bg-red-500" },
+                            { label: "Unresponsive", value: "5%", color: "bg-gray-500" }
+                          ].map((item, i) => (
+                            <div key={i} className="flex items-center gap-1.5">
+                              <div className={`w-2 h-2 ${item.color} rounded-full`} />
+                              <span className="text-xs text-gray-400">{item.label}</span>
+                              <span className="text-xs text-white font-medium">{item.value}</span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+
+                      {/* Lead Quality Metrics */}
+                      <div className="bg-slate-800 border border-slate-700 rounded-lg p-4">
+                        <div className="text-sm font-medium text-white mb-4">Lead Quality Score</div>
+                        <div className="space-y-3">
+                          {[
+                            { metric: "ICP Match", score: 94, color: "text-green-500" },
+                            { metric: "Engagement", score: 87, color: "text-blue-500" },
+                            { metric: "Intent Signals", score: 82, color: "text-purple-500" },
+                            { metric: "Budget Fit", score: 78, color: "text-indigo-500" }
+                          ].map((item, i) => (
+                            <motion.div
+                              key={i}
+                              initial={{ opacity: 0, x: 20 }}
+                              animate={{ opacity: 1, x: 0 }}
+                              transition={{ delay: i * 0.1 }}
+                            >
+                              <div className="flex justify-between items-center mb-1">
+                                <span className="text-xs text-gray-400">{item.metric}</span>
+                                <span className={`text-sm font-bold ${item.color}`}>{item.score}</span>
+                              </div>
+                              <div className="bg-slate-700 h-1.5 rounded-full overflow-hidden">
+                                <motion.div
+                                  className="h-full bg-gradient-to-r from-blue-500 to-green-500 rounded-full"
+                                  initial={{ width: "0%" }}
+                                  animate={{ width: `${item.score}%` }}
+                                  transition={{ delay: 0.3 + i * 0.1, duration: 0.6 }}
+                                />
+                              </div>
+                            </motion.div>
+                          ))}
+                        </div>
                       </div>
                     </div>
                   </motion.div>
