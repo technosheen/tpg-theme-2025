@@ -41,8 +41,8 @@ export default function ProofBar() {
       tpgHas: true,
     },
     {
-      competitor: "Quantity-focused metrics",
-      tpg: "Proven 3.5x ROI on your investment",
+      competitor: "Quantity focused KPIs",
+      tpg: "Opportunity ROI focused KPIs",
       competitorHas: false,
       tpgHas: true,
     },
@@ -53,19 +53,13 @@ export default function ProofBar() {
       tpgHas: true,
     },
     {
-      competitor: "Higher price point ($14,800+ USD monthly)",
-      tpg: "Greater value at a more competitive price",
-      competitorHas: false,
-      tpgHas: true,
-    },
-    {
       competitor: "No talent acquisition path",
       tpg: "Temp-to-perm flexibility for top performers",
       competitorHas: false,
       tpgHas: true,
     },
     {
-      competitor: "Static technology",
+      competitor: "Legacy technology",
       tpg: "Industry-leading Agentic AI roadmap",
       competitorHas: false,
       tpgHas: true,
