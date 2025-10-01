@@ -236,29 +236,25 @@ export default function ProblemSection() {
                   >
                     <h3 className="text-lg font-semibold text-white mb-4">Pipeline Health</h3>
                     
-                    <div className="space-y-3">
+                    <div className="grid grid-cols-2 gap-3">
                       {[
-                        { metric: "Lead Response Time", value: "< 2 hrs", status: "Excellent", color: "bg-green-500" },
+                        { metric: "Response Time", value: "< 2 hrs", status: "Excellent", color: "bg-green-500" },
                         { metric: "Stage Velocity", value: "6.8 days", status: "Excellent", color: "bg-green-500" },
-                        { metric: "Data Completeness", value: "96%", status: "Strong", color: "bg-green-500" },
-                        { metric: "Stale Leads (>30d)", value: "8%", status: "Good", color: "bg-green-500" }
+                        { metric: "Data Complete", value: "96%", status: "Strong", color: "bg-green-500" },
+                        { metric: "Stale Leads", value: "8%", status: "Good", color: "bg-green-500" }
                       ].map((item, i) => (
                         <motion.div
                           key={i}
                           className="bg-slate-800 border border-slate-700 rounded-lg p-4 hover-elevate"
-                          initial={{ opacity: 0, y: 10 }}
+                          initial={{ opacity: 0, y: 20 }}
                           animate={{ opacity: 1, y: 0 }}
                           transition={{ delay: i * 0.1 }}
                         >
-                          <div className="flex items-center justify-between">
-                            <div className="flex-1">
-                              <div className="text-sm text-gray-400 mb-1">{item.metric}</div>
-                              <div className="text-xl font-bold text-white">{item.value}</div>
-                            </div>
-                            <div className="flex items-center gap-2">
-                              <div className={`w-2 h-2 ${item.color} rounded-full`} />
-                              <span className="text-xs text-gray-400">{item.status}</span>
-                            </div>
+                          <div className="text-xs text-gray-400 mb-1">{item.metric}</div>
+                          <div className="text-2xl font-bold text-white mb-1">{item.value}</div>
+                          <div className="flex items-center gap-1.5">
+                            <div className={`w-1.5 h-1.5 ${item.color} rounded-full`} />
+                            <span className="text-xs text-gray-400">{item.status}</span>
                           </div>
                         </motion.div>
                       ))}
