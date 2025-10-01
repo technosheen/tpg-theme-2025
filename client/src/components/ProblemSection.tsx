@@ -65,7 +65,7 @@ export default function ProblemSection() {
           
           <div className="relative">
             {/* Modern Analytics Dashboard */}
-            <Card className="p-6 overflow-hidden bg-slate-900 border-slate-700">
+            <Card className="p-6 overflow-hidden bg-slate-900 border-slate-700 min-h-[520px] flex flex-col">
               <AnimatePresence mode="wait">
                 {/* Executive Overview */}
                 {currentView === "overview" && (
