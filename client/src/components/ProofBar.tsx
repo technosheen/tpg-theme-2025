@@ -1,6 +1,6 @@
 import { motion, useInView } from "framer-motion";
 import { useRef, useState, useEffect } from "react";
-import { TrendingUp, Activity, Target } from "lucide-react";
+import { Check, X } from "lucide-react";
 
 export default function ProofBar() {
   // todo: remove mock functionality - replace with real client logos
@@ -18,68 +18,59 @@ export default function ProofBar() {
   }
   const completeLogos = extendedLogos.slice(0, 60); // Exactly 60 logos
 
-  const metricsRef = useRef(null);
-  const isInView = useInView(metricsRef, { once: true });
+  const comparisonRef = useRef(null);
+  const isInView = useInView(comparisonRef, { once: true });
 
-  const metrics = [
-    { 
-      value: "3.5x", 
-      label: "average ROI",
-      targetNumber: 3.5,
-      suffix: "x",
-      icon: TrendingUp,
-      color: "from-green-500 to-emerald-600"
+  const comparisonData = [
+    {
+      competitor: "Basic appointment setting",
+      tpg: "Complete SDR-as-a-Service solution",
+      competitorHas: false,
+      tpgHas: true,
     },
-    { 
-      value: "9x", 
-      label: "more activity",
-      targetNumber: 9,
-      suffix: "x", 
-      icon: Activity,
-      color: "from-blue-500 to-cyan-600"
+    {
+      competitor: "Unverified data sources",
+      tpg: "Access to 28+ validated data sources (out of 75 evaluated)",
+      competitorHas: false,
+      tpgHas: true,
     },
-    { 
-      value: "100%", 
-      label: "leads dispositioned",
-      targetNumber: 100,
-      suffix: "%",
-      icon: Target,
-      color: "from-orange-500 to-red-500"
-    }
+    {
+      competitor: "No propensity modeling",
+      tpg: "Sophisticated propensity modeling with 60+ signals",
+      competitorHas: false,
+      tpgHas: true,
+    },
+    {
+      competitor: "Quantity-focused metrics",
+      tpg: "Proven 3.5x ROI on your investment",
+      competitorHas: false,
+      tpgHas: true,
+    },
+    {
+      competitor: "Limited visibility into performance",
+      tpg: "Real-time Control Plane dashboard",
+      competitorHas: false,
+      tpgHas: true,
+    },
+    {
+      competitor: "Higher price point ($14,800+ USD monthly)",
+      tpg: "Greater value at a more competitive price",
+      competitorHas: false,
+      tpgHas: true,
+    },
+    {
+      competitor: "No talent acquisition path",
+      tpg: "Temp-to-perm flexibility for top performers",
+      competitorHas: false,
+      tpgHas: true,
+    },
+    {
+      competitor: "Static technology",
+      tpg: "Industry-leading Agentic AI roadmap",
+      competitorHas: false,
+      tpgHas: true,
+    },
   ];
-
-  // Create animated counters for each metric (fixed number of hooks)
-  const counter1 = useAnimatedCounter(3.5, 2000);
-  const counter2 = useAnimatedCounter(9, 2200);
-  const counter3 = useAnimatedCounter(100, 2400);
-  
-  const counters = [counter1, counter2, counter3];
-
-  // Animated counter hook
-  function useAnimatedCounter(target: number, duration: number = 2000) {
-    const [count, setCount] = useState(0);
-    
-    useEffect(() => {
-      if (!isInView) return;
-      
-      let startTime: number;
-      const animate = (currentTime: number) => {
-        if (!startTime) startTime = currentTime;
-        const progress = Math.min((currentTime - startTime) / duration, 1);
-        
-        const easeOutQuart = 1 - Math.pow(1 - progress, 4);
-        setCount(target * easeOutQuart);
-        
-        if (progress < 1) {
-          requestAnimationFrame(animate);
-        }
-      };
-      
-      requestAnimationFrame(animate);
-    }, [target, duration, isInView]);
-    
-    return count;
-  }
 
   return (
     <section className="py-16 px-8 border-b">
@@ -126,108 +117,95 @@ export default function ProofBar() {
             </div>
           </div>
           
-          <div className="border-t pt-12" ref={metricsRef}>
-            <motion.p 
-              className="text-sm text-muted-foreground font-medium mb-12" 
-              data-testid="text-impact-header"
+          <div className="border-t pt-12" ref={comparisonRef}>
+            <motion.h3 
+              className="text-2xl md:text-3xl font-bold text-center mb-3" 
+              data-testid="text-comparison-header"
               initial={{ opacity: 0, y: 20 }}
               animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
               transition={{ duration: 0.6 }}
             >
-              Impact at a glance
+              See Why Leading Companies Are Making The Switch
+            </motion.h3>
+            <motion.p 
+              className="text-center text-muted-foreground mb-12"
+              initial={{ opacity: 0 }}
+              animate={isInView ? { opacity: 1 } : { opacity: 0 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+            >
+              Compare what you get with TPG versus traditional outsourced SDR providers
             </motion.p>
             
-            <div className="grid md:grid-cols-3 gap-8">
-              {metrics.map((metric, index) => {
-                const currentCount = counters[index];
-                const Icon = metric.icon;
-                
-                return (
+            <div className="max-w-5xl mx-auto">
+              {/* Header Row */}
+              <div className="grid grid-cols-2 gap-6 mb-6">
+                <motion.div
+                  className="text-center p-4 bg-slate-100 rounded-lg border-2 border-slate-300"
+                  initial={{ opacity: 0, x: -30 }}
+                  animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -30 }}
+                  transition={{ duration: 0.6, delay: 0.3 }}
+                >
+                  <h4 className="font-bold text-lg text-slate-700">Other Outsourced Companies</h4>
+                </motion.div>
+                <motion.div
+                  className="text-center p-4 bg-gradient-to-r from-primary/10 to-orange-500/10 rounded-lg border-2 border-primary"
+                  initial={{ opacity: 0, x: 30 }}
+                  animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: 30 }}
+                  transition={{ duration: 0.6, delay: 0.3 }}
+                >
+                  <h4 className="font-bold text-lg text-primary">What You Get With TPG</h4>
+                </motion.div>
+              </div>
+
+              {/* Comparison Rows */}
+              <div className="space-y-3">
+                {comparisonData.map((item, index) => (
                   <motion.div
                     key={index}
-                    className="relative group"
-                    data-testid={`metric-${index}`}
-                    initial={{ opacity: 0, y: 40, scale: 0.8 }}
-                    animate={isInView ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 40, scale: 0.8 }}
-                    transition={{ 
-                      duration: 0.8, 
-                      delay: 0.3 + index * 0.2,
-                      ease: "easeOut"
-                    }}
-                    whileHover={{ 
-                      scale: 1.05, 
-                      y: -5,
-                      transition: { duration: 0.3 }
-                    }}
+                    className="grid grid-cols-2 gap-6 group"
+                    data-testid={`comparison-row-${index}`}
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+                    transition={{ duration: 0.5, delay: 0.4 + index * 0.08 }}
                   >
-                    {/* Background gradient glow effect */}
+                    {/* Competitor Column */}
                     <motion.div
-                      className={`absolute inset-0 bg-gradient-to-br ${metric.color} rounded-2xl opacity-0 blur-xl group-hover:opacity-20 transition-opacity duration-500`}
-                      initial={{ scale: 0.8 }}
-                      animate={{ scale: 1 }}
-                      transition={{ delay: 0.5 + index * 0.2 }}
-                    />
-                    
-                    {/* Card content */}
-                    <div className="relative bg-card border border-border rounded-2xl p-8 text-center hover-elevate transition-all duration-300">
-                      {/* Icon */}
-                      <motion.div
-                        className={`w-12 h-12 mx-auto mb-4 rounded-xl bg-gradient-to-br ${metric.color} flex items-center justify-center`}
-                        initial={{ scale: 0, rotate: -180 }}
-                        animate={isInView ? { scale: 1, rotate: 0 } : { scale: 0, rotate: -180 }}
-                        transition={{ 
-                          duration: 0.6, 
-                          delay: 0.6 + index * 0.2,
-                          type: "spring",
-                          stiffness: 200
-                        }}
-                      >
-                        <Icon className="w-6 h-6 text-white" />
-                      </motion.div>
-                      
-                      {/* Animated number */}
-                      <motion.div 
-                        className="text-4xl font-bold mb-3"
-                        style={{
-                          background: `linear-gradient(135deg, hsl(25 95% 53%), hsl(30 85% 45%))`,
-                          WebkitBackgroundClip: 'text',
-                          WebkitTextFillColor: 'transparent',
-                          backgroundClip: 'text'
-                        }}
-                      >
-                        {metric.suffix === '%' 
-                          ? `${Math.round(currentCount)}${metric.suffix}`
-                          : `${currentCount.toFixed(1)}${metric.suffix}`
-                        }
-                      </motion.div>
-                      
-                      {/* Label */}
-                      <motion.div 
-                        className="text-sm text-muted-foreground font-medium"
-                        initial={{ opacity: 0 }}
-                        animate={isInView ? { opacity: 1 } : { opacity: 0 }}
-                        transition={{ delay: 1 + index * 0.2 }}
-                      >
-                        {metric.label}
-                      </motion.div>
-                      
-                      {/* Subtle pulse effect */}
-                      <motion.div
-                        className={`absolute inset-0 bg-gradient-to-br ${metric.color} rounded-2xl opacity-0`}
-                        animate={{
-                          opacity: [0, 0.1, 0],
-                          scale: [1, 1.02, 1]
-                        }}
-                        transition={{
-                          duration: 3,
-                          repeat: Infinity,
-                          delay: 2 + index * 0.5
-                        }}
-                      />
-                    </div>
+                      className="flex items-start gap-3 p-4 bg-white border border-slate-200 rounded-lg hover-elevate transition-all duration-300"
+                      whileHover={{ scale: 1.02 }}
+                    >
+                      <div className="flex-shrink-0 mt-0.5">
+                        <div className="w-6 h-6 rounded-full bg-red-100 flex items-center justify-center">
+                          <X className="w-4 h-4 text-red-600" />
+                        </div>
+                      </div>
+                      <p className="text-sm text-slate-600 leading-relaxed">{item.competitor}</p>
+                    </motion.div>
+
+                    {/* TPG Column */}
+                    <motion.div
+                      className="flex items-start gap-3 p-4 bg-gradient-to-br from-primary/5 to-orange-50/30 border-2 border-primary/20 rounded-lg hover-elevate transition-all duration-300"
+                      whileHover={{ scale: 1.02 }}
+                    >
+                      <div className="flex-shrink-0 mt-0.5">
+                        <motion.div 
+                          className="w-6 h-6 rounded-full bg-primary flex items-center justify-center"
+                          animate={{
+                            scale: [1, 1.1, 1],
+                          }}
+                          transition={{
+                            duration: 2,
+                            repeat: Infinity,
+                            delay: index * 0.2,
+                          }}
+                        >
+                          <Check className="w-4 h-4 text-white" />
+                        </motion.div>
+                      </div>
+                      <p className="text-sm text-slate-800 font-medium leading-relaxed">{item.tpg}</p>
+                    </motion.div>
                   </motion.div>
-                );
-              })}
+                ))}
+              </div>
             </div>
           </div>
         </div>
