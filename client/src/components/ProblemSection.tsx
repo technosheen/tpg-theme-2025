@@ -65,7 +65,7 @@ export default function ProblemSection() {
           
           <div className="relative">
             {/* Modern Analytics Dashboard */}
-            <Card className="p-6 overflow-hidden">
+            <Card className="p-6 overflow-hidden bg-slate-900 border-slate-700">
               <AnimatePresence mode="wait">
                 {/* Executive Overview */}
                 {currentView === "overview" && (
@@ -77,72 +77,72 @@ export default function ProblemSection() {
                     className="space-y-4"
                   >
                     <div className="flex items-center justify-between mb-4">
-                      <h3 className="text-lg font-semibold text-foreground">Executive Overview</h3>
+                      <h3 className="text-lg font-semibold text-white">Executive Overview</h3>
                       <div className="flex items-center gap-2">
                         <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
-                        <span className="text-sm text-muted-foreground">Live</span>
+                        <span className="text-sm text-gray-400">Live</span>
                       </div>
                     </div>
                     
                     <div className="grid grid-cols-2 gap-3">
                       <motion.div 
-                        className="bg-card border rounded-lg p-4 hover-elevate"
+                        className="bg-slate-800 border border-slate-700 rounded-lg p-4 hover-elevate"
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.1 }}
                       >
-                        <div className="text-xs text-muted-foreground mb-1">Total Pipeline</div>
-                        <div className="text-2xl font-bold text-foreground">$12.4M</div>
-                        <div className="text-xs" style={{ color: 'hsl(25 95% 53%)' }}>↑ 41.2%</div>
+                        <div className="text-xs text-gray-400 mb-1">Total Pipeline</div>
+                        <div className="text-2xl font-bold text-white">$12.4M</div>
+                        <div className="text-xs" style={{ color: 'hsl(25 95% 53%)' }}>↑ 12.4%</div>
                       </motion.div>
                       <motion.div 
-                        className="bg-card border rounded-lg p-4 hover-elevate"
+                        className="bg-slate-800 border border-slate-700 rounded-lg p-4 hover-elevate"
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.15 }}
                       >
-                        <div className="text-xs text-muted-foreground mb-1">Avg Deal Size</div>
-                        <div className="text-2xl font-bold text-foreground">$284K</div>
-                        <div className="text-xs" style={{ color: 'hsl(25 95% 53%)' }}>↑ 18.3%</div>
+                        <div className="text-xs text-gray-400 mb-1">Avg Deal Size</div>
+                        <div className="text-2xl font-bold text-white">$284K</div>
+                        <div className="text-xs" style={{ color: 'hsl(25 95% 53%)' }}>↑ 8.3%</div>
                       </motion.div>
                       <motion.div 
-                        className="bg-card border rounded-lg p-4 hover-elevate"
+                        className="bg-slate-800 border border-slate-700 rounded-lg p-4 hover-elevate"
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.2 }}
                       >
-                        <div className="text-xs text-muted-foreground mb-1">Win Rate</div>
-                        <div className="text-2xl font-bold text-foreground">34.2%</div>
-                        <div className="text-xs" style={{ color: 'hsl(25 95% 53%)' }}>↑ 6.8%</div>
+                        <div className="text-xs text-gray-400 mb-1">Win Rate</div>
+                        <div className="text-2xl font-bold text-white">42.8%</div>
+                        <div className="text-xs" style={{ color: 'hsl(25 95% 53%)' }}>↑ 4.2%</div>
                       </motion.div>
                       <motion.div 
-                        className="bg-card border rounded-lg p-4 hover-elevate"
+                        className="bg-slate-800 border border-slate-700 rounded-lg p-4 hover-elevate"
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.25 }}
                       >
-                        <div className="text-xs text-muted-foreground mb-1">Avg Sales Cycle</div>
-                        <div className="text-2xl font-bold text-foreground">42 days</div>
-                        <div className="text-xs" style={{ color: 'hsl(25 95% 53%)' }}>↓ 12 days</div>
+                        <div className="text-xs text-gray-400 mb-1">Avg Sales Cycle</div>
+                        <div className="text-2xl font-bold text-white">38 days</div>
+                        <div className="text-xs" style={{ color: 'hsl(25 95% 53%)' }}>↓ 8 days</div>
                       </motion.div>
                     </div>
                     
                     {/* Pipeline Velocity */}
-                    <div className="bg-card border rounded-lg p-4 mt-4">
-                      <div className="text-sm font-medium text-foreground mb-3">Pipeline by Stage</div>
+                    <div className="bg-slate-800 border border-slate-700 rounded-lg p-4 mt-4">
+                      <div className="text-sm font-medium text-white mb-3">Pipeline by Stage</div>
                       <div className="space-y-3">
                         {[
-                          { stage: "Discovery", value: "$4.2M", percentage: 34, color: "bg-blue-500" },
-                          { stage: "Qualification", value: "$3.1M", percentage: 25, color: "bg-purple-500" },
-                          { stage: "Proposal", value: "$2.8M", percentage: 23, color: "bg-indigo-500" },
-                          { stage: "Negotiation", value: "$2.3M", percentage: 18, color: "bg-green-500" }
+                          { stage: "Discovery", value: "$3.8M", percentage: 31, color: "bg-blue-500" },
+                          { stage: "Qualification", value: "$3.4M", percentage: 27, color: "bg-purple-500" },
+                          { stage: "Proposal", value: "$2.9M", percentage: 23, color: "bg-indigo-500" },
+                          { stage: "Negotiation", value: "$2.3M", percentage: 19, color: "bg-green-500" }
                         ].map((item, i) => (
                           <div key={i} className="space-y-1">
                             <div className="flex justify-between text-sm">
-                              <span className="text-muted-foreground">{item.stage}</span>
-                              <span className="text-foreground font-medium">{item.value}</span>
+                              <span className="text-gray-400">{item.stage}</span>
+                              <span className="text-white font-medium">{item.value}</span>
                             </div>
-                            <div className="bg-muted h-2.5 rounded-full overflow-hidden">
+                            <div className="bg-slate-700 h-2.5 rounded-full overflow-hidden">
                               <motion.div
                                 className={`h-full ${item.color}`}
                                 initial={{ width: 0 }}
@@ -168,49 +168,49 @@ export default function ProblemSection() {
                   >
                     <div className="flex items-center gap-2 mb-4">
                       <ChevronRight className="w-5 h-5" style={{ color: 'hsl(25 95% 53%)' }} />
-                      <h3 className="text-lg font-semibold text-foreground">Lead Disposition</h3>
+                      <h3 className="text-lg font-semibold text-white">Lead Disposition</h3>
                     </div>
                     
                     <div className="grid grid-cols-2 gap-3">
                       {[
-                        { status: "Qualified", percentage: "42.3%", count: "1,204", color: "bg-green-500" },
-                        { status: "Nurturing", percentage: "28.7%", count: "817", color: "bg-blue-500" },
-                        { status: "Disqualified", percentage: "18.2%", count: "518", color: "bg-red-500" },
-                        { status: "Unresponsive", percentage: "10.8%", count: "308", color: "bg-gray-500" }
+                        { status: "Qualified", percentage: "48.2%", count: "1,372", color: "bg-green-500" },
+                        { status: "Nurturing", percentage: "32.4%", count: "922", color: "bg-blue-500" },
+                        { status: "Disqualified", percentage: "14.8%", count: "421", color: "bg-red-500" },
+                        { status: "Unresponsive", percentage: "4.6%", count: "131", color: "bg-gray-500" }
                       ].map((item, i) => (
                         <motion.div
                           key={i}
-                          className="bg-card border rounded-lg p-4 hover-elevate"
+                          className="bg-slate-800 border border-slate-700 rounded-lg p-4 hover-elevate"
                           initial={{ opacity: 0, scale: 0.9 }}
                           animate={{ opacity: 1, scale: 1 }}
                           transition={{ delay: i * 0.1 }}
                         >
                           <div className="flex items-center justify-between mb-2">
-                            <div className="text-sm text-muted-foreground">{item.status}</div>
+                            <div className="text-sm text-gray-400">{item.status}</div>
                             <div className={`w-2 h-2 ${item.color} rounded-full`} />
                           </div>
-                          <div className="text-2xl font-bold text-foreground mb-1">{item.percentage}</div>
-                          <div className="text-xs text-muted-foreground">{item.count} leads</div>
+                          <div className="text-2xl font-bold text-white mb-1">{item.percentage}</div>
+                          <div className="text-xs text-gray-400">{item.count} leads</div>
                         </motion.div>
                       ))}
                     </div>
                     
                     {/* Disposition Breakdown Chart */}
-                    <div className="bg-card border rounded-lg p-4 mt-4">
-                      <div className="text-sm font-medium text-foreground mb-3">Lead Status Distribution</div>
+                    <div className="bg-slate-800 border border-slate-700 rounded-lg p-4 mt-4">
+                      <div className="text-sm font-medium text-white mb-3">Lead Status Distribution</div>
                       <div className="space-y-3">
                         {[
-                          { label: "Qualified", value: 42.3, color: "bg-green-500" },
-                          { label: "Nurturing", value: 28.7, color: "bg-blue-500" },
-                          { label: "Disqualified", value: 18.2, color: "bg-red-500" },
-                          { label: "Unresponsive", value: 10.8, color: "bg-gray-500" }
+                          { label: "Qualified", value: 48, color: "bg-green-500" },
+                          { label: "Nurturing", value: 32, color: "bg-blue-500" },
+                          { label: "Disqualified", value: 15, color: "bg-red-500" },
+                          { label: "Unresponsive", value: 5, color: "bg-gray-500" }
                         ].map((item, i) => (
                           <div key={i} className="space-y-1">
                             <div className="flex justify-between text-sm">
-                              <span className="text-muted-foreground">{item.label}</span>
-                              <span className="text-foreground font-medium">{item.value}%</span>
+                              <span className="text-gray-400">{item.label}</span>
+                              <span className="text-white font-medium">{item.value}%</span>
                             </div>
-                            <div className="bg-muted h-2.5 rounded-full overflow-hidden">
+                            <div className="bg-slate-700 h-2.5 rounded-full overflow-hidden">
                               <motion.div
                                 className={item.color}
                                 initial={{ width: 0 }}
@@ -234,30 +234,30 @@ export default function ProblemSection() {
                     exit={{ opacity: 0, x: -20 }}
                     className="space-y-4"
                   >
-                    <h3 className="text-lg font-semibold text-foreground mb-4">Pipeline Health</h3>
+                    <h3 className="text-lg font-semibold text-white mb-4">Pipeline Health</h3>
                     
                     <div className="space-y-3">
                       {[
                         { metric: "Lead Response Time", value: "< 2 hrs", status: "Excellent", color: "bg-green-500" },
-                        { metric: "Stage Velocity", value: "8.3 days", status: "Good", color: "bg-blue-500" },
-                        { metric: "Data Completeness", value: "94%", status: "Strong", color: "bg-green-500" },
-                        { metric: "Stale Leads (>30d)", value: "12%", status: "Monitor", color: "bg-yellow-500" }
+                        { metric: "Stage Velocity", value: "6.8 days", status: "Excellent", color: "bg-green-500" },
+                        { metric: "Data Completeness", value: "96%", status: "Strong", color: "bg-green-500" },
+                        { metric: "Stale Leads (>30d)", value: "8%", status: "Good", color: "bg-green-500" }
                       ].map((item, i) => (
                         <motion.div
                           key={i}
-                          className="bg-card border rounded-lg p-4 hover-elevate"
+                          className="bg-slate-800 border border-slate-700 rounded-lg p-4 hover-elevate"
                           initial={{ opacity: 0, y: 10 }}
                           animate={{ opacity: 1, y: 0 }}
                           transition={{ delay: i * 0.1 }}
                         >
                           <div className="flex items-center justify-between">
                             <div className="flex-1">
-                              <div className="text-sm text-muted-foreground mb-1">{item.metric}</div>
-                              <div className="text-xl font-bold text-foreground">{item.value}</div>
+                              <div className="text-sm text-gray-400 mb-1">{item.metric}</div>
+                              <div className="text-xl font-bold text-white">{item.value}</div>
                             </div>
                             <div className="flex items-center gap-2">
                               <div className={`w-2 h-2 ${item.color} rounded-full`} />
-                              <span className="text-xs text-muted-foreground">{item.status}</span>
+                              <span className="text-xs text-gray-400">{item.status}</span>
                             </div>
                           </div>
                         </motion.div>
@@ -265,21 +265,21 @@ export default function ProblemSection() {
                     </div>
                     
                     {/* Conversion Rates */}
-                    <div className="bg-card border rounded-lg p-4 mt-4">
-                      <div className="text-sm font-medium text-foreground mb-3">Stage Conversion Rates</div>
+                    <div className="bg-slate-800 border border-slate-700 rounded-lg p-4 mt-4">
+                      <div className="text-sm font-medium text-white mb-3">Stage Conversion Rates</div>
                       <div className="space-y-3">
                         {[
-                          { from: "Lead → Qualified", rate: 68, color: "bg-blue-500" },
-                          { from: "Qualified → Proposal", rate: 52, color: "bg-purple-500" },
-                          { from: "Proposal → Negotiation", rate: 71, color: "bg-indigo-500" },
-                          { from: "Negotiation → Close", rate: 48, color: "bg-green-500" }
+                          { from: "Lead → Qualified", rate: 72, color: "bg-blue-500" },
+                          { from: "Qualified → Proposal", rate: 58, color: "bg-purple-500" },
+                          { from: "Proposal → Negotiation", rate: 68, color: "bg-indigo-500" },
+                          { from: "Negotiation → Close", rate: 54, color: "bg-green-500" }
                         ].map((item, i) => (
                           <div key={i} className="space-y-1">
                             <div className="flex justify-between text-sm">
-                              <span className="text-muted-foreground">{item.from}</span>
-                              <span className="text-foreground font-medium">{item.rate}%</span>
+                              <span className="text-gray-400">{item.from}</span>
+                              <span className="text-white font-medium">{item.rate}%</span>
                             </div>
-                            <div className="bg-muted h-2 rounded-full overflow-hidden">
+                            <div className="bg-slate-700 h-2 rounded-full overflow-hidden">
                               <motion.div
                                 className={item.color}
                                 initial={{ width: 0 }}
@@ -303,44 +303,44 @@ export default function ProblemSection() {
                     exit={{ opacity: 0, scale: 1.05 }}
                     className="space-y-4"
                   >
-                    <h3 className="text-lg font-semibold text-foreground mb-4">Performance Summary</h3>
+                    <h3 className="text-lg font-semibold text-white mb-4">Performance Summary</h3>
                     
                     <div className="grid grid-cols-2 gap-3">
                       {[
                         { label: "Monthly Quota", value: "$3.2M", color: "bg-blue-500" },
-                        { label: "Forecast", value: "$3.8M", color: "bg-green-500" },
-                        { label: "Booked Revenue", value: "$2.1M", color: "bg-purple-500" },
-                        { label: "At Risk", value: "$420K", color: "bg-red-500" }
+                        { label: "Forecast", value: "$3.4M", color: "bg-green-500" },
+                        { label: "Booked Revenue", value: "$2.8M", color: "bg-purple-500" },
+                        { label: "At Risk", value: "$280K", color: "bg-yellow-500" }
                       ].map((metric, i) => (
                         <motion.div
                           key={i}
-                          className="bg-card border rounded-lg p-4 hover-elevate"
+                          className="bg-slate-800 border border-slate-700 rounded-lg p-4 hover-elevate"
                           initial={{ opacity: 0, y: 20 }}
                           animate={{ opacity: 1, y: 0 }}
                           transition={{ delay: i * 0.1 }}
                         >
                           <div className={`w-3 h-3 ${metric.color} rounded-full mb-2`} />
-                          <div className="text-xl font-bold text-foreground mb-1">{metric.value}</div>
-                          <div className="text-xs text-muted-foreground">{metric.label}</div>
+                          <div className="text-xl font-bold text-white mb-1">{metric.value}</div>
+                          <div className="text-xs text-gray-400">{metric.label}</div>
                         </motion.div>
                       ))}
                     </div>
                     
                     {/* Team Performance */}
-                    <div className="bg-card border rounded-lg p-4 mt-4">
-                      <div className="text-sm font-medium text-foreground mb-3">Team Performance vs Targets</div>
+                    <div className="bg-slate-800 border border-slate-700 rounded-lg p-4 mt-4">
+                      <div className="text-sm font-medium text-white mb-3">Team Performance vs Targets</div>
                       <div className="space-y-3">
                         {[
-                          { team: "Enterprise Sales", achievement: 118, target: "$3.2M", color: "bg-green-500" },
-                          { team: "Mid-Market", achievement: 94, target: "$1.8M", color: "bg-blue-500" },
-                          { team: "SMB", achievement: 86, target: "$950K", color: "bg-yellow-500" }
+                          { team: "Enterprise Sales", achievement: 106, target: "$3.2M", color: "bg-green-500" },
+                          { team: "Mid-Market", achievement: 98, target: "$1.8M", color: "bg-green-500" },
+                          { team: "SMB", achievement: 92, target: "$950K", color: "bg-blue-500" }
                         ].map((item, i) => (
                           <div key={i} className="space-y-1">
                             <div className="flex justify-between text-sm">
-                              <span className="text-muted-foreground">{item.team}</span>
-                              <span className="text-foreground font-medium">{item.achievement}% ({item.target})</span>
+                              <span className="text-gray-400">{item.team}</span>
+                              <span className="text-white font-medium">{item.achievement}% ({item.target})</span>
                             </div>
-                            <div className="bg-muted h-2.5 rounded-full overflow-hidden">
+                            <div className="bg-slate-700 h-2.5 rounded-full overflow-hidden">
                               <motion.div
                                 className={item.color}
                                 initial={{ width: 0 }}
