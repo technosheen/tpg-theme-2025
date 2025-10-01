@@ -136,37 +136,43 @@ export default function ProofBar() {
               Compare what you get with TPG versus traditional outsourced SDR providers
             </motion.p>
             
-            <div className="max-w-6xl mx-auto">
-              {/* Compact Column Labels */}
-              <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-4 xl:grid-cols-6 gap-2 mb-3">
-                {/* Labels repeat for each pair on larger screens */}
-                <div className="text-center py-2 text-xs font-semibold text-slate-500 uppercase tracking-wide">Others</div>
-                <div className="text-center py-2 text-xs font-semibold text-primary uppercase tracking-wide">TPG</div>
-                <div className="hidden md:block text-center py-2 text-xs font-semibold text-slate-500 uppercase tracking-wide">Others</div>
-                <div className="hidden md:block text-center py-2 text-xs font-semibold text-primary uppercase tracking-wide">TPG</div>
-                <div className="hidden xl:block text-center py-2 text-xs font-semibold text-slate-500 uppercase tracking-wide">Others</div>
-                <div className="hidden xl:block text-center py-2 text-xs font-semibold text-primary uppercase tracking-wide">TPG</div>
+            <div className="max-w-4xl mx-auto">
+              {/* Column Headers */}
+              <div className="grid grid-cols-2 gap-0 mb-3 sticky top-0 bg-background z-10">
+                <div className="text-center py-2 px-3 text-xs font-bold text-slate-600 uppercase tracking-wide border-b-2 border-slate-300">
+                  Other Outsourced Companies
+                </div>
+                <div className="text-center py-2 px-3 text-xs font-bold text-primary uppercase tracking-wide border-b-2 border-primary">
+                  What You Get With TPG
+                </div>
               </div>
 
-              {/* Dense Comparison Grid */}
+              {/* Comparison Table */}
               <motion.div
-                className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-4 xl:grid-cols-6 gap-2"
+                className="border border-slate-200 rounded-lg overflow-hidden"
                 initial={{ opacity: 0, y: 16 }}
                 animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
                 transition={{ duration: 0.6, delay: 0.3 }}
               >
                 {comparisonData.map((item, index) => (
-                  <div key={index} className="contents" data-testid={`comparison-row-${index}`}>
-                    {/* Competitor Cell */}
-                    <div className={`flex items-start gap-2 p-2 border-t ${index % 2 === 0 ? 'bg-muted/20' : ''}`}>
-                      <X className="w-4 h-4 text-red-600 flex-shrink-0 mt-0.5" />
-                      <p className="text-[13px] text-slate-600 leading-snug">{item.competitor}</p>
+                  <div 
+                    key={index} 
+                    className={`grid grid-cols-2 ${index % 2 === 0 ? 'bg-slate-50/50' : 'bg-white'} ${index !== comparisonData.length - 1 ? 'border-b border-slate-200' : ''}`}
+                    data-testid={`comparison-row-${index}`}
+                  >
+                    {/* Competitor Column */}
+                    <div className="flex items-start gap-2 p-3 border-r border-slate-200">
+                      <X className="w-3.5 h-3.5 text-red-600 flex-shrink-0 mt-0.5" />
+                      <p className="text-sm text-slate-600 leading-tight">{item.competitor}</p>
                     </div>
 
-                    {/* TPG Cell */}
-                    <div className={`flex items-start gap-2 p-2 border-l-2 border-primary/50 border-t ${index % 2 === 0 ? 'bg-primary/5' : 'bg-primary/[0.02]'}`}>
-                      <Check className="w-4 h-4 text-primary flex-shrink-0 mt-0.5" />
-                      <p className="text-[13px] text-slate-800 font-medium leading-snug">{item.tpg}</p>
+                    {/* TPG Column */}
+                    <div className="flex items-start gap-2 p-3 bg-primary/[0.02]">
+                      <Check className="w-3.5 h-3.5 text-primary flex-shrink-0 mt-0.5" />
+                      <p className="text-sm text-slate-800 leading-tight">
+                        <span className="font-semibold">{item.tpg.split(' ').slice(0, 3).join(' ')}</span>
+                        {item.tpg.split(' ').length > 3 && ` ${item.tpg.split(' ').slice(3).join(' ')}`}
+                      </p>
                     </div>
                   </div>
                 ))}
