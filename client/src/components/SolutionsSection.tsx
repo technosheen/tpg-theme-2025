@@ -9,30 +9,33 @@ export default function SolutionsSection() {
 
   const timelineSteps = [
     {
-      label: "Week 1",
-      title: "Get started.",
+      label: "Step 1",
+      title: "See It All",
+      description: "Gain 100% visibility across your go-to-market efforts. Every lead dispositioned. Every action tracked.",
       items: [
-        "Connect your CRM in five minutes",
-        "Upload your ICP in two minutes",
-        "Kick off outreach in one week"
+        "Complete data capture across all touchpoints",
+        "Real-time tracking of every interaction",
+        "Full attribution across the customer journey"
       ]
     },
     {
-      label: "Week 2-3",
-      title: "Get comfortable.",
+      label: "Step 2",
+      title: "Spot the Patterns",
+      description: "Uncover the plays, behaviors, and disciplines that consistently convert or block progress.",
       items: [
-        "Connect to SDR team and success manager",
-        "Review first campaign performance",
-        "Iterate messaging and targeting"
+        "AI-powered pattern recognition",
+        "Identify what's working and what's not",
+        "Surface hidden opportunities and blockers"
       ]
     },
     {
-      label: "Week 4",
-      title: "Ask why you didn't start sooner.",
+      label: "Step 3",
+      title: "Steer the GTM",
+      description: "Direct people, processes, and investment where they matter most so pipeline turns into predictable revenue.",
       items: [
-        "Pipeline flowing consistently",
-        "Full visibility into every interaction",
-        "Meetings booked with qualified prospects"
+        "Data-driven optimization",
+        "Strategic resource allocation",
+        "Predictable revenue outcomes"
       ]
     }
   ];
@@ -48,10 +51,12 @@ export default function SolutionsSection() {
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
           transition={{ duration: 0.6 }}
         >
-          <p className="text-sm text-muted-foreground mb-3">New pipeline shouldn't take a year to build.</p>
-          <h2 className="text-4xl md:text-5xl font-medium text-foreground max-w-3xl mx-auto" data-testid="text-timeline-headline">
-            Here's what you can get done with TPG in just 4 weeks.
+          <h2 className="text-4xl md:text-5xl font-medium text-foreground max-w-3xl mx-auto mb-4" data-testid="text-timeline-headline">
+            Our Process
           </h2>
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+            A systematic approach to transforming your go-to-market engine into a predictable revenue machine
+          </p>
         </motion.div>
 
         {/* Timeline */}
@@ -109,7 +114,8 @@ export default function SolutionsSection() {
                 transition={{ duration: 0.5, delay: 0.6 + index * 0.1 }}
                 data-testid={`timeline-card-${index}`}
               >
-                <h3 className="text-xl font-medium text-foreground mb-4">{step.title}</h3>
+                <h3 className="text-xl font-medium text-foreground mb-2">{step.title}</h3>
+                <p className="text-sm text-muted-foreground mb-4 leading-relaxed">{step.description}</p>
                 <div className="space-y-3">
                   {step.items.map((item, itemIndex) => (
                     <motion.div
