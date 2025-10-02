@@ -27,11 +27,12 @@ hero-2025.module/
   - Grid layout that adapts to screen size
   - Optimized typography scaling
 
-- **Process Animation:**
+- **Process Animation with SVG Graphics:**
   - Simplified 3-step animation cycle
-  - Step 1: AI Dialer with live call indicator
-  - Step 2: Conversation bubbles
-  - Step 3: Calendar booking interface
+  - Step 1: AI Dialer with prospect list, connection lines, live call indicators, animated waveforms, and neural network background
+  - Step 2: Conversation bubbles with user avatars and phone icon
+  - Step 3: Calendar booking interface with calendar icon, time icon, and arrow icon
+  - All icons use inline SVG for maximum compatibility and styling flexibility
 
 ## Installation
 
