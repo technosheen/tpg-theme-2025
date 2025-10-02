@@ -1,0 +1,10 @@
+{
+  "label": "SDR Iceberg Cost Section 2025",
+  "css_assets": [],
+  "external_js": [],
+  "global": false,
+  "help_text": "Displays the hidden cost problem in pipeline generation with visual cost breakdown and accordion details",
+  "host_template_types": ["PAGE"],
+  "module_id": 123456790,
+  "is_available_for_new_content": true
+}

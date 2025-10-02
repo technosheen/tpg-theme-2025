@@ -1,0 +1,268 @@
+<section class="iceberg-section">
+  <div class="iceberg-container">
+    <div class="iceberg-content">
+      <!-- Section Header -->
+      <div class="section-header" id="sectionHeader">
+        <h2 class="section-title">TPG was founded to solve the hidden cost problem in the pipeline generation industry.</h2>
+      </div>
+
+      <!-- Cost Summary Card -->
+      <div class="cost-summary-card" id="costSummary">
+        <div class="cost-bar-wrapper">
+          <!-- Cost Breakdown Bar -->
+          <div class="cost-bar">
+            <div class="cost-bar-visible" id="visibleBar">
+              <span>Visible: $80K</span>
+            </div>
+            <div class="cost-bar-hidden" id="hiddenBar">
+              <span>Hidden Infrastructure: $220K</span>
+            </div>
+          </div>
+          
+          <!-- Ratio Pill -->
+          <div class="ratio-pill" id="ratioPill">
+            Hidden = 2.75× Visible
+          </div>
+        </div>
+
+        <!-- Total Cost Display -->
+        <div class="total-cost">
+          <span class="total-label">True Total Cost</span>
+          <span class="total-amount">$300K</span>
+        </div>
+      </div>
+
+      <!-- Hidden Cost Breakdown Accordion -->
+      <div class="accordion-wrapper" id="accordionWrapper">
+        <div class="accordion-container">
+          <button class="accordion-trigger" id="accordionTrigger" data-testid="button-expand-hidden-costs">
+            <div class="accordion-trigger-content">
+              <span class="accordion-question">Where does the $220K go?</span>
+              <span class="accordion-meta">(7 cost categories)</span>
+            </div>
+            <svg class="accordion-chevron" id="accordionChevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          
+          <div class="accordion-content" id="accordionContent">
+            <div class="cost-grid">
+              <!-- Cost Category: Management -->
+              <div class="cost-card" data-testid="cost-category-management">
+                <div class="cost-header">
+                  <div class="cost-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                      <circle cx="9" cy="7" r="4"></circle>
+                      <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                      <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                    </svg>
+                  </div>
+                  <div class="cost-info">
+                    <div class="cost-title-row">
+                      <h4 class="cost-label">MANAGEMENT</h4>
+                      <span class="cost-amount">$95K/year</span>
+                    </div>
+                    <p class="cost-description">Dedicated Manager + Ops Support</p>
+                  </div>
+                </div>
+                <div class="cost-details">
+                  <div class="detail-item"><div class="detail-dot"></div><span>$80K+ manager salary</span></div>
+                  <div class="detail-item"><div class="detail-dot"></div><span>Operations overhead</span></div>
+                  <div class="detail-item"><div class="detail-dot"></div><span>Performance tracking</span></div>
+                </div>
+              </div>
+
+              <!-- Cost Category: Data & Tools -->
+              <div class="cost-card" data-testid="cost-category-data-&-tools">
+                <div class="cost-header">
+                  <div class="cost-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                      <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                      <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+                    </svg>
+                  </div>
+                  <div class="cost-info">
+                    <div class="cost-title-row">
+                      <h4 class="cost-label">DATA & TOOLS</h4>
+                      <span class="cost-amount">$25K/year</span>
+                    </div>
+                    <p class="cost-description">Lead databases + enrichment tools</p>
+                  </div>
+                </div>
+                <div class="cost-details">
+                  <div class="detail-item"><div class="detail-dot"></div><span>Multiple data subscriptions</span></div>
+                  <div class="detail-item"><div class="detail-dot"></div><span>Contact verification</span></div>
+                  <div class="detail-item"><div class="detail-dot"></div><span>CRM licensing</span></div>
+                </div>
+              </div>
+
+              <!-- Cost Category: Voice Systems -->
+              <div class="cost-card" data-testid="cost-category-voice-systems">
+                <div class="cost-header">
+                  <div class="cost-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                      <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                      <line x1="12" y1="19" x2="12" y2="23"></line>
+                      <line x1="8" y1="23" x2="16" y2="23"></line>
+                    </svg>
+                  </div>
+                  <div class="cost-info">
+                    <div class="cost-title-row">
+                      <h4 class="cost-label">VOICE SYSTEMS</h4>
+                      <span class="cost-amount">$15K/year</span>
+                    </div>
+                    <p class="cost-description">Dialer + phone infrastructure</p>
+                  </div>
+                </div>
+                <div class="cost-details">
+                  <div class="detail-item"><div class="detail-dot"></div><span>Auto-dialer licensing</span></div>
+                  <div class="detail-item"><div class="detail-dot"></div><span>Phone lines</span></div>
+                  <div class="detail-item"><div class="detail-dot"></div><span>Call recording</span></div>
+                </div>
+              </div>
+
+              <!-- Cost Category: Tech Stack -->
+              <div class="cost-card" data-testid="cost-category-tech-stack">
+                <div class="cost-header">
+                  <div class="cost-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <circle cx="12" cy="12" r="3"></circle>
+                      <path d="M12 1v6m0 6v6m-6-6h6m6 0h6"></path>
+                      <path d="M12 1L7.5 6.5M12 1l4.5 5.5M1 12l5.5-4.5M1 12l5.5 4.5M12 23l-4.5-5.5M12 23l4.5-5.5M23 12l-5.5-4.5M23 12l-5.5 4.5"></path>
+                    </svg>
+                  </div>
+                  <div class="cost-info">
+                    <div class="cost-title-row">
+                      <h4 class="cost-label">TECH STACK</h4>
+                      <span class="cost-amount">$20K/year</span>
+                    </div>
+                    <p class="cost-description">Integration + automation tools</p>
+                  </div>
+                </div>
+                <div class="cost-details">
+                  <div class="detail-item"><div class="detail-dot"></div><span>CRM integration</span></div>
+                  <div class="detail-item"><div class="detail-dot"></div><span>Workflow automation</span></div>
+                  <div class="detail-item"><div class="detail-dot"></div><span>Reporting systems</span></div>
+                </div>
+              </div>
+
+              <!-- Cost Category: Content Creation -->
+              <div class="cost-card" data-testid="cost-category-content-creation">
+                <div class="cost-header">
+                  <div class="cost-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                      <polyline points="14 2 14 8 20 8"></polyline>
+                      <line x1="16" y1="13" x2="8" y2="13"></line>
+                      <line x1="16" y1="17" x2="8" y2="17"></line>
+                      <polyline points="10 9 9 9 8 9"></polyline>
+                    </svg>
+                  </div>
+                  <div class="cost-info">
+                    <div class="cost-title-row">
+                      <h4 class="cost-label">CONTENT CREATION</h4>
+                      <span class="cost-amount">$18K/year</span>
+                    </div>
+                    <p class="cost-description">Messaging + script development</p>
+                  </div>
+                </div>
+                <div class="cost-details">
+                  <div class="detail-item"><div class="detail-dot"></div><span>Email template creation</span></div>
+                  <div class="detail-item"><div class="detail-dot"></div><span>Call script writing</span></div>
+                  <div class="detail-item"><div class="detail-dot"></div><span>A/B testing</span></div>
+                </div>
+              </div>
+
+              <!-- Cost Category: Compliance -->
+              <div class="cost-card" data-testid="cost-category-compliance">
+                <div class="cost-header">
+                  <div class="cost-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <path d="M12 16v-4"></path>
+                      <path d="M12 8h.01"></path>
+                    </svg>
+                  </div>
+                  <div class="cost-info">
+                    <div class="cost-title-row">
+                      <h4 class="cost-label">COMPLIANCE</h4>
+                      <span class="cost-amount">$12K/year</span>
+                    </div>
+                    <p class="cost-description">Legal + regulatory requirements</p>
+                  </div>
+                </div>
+                <div class="cost-details">
+                  <div class="detail-item"><div class="detail-dot"></div><span>TCPA compliance</span></div>
+                  <div class="detail-item"><div class="detail-dot"></div><span>Legal review</span></div>
+                  <div class="detail-item"><div class="detail-dot"></div><span>Training programs</span></div>
+                </div>
+              </div>
+
+              <!-- Cost Category: Backup & Risk -->
+              <div class="cost-card" data-testid="cost-category-backup-&-risk">
+                <div class="cost-header">
+                  <div class="cost-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                    </svg>
+                  </div>
+                  <div class="cost-info">
+                    <div class="cost-title-row">
+                      <h4 class="cost-label">BACKUP & RISK</h4>
+                      <span class="cost-amount">$35K/year</span>
+                    </div>
+                    <p class="cost-description">Coverage for sick days, turnover</p>
+                  </div>
+                </div>
+                <div class="cost-details">
+                  <div class="detail-item"><div class="detail-dot"></div><span>Replacement costs</span></div>
+                  <div class="detail-item"><div class="detail-dot"></div><span>Training new hires</span></div>
+                  <div class="detail-item"><div class="detail-dot"></div><span>Performance gaps</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TPG Solution Card -->
+      <div class="solution-card" id="solutionCard">
+        <div class="solution-content">
+          <h3 class="solution-title">With TPG, You Get Everything</h3>
+          <p class="solution-subtitle">All infrastructure, management, and support included. One transparent price.</p>
+          
+          <!-- Value Props Grid -->
+          <div class="value-props">
+            <div class="value-card">
+              <div class="value-title">All-Inclusive</div>
+              <p class="value-text">Everything covered under one roof</p>
+            </div>
+            <div class="value-card">
+              <div class="value-title">Transparent</div>
+              <p class="value-text">No hidden fees or surprise costs</p>
+            </div>
+            <div class="value-card">
+              <div class="value-title">Proven</div>
+              <p class="value-text">Dedicated team with built-in redundancy</p>
+            </div>
+          </div>
+          
+          <!-- CTA Button -->
+          <button class="solution-cta" data-testid="button-see-solution">
+            <span>See our solution</span>
+            <svg class="cta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+              <polyline points="17 6 23 6 23 12"></polyline>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<link rel="stylesheet" href="module.css">
+<script src="module.js"></script>
