@@ -1,0 +1,109 @@
+<section class="hero-section">
+  <div class="hero-container">
+    <div class="hero-grid">
+      <!-- Left Content -->
+      <div class="hero-content">
+        <div class="hero-text-wrapper">
+          <h1 class="hero-headline" data-testid="text-hero-headline">
+            <div class="headline-part1">{{ module.headline_part1 }}</div>
+            <div class="headline-part2">{{ module.headline_part2 }}</div>
+          </h1>
+          <div class="hero-subheadline" data-testid="text-hero-subhead">
+            {{ module.subheadline }}
+          </div>
+        </div>
+      </div>
+      
+      <!-- Right Animation -->
+      {% if module.show_animation %}
+      <div class="hero-animation-wrapper">
+        <div class="process-animation" id="processAnimation">
+          <!-- Step 1: AI Dialer -->
+          <div class="animation-step active" data-step="1">
+            <div class="dialer-container">
+              <div class="prospect-list">
+                <div class="prospect-item" data-index="0">
+                  <div class="prospect-avatar">👤</div>
+                  <div class="prospect-info">
+                    <div class="prospect-name">John Smith</div>
+                    <div class="prospect-title">CISO, TechCorp</div>
+                  </div>
+                  <div class="pulse-dot"></div>
+                </div>
+                <div class="prospect-item active-call" data-index="1">
+                  <div class="prospect-avatar">👤</div>
+                  <div class="prospect-info">
+                    <div class="prospect-name">Sarah Johnson</div>
+                    <div class="prospect-title">Security Director</div>
+                  </div>
+                  <div class="live-indicator">
+                    <span class="waveform"></span>
+                    <span class="live-text">Live</span>
+                  </div>
+                </div>
+                <div class="prospect-item" data-index="2">
+                  <div class="prospect-avatar">👤</div>
+                  <div class="prospect-info">
+                    <div class="prospect-name">Mike Wilson</div>
+                    <div class="prospect-title">IT Manager</div>
+                  </div>
+                  <div class="pulse-dot"></div>
+                </div>
+              </div>
+              
+              <div class="ai-hub">
+                <div class="ai-circle">AI</div>
+                <div class="ai-status">Live Call</div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Step 2: Conversation -->
+          <div class="animation-step" data-step="2">
+            <div class="conversation-container">
+              <div class="live-call-badge">
+                <span>Live Call</span>
+                <div class="pulse-dot"></div>
+              </div>
+              <div class="message-bubble sales-rep">
+                Hi Sarah! We help cybersecurity companies scale. How's sales going?
+              </div>
+              <div class="message-bubble prospect">
+                Struggling to reach CISOs and security directors.
+              </div>
+              <div class="message-bubble sales-rep">
+                We 3x demo bookings. Quick demo next week?
+              </div>
+            </div>
+          </div>
+          
+          <!-- Step 3: Calendar -->
+          <div class="animation-step" data-step="3">
+            <div class="calendar-container">
+              <div class="calendar-header">October 2025</div>
+              <div class="calendar-grid">
+                <div class="calendar-day">15</div>
+                <div class="calendar-day">16</div>
+                <div class="calendar-day selected">17</div>
+                <div class="calendar-day">18</div>
+              </div>
+              <div class="calendar-time">2:00 PM - 3:00 PM</div>
+              <div class="calendar-button">Book Meeting</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endif %}
+    </div>
+    
+    <!-- CTAs -->
+    <div class="hero-ctas">
+      <a href="{{ module.primary_button_link.href }}" class="hero-btn hero-btn-primary" data-testid="button-talk-to-tpg-hero">
+        {{ module.primary_button_text }}
+      </a>
+      <a href="{{ module.secondary_button_link.href }}" class="hero-btn hero-btn-secondary" data-testid="button-see-how-it-works">
+        {{ module.secondary_button_text }}
+      </a>
+    </div>
+  </div>
+</section>

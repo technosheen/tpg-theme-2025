@@ -1,0 +1,82 @@
+[
+  {
+    "id": "headline_part1",
+    "name": "headline_part1",
+    "label": "Headline Part 1 (Dark Text)",
+    "type": "text",
+    "required": true,
+    "locked": false,
+    "default": "We Help Companies Build",
+    "help_text": "First part of the headline in dark color"
+  },
+  {
+    "id": "headline_part2",
+    "name": "headline_part2",
+    "label": "Headline Part 2 (Orange Highlight)",
+    "type": "text",
+    "required": true,
+    "locked": false,
+    "default": "Predictable Pipeline",
+    "help_text": "Second part of the headline in orange brand color"
+  },
+  {
+    "id": "subheadline",
+    "name": "subheadline",
+    "label": "Subheadline",
+    "type": "richtext",
+    "required": true,
+    "locked": false,
+    "default": "Our SDR-as-a-Service model combines AI-enabled SDR teams with 10+ layers of support functions, 28+ data sources and a full GTM tech stack so our clients can focus on selling.",
+    "help_text": "Description text below the headline"
+  },
+  {
+    "id": "primary_button_text",
+    "name": "primary_button_text",
+    "label": "Primary Button Text",
+    "type": "text",
+    "required": true,
+    "locked": false,
+    "default": "Talk to TPG"
+  },
+  {
+    "id": "primary_button_link",
+    "name": "primary_button_link",
+    "label": "Primary Button Link",
+    "type": "url",
+    "required": true,
+    "locked": false,
+    "default": {
+      "href": "#contact"
+    }
+  },
+  {
+    "id": "secondary_button_text",
+    "name": "secondary_button_text",
+    "label": "Secondary Button Text",
+    "type": "text",
+    "required": true,
+    "locked": false,
+    "default": "See How It Works"
+  },
+  {
+    "id": "secondary_button_link",
+    "name": "secondary_button_link",
+    "label": "Secondary Button Link",
+    "type": "url",
+    "required": true,
+    "locked": false,
+    "default": {
+      "href": "#process"
+    }
+  },
+  {
+    "id": "show_animation",
+    "name": "show_animation",
+    "label": "Show Process Animation",
+    "type": "boolean",
+    "required": false,
+    "locked": false,
+    "default": true,
+    "help_text": "Toggle the animated process visualization on the right side"
+  }
+]

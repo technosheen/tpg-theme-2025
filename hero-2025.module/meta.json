@@ -1,0 +1,15 @@
+{
+  "global": false,
+  "content_types": ["SITE_PAGE", "LANDING_PAGE"],
+  "label": "Hero 2025 - TPG",
+  "is_available_for_new_content": true,
+  "smart_type": "NOT_SMART",
+  "inline_help_text": "Modern hero section with headline, description, CTAs and animated process visualization",
+  "categories": ["content", "hero"],
+  "content_tags": [
+    {
+      "name": "HERO",
+      "source": "USER"
+    }
+  ]
+}
