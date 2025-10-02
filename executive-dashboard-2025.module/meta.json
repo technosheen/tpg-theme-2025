@@ -1,0 +1,19 @@
+{
+  "global": false,
+  "content_types": ["SITE_PAGE", "LANDING_PAGE"],
+  "label": "Executive Dashboard 2025 - TPG",
+  "is_available_for_new_content": true,
+  "smart_type": "NOT_SMART",
+  "inline_help_text": "Bloomberg terminal-style executive dashboard with real-time metrics, charts, and performance visualization",
+  "categories": ["content", "dashboard"],
+  "content_tags": [
+    {
+      "name": "ANALYTICS",
+      "source": "USER"
+    },
+    {
+      "name": "DASHBOARD",
+      "source": "USER"
+    }
+  ]
+}

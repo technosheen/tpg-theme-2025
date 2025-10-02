@@ -1,0 +1,78 @@
+[
+  {
+    "id": "section_title",
+    "name": "section_title",
+    "label": "Section Title",
+    "type": "text",
+    "required": true,
+    "locked": false,
+    "default": "Bloomberg Terminal-Style Reporting",
+    "help_text": "Main section heading"
+  },
+  {
+    "id": "section_subtitle",
+    "name": "section_subtitle",
+    "label": "Section Subtitle",
+    "type": "text",
+    "required": true,
+    "locked": false,
+    "default": "Visibility You've Never Seen Before"
+  },
+  {
+    "id": "description_1",
+    "name": "description_1",
+    "label": "Description Paragraph 1",
+    "type": "richtext",
+    "required": true,
+    "locked": false,
+    "default": "Real-time dashboards with infinite drill-down capabilities. Every interaction, every touchpoint, every conversion tracked and visualized with institutional-grade precision."
+  },
+  {
+    "id": "description_2",
+    "name": "description_2",
+    "label": "Description Paragraph 2",
+    "type": "richtext",
+    "required": true,
+    "locked": false,
+    "default": "From 30,000-foot pipeline overviews to granular activity tracking—click any metric to expose the underlying data streams, attribution models, and performance indicators."
+  },
+  {
+    "id": "highlight_text",
+    "name": "highlight_text",
+    "label": "Highlighted Text",
+    "type": "text",
+    "required": true,
+    "locked": false,
+    "default": "Complete transparency.",
+    "help_text": "Text that will be highlighted in orange"
+  },
+  {
+    "id": "conclusion_text",
+    "name": "conclusion_text",
+    "label": "Conclusion Text",
+    "type": "text",
+    "required": true,
+    "locked": false,
+    "default": "Every dollar tracked. Every decision data-driven."
+  },
+  {
+    "id": "auto_cycle",
+    "name": "auto_cycle",
+    "label": "Auto-Cycle Views",
+    "type": "boolean",
+    "required": false,
+    "locked": false,
+    "default": true,
+    "help_text": "Automatically cycle through dashboard views"
+  },
+  {
+    "id": "cycle_speed",
+    "name": "cycle_speed",
+    "label": "Cycle Speed (seconds)",
+    "type": "number",
+    "required": false,
+    "locked": false,
+    "default": 3.5,
+    "help_text": "How long each view displays before cycling (in seconds)"
+  }
+]
