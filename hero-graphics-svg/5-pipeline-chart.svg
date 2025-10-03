@@ -1,0 +1,46 @@
+<svg width="400" height="280" viewBox="0 0 400 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Chart Title -->
+  <text x="200" y="30" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#111827" text-anchor="middle">3-Month Pipeline Performance</text>
+  
+  <!-- Y-axis labels -->
+  <text x="40" y="70" font-family="Arial, sans-serif" font-size="12" fill="#6b7280">$300K</text>
+  <line x1="55" y1="65" x2="350" y2="65" stroke="#e5e7eb" stroke-width="1" stroke-dasharray="4 2"/>
+  
+  <text x="40" y="120" font-family="Arial, sans-serif" font-size="12" fill="#6b7280">$200K</text>
+  <line x1="55" y1="115" x2="350" y2="115" stroke="#e5e7eb" stroke-width="1" stroke-dasharray="4 2"/>
+  
+  <text x="40" y="170" font-family="Arial, sans-serif" font-size="12" fill="#6b7280">$100K</text>
+  <line x1="55" y1="165" x2="350" y2="165" stroke="#e5e7eb" stroke-width="1" stroke-dasharray="4 2"/>
+  
+  <!-- X-axis baseline -->
+  <line x1="55" y1="215" x2="350" y2="215" stroke="#9ca3af" stroke-width="2"/>
+  
+  <!-- October Bars -->
+  <rect x="90" y="135" width="32" height="80" rx="4" fill="#f97316"/>
+  <rect x="130" y="120" width="32" height="95" rx="4" fill="#22c55e"/>
+  
+  <!-- November Bars -->
+  <rect x="180" y="125" width="32" height="90" rx="4" fill="#f97316"/>
+  <rect x="220" y="105" width="32" height="110" rx="4" fill="#22c55e"/>
+  
+  <!-- December Bars -->
+  <rect x="270" y="115" width="32" height="100" rx="4" fill="#f97316"/>
+  <rect x="310" y="85" width="32" height="130" rx="4" fill="#22c55e"/>
+  
+  <!-- Month Labels -->
+  <text x="111" y="235" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#4b5563" text-anchor="middle">Oct</text>
+  <text x="111" y="250" font-family="Arial, sans-serif" font-size="12" fill="#6b7280" text-anchor="middle">$190K</text>
+  
+  <text x="201" y="235" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#4b5563" text-anchor="middle">Nov</text>
+  <text x="201" y="250" font-family="Arial, sans-serif" font-size="12" fill="#6b7280" text-anchor="middle">$220K</text>
+  
+  <text x="291" y="235" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#4b5563" text-anchor="middle">Dec</text>
+  <text x="291" y="250" font-family="Arial, sans-serif" font-size="12" fill="#6b7280" text-anchor="middle">$260K</text>
+  
+  <!-- Legend -->
+  <circle cx="110" cy="270" r="6" fill="#f97316"/>
+  <text x="125" y="275" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#f97316">Target</text>
+  
+  <circle cx="200" cy="270" r="6" fill="#22c55e"/>
+  <text x="215" y="275" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#22c55e">The Pipeline Group</text>
+</svg>
