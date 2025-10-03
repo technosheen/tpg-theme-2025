@@ -1,213 +1,1095 @@
 (function() {
   'use strict';
 
-  let currentViewIndex = 0;
-  let cycleTimeout = null;
-
-  // View configuration with delays
-  const viewSequence = [
-    { id: 'view-overview', delay: 3000 },
-    { id: 'view-disposition', delay: 3500 },
-    { id: 'view-pipeline', delay: 3500 },
-    { id: 'view-performance', delay: 3500 }
+  // Dashboard animation data (4 views)
+  const dashboardAnimations = [
+    // View 1: Executive Overview - Metrics and funnel
+    {
+      v: "5.7.4",
+      fr: 30,
+      ip: 0,
+      op: 150,
+      w: 600,
+      h: 450,
+      nm: "Executive Overview",
+      ddd: 0,
+      assets: [],
+      layers: [
+        // Metric Card 1
+        {
+          ddd: 0,
+          ind: 1,
+          ty: 4,
+          nm: "Metric 1",
+          sr: 1,
+          ks: {
+            o: { 
+              a: 1,
+              k: [
+                { t: 0, s: [0], e: [100] },
+                { t: 15, s: [100] }
+              ]
+            },
+            p: { 
+              a: 1,
+              k: [
+                { t: 0, s: [100, -20, 0], e: [100, 60, 0] },
+                { t: 15, s: [100, 60, 0] }
+              ]
+            },
+            s: { a: 0, k: [100, 100, 100] }
+          },
+          ao: 0,
+          shapes: [
+            {
+              ty: "gr",
+              it: [
+                {
+                  ty: "rc",
+                  p: { a: 0, k: [0, 0] },
+                  s: { a: 0, k: [120, 60] },
+                  r: { a: 0, k: 6 }
+                },
+                {
+                  ty: "fl",
+                  c: { a: 0, k: [0.117, 0.161, 0.231, 1] },
+                  o: { a: 0, k: 100 }
+                },
+                {
+                  ty: "st",
+                  c: { a: 0, k: [0.2, 0.254, 0.333, 1] },
+                  o: { a: 0, k: 100 },
+                  w: { a: 0, k: 1 }
+                }
+              ]
+            }
+          ],
+          ip: 0,
+          op: 150,
+          st: 0
+        },
+        // Metric Card 2
+        {
+          ddd: 0,
+          ind: 2,
+          ty: 4,
+          nm: "Metric 2",
+          sr: 1,
+          ks: {
+            o: { 
+              a: 1,
+              k: [
+                { t: 0, s: [0] },
+                { t: 5, s: [0], e: [100] },
+                { t: 20, s: [100] }
+              ]
+            },
+            p: { 
+              a: 1,
+              k: [
+                { t: 0, s: [240, -20, 0] },
+                { t: 5, s: [240, -20, 0], e: [240, 60, 0] },
+                { t: 20, s: [240, 60, 0] }
+              ]
+            },
+            s: { a: 0, k: [100, 100, 100] }
+          },
+          ao: 0,
+          shapes: [
+            {
+              ty: "gr",
+              it: [
+                {
+                  ty: "rc",
+                  p: { a: 0, k: [0, 0] },
+                  s: { a: 0, k: [120, 60] },
+                  r: { a: 0, k: 6 }
+                },
+                {
+                  ty: "fl",
+                  c: { a: 0, k: [0.117, 0.161, 0.231, 1] },
+                  o: { a: 0, k: 100 }
+                },
+                {
+                  ty: "st",
+                  c: { a: 0, k: [0.2, 0.254, 0.333, 1] },
+                  o: { a: 0, k: 100 },
+                  w: { a: 0, k: 1 }
+                }
+              ]
+            }
+          ],
+          ip: 0,
+          op: 150,
+          st: 0
+        },
+        // Funnel Bar 1
+        {
+          ddd: 0,
+          ind: 3,
+          ty: 4,
+          nm: "Funnel 1",
+          sr: 1,
+          ks: {
+            o: { 
+              a: 1,
+              k: [
+                { t: 0, s: [0] },
+                { t: 30, s: [0], e: [100] },
+                { t: 40, s: [100] }
+              ]
+            },
+            p: { a: 0, k: [170, 200, 0] },
+            s: { 
+              a: 1,
+              k: [
+                { t: 30, s: [0, 100, 100], e: [100, 100, 100] },
+                { t: 50, s: [100, 100, 100] }
+              ]
+            }
+          },
+          ao: 0,
+          shapes: [
+            {
+              ty: "gr",
+              it: [
+                {
+                  ty: "rc",
+                  p: { a: 0, k: [0, 0] },
+                  s: { a: 0, k: [200, 18] },
+                  r: { a: 0, k: 3 }
+                },
+                {
+                  ty: "fl",
+                  c: { a: 0, k: [0.133, 0.773, 0.365, 1] },
+                  o: { a: 0, k: 100 }
+                }
+              ]
+            }
+          ],
+          ip: 0,
+          op: 150,
+          st: 0
+        },
+        // Funnel Bar 2
+        {
+          ddd: 0,
+          ind: 4,
+          ty: 4,
+          nm: "Funnel 2",
+          sr: 1,
+          ks: {
+            o: { 
+              a: 1,
+              k: [
+                { t: 0, s: [0] },
+                { t: 40, s: [0], e: [100] },
+                { t: 50, s: [100] }
+              ]
+            },
+            p: { a: 0, k: [170, 235, 0] },
+            s: { 
+              a: 1,
+              k: [
+                { t: 40, s: [0, 100, 100], e: [85, 100, 100] },
+                { t: 60, s: [85, 100, 100] }
+              ]
+            }
+          },
+          ao: 0,
+          shapes: [
+            {
+              ty: "gr",
+              it: [
+                {
+                  ty: "rc",
+                  p: { a: 0, k: [0, 0] },
+                  s: { a: 0, k: [200, 18] },
+                  r: { a: 0, k: 3 }
+                },
+                {
+                  ty: "fl",
+                  c: { a: 0, k: [0.373, 0.576, 0.922, 1] },
+                  o: { a: 0, k: 100 }
+                }
+              ]
+            }
+          ],
+          ip: 0,
+          op: 150,
+          st: 0
+        },
+        // Funnel Bar 3
+        {
+          ddd: 0,
+          ind: 5,
+          ty: 4,
+          nm: "Funnel 3",
+          sr: 1,
+          ks: {
+            o: { 
+              a: 1,
+              k: [
+                { t: 0, s: [0] },
+                { t: 50, s: [0], e: [100] },
+                { t: 60, s: [100] }
+              ]
+            },
+            p: { a: 0, k: [170, 270, 0] },
+            s: { 
+              a: 1,
+              k: [
+                { t: 50, s: [0, 100, 100], e: [70, 100, 100] },
+                { t: 70, s: [70, 100, 100] }
+              ]
+            }
+          },
+          ao: 0,
+          shapes: [
+            {
+              ty: "gr",
+              it: [
+                {
+                  ty: "rc",
+                  p: { a: 0, k: [0, 0] },
+                  s: { a: 0, k: [200, 18] },
+                  r: { a: 0, k: 3 }
+                },
+                {
+                  ty: "fl",
+                  c: { a: 0, k: [0.51, 0.333, 0.922, 1] },
+                  o: { a: 0, k: 100 }
+                }
+              ]
+            }
+          ],
+          ip: 0,
+          op: 150,
+          st: 0
+        },
+        // Funnel Bar 4
+        {
+          ddd: 0,
+          ind: 6,
+          ty: 4,
+          nm: "Funnel 4",
+          sr: 1,
+          ks: {
+            o: { 
+              a: 1,
+              k: [
+                { t: 0, s: [0] },
+                { t: 60, s: [0], e: [100] },
+                { t: 70, s: [100] }
+              ]
+            },
+            p: { a: 0, k: [170, 305, 0] },
+            s: { 
+              a: 1,
+              k: [
+                { t: 60, s: [0, 100, 100], e: [55, 100, 100] },
+                { t: 80, s: [55, 100, 100] }
+              ]
+            }
+          },
+          ao: 0,
+          shapes: [
+            {
+              ty: "gr",
+              it: [
+                {
+                  ty: "rc",
+                  p: { a: 0, k: [0, 0] },
+                  s: { a: 0, k: [200, 18] },
+                  r: { a: 0, k: 3 }
+                },
+                {
+                  ty: "fl",
+                  c: { a: 0, k: [0.976, 0.451, 0.086, 1] },
+                  o: { a: 0, k: 100 }
+                }
+              ]
+            }
+          ],
+          ip: 0,
+          op: 150,
+          st: 0
+        }
+      ],
+      markers: []
+    },
+    // View 2: Lead Disposition - Pie chart
+    {
+      v: "5.7.4",
+      fr: 30,
+      ip: 0,
+      op: 120,
+      w: 600,
+      h: 450,
+      nm: "Lead Disposition",
+      ddd: 0,
+      assets: [],
+      layers: [
+        // Pie Segment 1 (Green - 48%)
+        {
+          ddd: 0,
+          ind: 1,
+          ty: 4,
+          nm: "Segment 1",
+          sr: 1,
+          ks: {
+            o: { 
+              a: 1,
+              k: [
+                { t: 0, s: [0], e: [100] },
+                { t: 20, s: [100] }
+              ]
+            },
+            r: { 
+              a: 1,
+              k: [
+                { t: 0, s: [0], e: [173] },
+                { t: 40, s: [173] }
+              ]
+            },
+            p: { a: 0, k: [300, 180, 0] },
+            s: { 
+              a: 1,
+              k: [
+                { t: 0, s: [0, 0, 100], e: [100, 100, 100] },
+                { t: 20, s: [100, 100, 100] }
+              ]
+            }
+          },
+          ao: 0,
+          shapes: [
+            {
+              ty: "gr",
+              it: [
+                {
+                  ty: "el",
+                  p: { a: 0, k: [0, 0] },
+                  s: { a: 0, k: [120, 120] }
+                },
+                {
+                  ty: "fl",
+                  c: { a: 0, k: [0.133, 0.773, 0.365, 1] },
+                  o: { a: 0, k: 100 }
+                }
+              ]
+            }
+          ],
+          ip: 0,
+          op: 120,
+          st: 0
+        },
+        // Pie Segment 2 (Blue - 32%)
+        {
+          ddd: 0,
+          ind: 2,
+          ty: 4,
+          nm: "Segment 2",
+          sr: 1,
+          ks: {
+            o: { 
+              a: 1,
+              k: [
+                { t: 0, s: [0] },
+                { t: 25, s: [0], e: [100] },
+                { t: 35, s: [100] }
+              ]
+            },
+            r: { 
+              a: 1,
+              k: [
+                { t: 25, s: [173], e: [288] },
+                { t: 50, s: [288] }
+              ]
+            },
+            p: { a: 0, k: [300, 180, 0] },
+            s: { 
+              a: 1,
+              k: [
+                { t: 25, s: [0, 0, 100], e: [100, 100, 100] },
+                { t: 35, s: [100, 100, 100] }
+              ]
+            }
+          },
+          ao: 0,
+          shapes: [
+            {
+              ty: "gr",
+              it: [
+                {
+                  ty: "el",
+                  p: { a: 0, k: [0, 0] },
+                  s: { a: 0, k: [120, 120] }
+                },
+                {
+                  ty: "fl",
+                  c: { a: 0, k: [0.373, 0.576, 0.922, 1] },
+                  o: { a: 0, k: 100 }
+                }
+              ]
+            }
+          ],
+          ip: 0,
+          op: 120,
+          st: 0
+        },
+        // Progress Bar 1
+        {
+          ddd: 0,
+          ind: 3,
+          ty: 4,
+          nm: "Progress 1",
+          sr: 1,
+          ks: {
+            o: { 
+              a: 1,
+              k: [
+                { t: 0, s: [0] },
+                { t: 60, s: [0], e: [100] },
+                { t: 70, s: [100] }
+              ]
+            },
+            p: { a: 0, k: [470, 150, 0] },
+            s: { 
+              a: 1,
+              k: [
+                { t: 60, s: [0, 100, 100], e: [94, 100, 100] },
+                { t: 85, s: [94, 100, 100] }
+              ]
+            }
+          },
+          ao: 0,
+          shapes: [
+            {
+              ty: "gr",
+              it: [
+                {
+                  ty: "rc",
+                  p: { a: 0, k: [0, 0] },
+                  s: { a: 0, k: [140, 8] },
+                  r: { a: 0, k: 4 }
+                },
+                {
+                  ty: "fl",
+                  c: { a: 0, k: [0.133, 0.773, 0.365, 1] },
+                  o: { a: 0, k: 100 }
+                }
+              ]
+            }
+          ],
+          ip: 0,
+          op: 120,
+          st: 0
+        },
+        // Progress Bar 2
+        {
+          ddd: 0,
+          ind: 4,
+          ty: 4,
+          nm: "Progress 2",
+          sr: 1,
+          ks: {
+            o: { 
+              a: 1,
+              k: [
+                { t: 0, s: [0] },
+                { t: 65, s: [0], e: [100] },
+                { t: 75, s: [100] }
+              ]
+            },
+            p: { a: 0, k: [470, 190, 0] },
+            s: { 
+              a: 1,
+              k: [
+                { t: 65, s: [0, 100, 100], e: [87, 100, 100] },
+                { t: 90, s: [87, 100, 100] }
+              ]
+            }
+          },
+          ao: 0,
+          shapes: [
+            {
+              ty: "gr",
+              it: [
+                {
+                  ty: "rc",
+                  p: { a: 0, k: [0, 0] },
+                  s: { a: 0, k: [140, 8] },
+                  r: { a: 0, k: 4 }
+                },
+                {
+                  ty: "fl",
+                  c: { a: 0, k: [0.373, 0.576, 0.922, 1] },
+                  o: { a: 0, k: 100 }
+                }
+              ]
+            }
+          ],
+          ip: 0,
+          op: 120,
+          st: 0
+        }
+      ],
+      markers: []
+    },
+    // View 3: Pipeline Health - Conversion bars
+    {
+      v: "5.7.4",
+      fr: 30,
+      ip: 0,
+      op: 150,
+      w: 600,
+      h: 450,
+      nm: "Pipeline Health",
+      ddd: 0,
+      assets: [],
+      layers: [
+        // Conversion Bar 1
+        {
+          ddd: 0,
+          ind: 1,
+          ty: 4,
+          nm: "Conv 1",
+          sr: 1,
+          ks: {
+            o: { 
+              a: 1,
+              k: [
+                { t: 0, s: [0] },
+                { t: 20, s: [0], e: [100] },
+                { t: 30, s: [100] }
+              ]
+            },
+            p: { a: 0, k: [300, 120, 0] },
+            s: { 
+              a: 1,
+              k: [
+                { t: 20, s: [0, 100, 100], e: [72, 100, 100] },
+                { t: 50, s: [72, 100, 100] }
+              ]
+            }
+          },
+          ao: 0,
+          shapes: [
+            {
+              ty: "gr",
+              it: [
+                {
+                  ty: "rc",
+                  p: { a: 0, k: [0, 0] },
+                  s: { a: 0, k: [400, 22] },
+                  r: { a: 0, k: 4 }
+                },
+                {
+                  ty: "fl",
+                  c: { a: 0, k: [0.373, 0.576, 0.922, 1] },
+                  o: { a: 0, k: 100 }
+                }
+              ]
+            }
+          ],
+          ip: 0,
+          op: 150,
+          st: 0
+        },
+        // Conversion Bar 2
+        {
+          ddd: 0,
+          ind: 2,
+          ty: 4,
+          nm: "Conv 2",
+          sr: 1,
+          ks: {
+            o: { 
+              a: 1,
+              k: [
+                { t: 0, s: [0] },
+                { t: 35, s: [0], e: [100] },
+                { t: 45, s: [100] }
+              ]
+            },
+            p: { a: 0, k: [300, 180, 0] },
+            s: { 
+              a: 1,
+              k: [
+                { t: 35, s: [0, 100, 100], e: [58, 100, 100] },
+                { t: 65, s: [58, 100, 100] }
+              ]
+            }
+          },
+          ao: 0,
+          shapes: [
+            {
+              ty: "gr",
+              it: [
+                {
+                  ty: "rc",
+                  p: { a: 0, k: [0, 0] },
+                  s: { a: 0, k: [400, 22] },
+                  r: { a: 0, k: 4 }
+                },
+                {
+                  ty: "fl",
+                  c: { a: 0, k: [0.51, 0.333, 0.922, 1] },
+                  o: { a: 0, k: 100 }
+                }
+              ]
+            }
+          ],
+          ip: 0,
+          op: 150,
+          st: 0
+        },
+        // Conversion Bar 3
+        {
+          ddd: 0,
+          ind: 3,
+          ty: 4,
+          nm: "Conv 3",
+          sr: 1,
+          ks: {
+            o: { 
+              a: 1,
+              k: [
+                { t: 0, s: [0] },
+                { t: 50, s: [0], e: [100] },
+                { t: 60, s: [100] }
+              ]
+            },
+            p: { a: 0, k: [300, 240, 0] },
+            s: { 
+              a: 1,
+              k: [
+                { t: 50, s: [0, 100, 100], e: [68, 100, 100] },
+                { t: 80, s: [68, 100, 100] }
+              ]
+            }
+          },
+          ao: 0,
+          shapes: [
+            {
+              ty: "gr",
+              it: [
+                {
+                  ty: "rc",
+                  p: { a: 0, k: [0, 0] },
+                  s: { a: 0, k: [400, 22] },
+                  r: { a: 0, k: 4 }
+                },
+                {
+                  ty: "fl",
+                  c: { a: 0, k: [0.298, 0.447, 0.69, 1] },
+                  o: { a: 0, k: 100 }
+                }
+              ]
+            }
+          ],
+          ip: 0,
+          op: 150,
+          st: 0
+        },
+        // Conversion Bar 4
+        {
+          ddd: 0,
+          ind: 4,
+          ty: 4,
+          nm: "Conv 4",
+          sr: 1,
+          ks: {
+            o: { 
+              a: 1,
+              k: [
+                { t: 0, s: [0] },
+                { t: 65, s: [0], e: [100] },
+                { t: 75, s: [100] }
+              ]
+            },
+            p: { a: 0, k: [300, 300, 0] },
+            s: { 
+              a: 1,
+              k: [
+                { t: 65, s: [0, 100, 100], e: [54, 100, 100] },
+                { t: 95, s: [54, 100, 100] }
+              ]
+            }
+          },
+          ao: 0,
+          shapes: [
+            {
+              ty: "gr",
+              it: [
+                {
+                  ty: "rc",
+                  p: { a: 0, k: [0, 0] },
+                  s: { a: 0, k: [400, 22] },
+                  r: { a: 0, k: 4 }
+                },
+                {
+                  ty: "fl",
+                  c: { a: 0, k: [0.133, 0.773, 0.365, 1] },
+                  o: { a: 0, k: 100 }
+                }
+              ]
+            }
+          ],
+          ip: 0,
+          op: 150,
+          st: 0
+        }
+      ],
+      markers: []
+    },
+    // View 4: Performance Summary - Team bars
+    {
+      v: "5.7.4",
+      fr: 30,
+      ip: 0,
+      op: 150,
+      w: 600,
+      h: 450,
+      nm: "Performance",
+      ddd: 0,
+      assets: [],
+      layers: [
+        // Team Bar 1 (Enterprise - 106%)
+        {
+          ddd: 0,
+          ind: 1,
+          ty: 4,
+          nm: "Team 1",
+          sr: 1,
+          ks: {
+            o: { 
+              a: 1,
+              k: [
+                { t: 0, s: [0] },
+                { t: 20, s: [0], e: [100] },
+                { t: 30, s: [100] }
+              ]
+            },
+            p: { a: 0, k: [300, 120, 0] },
+            s: { 
+              a: 1,
+              k: [
+                { t: 20, s: [0, 100, 100], e: [100, 100, 100] },
+                { t: 50, s: [100, 100, 100] }
+              ]
+            }
+          },
+          ao: 0,
+          shapes: [
+            {
+              ty: "gr",
+              it: [
+                {
+                  ty: "rc",
+                  p: { a: 0, k: [0, 0] },
+                  s: { a: 0, k: [450, 24] },
+                  r: { a: 0, k: 4 }
+                },
+                {
+                  ty: "fl",
+                  c: { a: 0, k: [0.133, 0.773, 0.365, 1] },
+                  o: { a: 0, k: 100 }
+                }
+              ]
+            }
+          ],
+          ip: 0,
+          op: 150,
+          st: 0
+        },
+        // Success Badge 1
+        {
+          ddd: 0,
+          ind: 2,
+          ty: 4,
+          nm: "Badge 1",
+          sr: 1,
+          ks: {
+            o: { 
+              a: 1,
+              k: [
+                { t: 0, s: [0] },
+                { t: 35, s: [0], e: [100] },
+                { t: 42, s: [100] }
+              ]
+            },
+            r: { 
+              a: 1,
+              k: [
+                { t: 35, s: [-20], e: [5] },
+                { t: 40, s: [5], e: [-5] },
+                { t: 45, s: [-5], e: [0] },
+                { t: 50, s: [0] }
+              ]
+            },
+            p: { a: 0, k: [520, 120, 0] },
+            s: { 
+              a: 1,
+              k: [
+                { t: 35, s: [0, 0, 100], e: [120, 120, 100] },
+                { t: 40, s: [120, 120, 100], e: [100, 100, 100] },
+                { t: 45, s: [100, 100, 100] }
+              ]
+            }
+          },
+          ao: 0,
+          shapes: [
+            {
+              ty: "gr",
+              it: [
+                {
+                  ty: "el",
+                  p: { a: 0, k: [0, 0] },
+                  s: { a: 0, k: [18, 18] }
+                },
+                {
+                  ty: "fl",
+                  c: { a: 0, k: [0.133, 0.773, 0.365, 1] },
+                  o: { a: 0, k: 100 }
+                }
+              ]
+            }
+          ],
+          ip: 0,
+          op: 150,
+          st: 0
+        },
+        // Team Bar 2 (Mid-Market - 98%)
+        {
+          ddd: 0,
+          ind: 3,
+          ty: 4,
+          nm: "Team 2",
+          sr: 1,
+          ks: {
+            o: { 
+              a: 1,
+              k: [
+                { t: 0, s: [0] },
+                { t: 35, s: [0], e: [100] },
+                { t: 45, s: [100] }
+              ]
+            },
+            p: { a: 0, k: [300, 190, 0] },
+            s: { 
+              a: 1,
+              k: [
+                { t: 35, s: [0, 100, 100], e: [98, 100, 100] },
+                { t: 65, s: [98, 100, 100] }
+              ]
+            }
+          },
+          ao: 0,
+          shapes: [
+            {
+              ty: "gr",
+              it: [
+                {
+                  ty: "rc",
+                  p: { a: 0, k: [0, 0] },
+                  s: { a: 0, k: [450, 24] },
+                  r: { a: 0, k: 4 }
+                },
+                {
+                  ty: "fl",
+                  c: { a: 0, k: [0.133, 0.773, 0.365, 1] },
+                  o: { a: 0, k: 100 }
+                }
+              ]
+            }
+          ],
+          ip: 0,
+          op: 150,
+          st: 0
+        },
+        // Team Bar 3 (SMB - 92%)
+        {
+          ddd: 0,
+          ind: 4,
+          ty: 4,
+          nm: "Team 3",
+          sr: 1,
+          ks: {
+            o: { 
+              a: 1,
+              k: [
+                { t: 0, s: [0] },
+                { t: 50, s: [0], e: [100] },
+                { t: 60, s: [100] }
+              ]
+            },
+            p: { a: 0, k: [300, 260, 0] },
+            s: { 
+              a: 1,
+              k: [
+                { t: 50, s: [0, 100, 100], e: [92, 100, 100] },
+                { t: 80, s: [92, 100, 100] }
+              ]
+            }
+          },
+          ao: 0,
+          shapes: [
+            {
+              ty: "gr",
+              it: [
+                {
+                  ty: "rc",
+                  p: { a: 0, k: [0, 0] },
+                  s: { a: 0, k: [450, 24] },
+                  r: { a: 0, k: 4 }
+                },
+                {
+                  ty: "fl",
+                  c: { a: 0, k: [0.373, 0.576, 0.922, 1] },
+                  o: { a: 0, k: 100 }
+                }
+              ]
+            }
+          ],
+          ip: 0,
+          op: 150,
+          st: 0
+        },
+        // Team Bar 4 (Channel - 88%)
+        {
+          ddd: 0,
+          ind: 5,
+          ty: 4,
+          nm: "Team 4",
+          sr: 1,
+          ks: {
+            o: { 
+              a: 1,
+              k: [
+                { t: 0, s: [0] },
+                { t: 65, s: [0], e: [100] },
+                { t: 75, s: [100] }
+              ]
+            },
+            p: { a: 0, k: [300, 330, 0] },
+            s: { 
+              a: 1,
+              k: [
+                { t: 65, s: [0, 100, 100], e: [88, 100, 100] },
+                { t: 95, s: [88, 100, 100] }
+              ]
+            }
+          },
+          ao: 0,
+          shapes: [
+            {
+              ty: "gr",
+              it: [
+                {
+                  ty: "rc",
+                  p: { a: 0, k: [0, 0] },
+                  s: { a: 0, k: [450, 24] },
+                  r: { a: 0, k: 4 }
+                },
+                {
+                  ty: "fl",
+                  c: { a: 0, k: [0.373, 0.576, 0.922, 1] },
+                  o: { a: 0, k: 100 }
+                }
+              ]
+            }
+          ],
+          ip: 0,
+          op: 150,
+          st: 0
+        }
+      ],
+      markers: []
+    }
   ];
 
-  // Animate elements when view becomes active
-  function animateViewElements(viewId) {
-    const view = document.getElementById(viewId);
-    if (!view) return;
+  let currentAnimation = null;
+  let currentViewIndex = 0;
+  let cycleInterval = null;
 
-    // Animate metric cards
-    const metricCards = view.querySelectorAll('.metric-card');
-    metricCards.forEach((card, index) => {
-      const delay = parseFloat(card.getAttribute('data-delay') || 0);
-      setTimeout(() => {
-        card.classList.add('animate-in');
-      }, delay * 1000);
-    });
+  function loadDashboardView(index) {
+    const container = document.getElementById('dashboardLottieAnimation');
+    if (!container) return;
 
-    // Animate funnel bars (Overview view)
-    const funnelItems = view.querySelectorAll('.funnel-item');
-    funnelItems.forEach((item, index) => {
-      const delay = parseFloat(item.getAttribute('data-delay') || 0);
-      setTimeout(() => {
-        item.classList.add('animate-in');
-        const bar = item.querySelector('.funnel-bar');
-        if (bar) {
-          const width = bar.getAttribute('data-width');
-          bar.style.width = width + '%';
-          bar.classList.add('animated');
-        }
-      }, delay * 1000);
-    });
-
-    // Animate opportunity items (Overview view)
-    const oppItems = view.querySelectorAll('.opportunity-item');
-    oppItems.forEach((item, index) => {
-      const delay = parseFloat(item.getAttribute('data-delay') || 0);
-      setTimeout(() => {
-        item.classList.add('animate-in');
-      }, delay * 1000);
-    });
-
-    // Animate pie chart (Disposition view)
-    const pieChart = view.querySelector('.pie-chart');
-    if (pieChart) {
-      setTimeout(() => {
-        pieChart.classList.add('animate-in');
-      }, 100);
+    // Destroy previous animation
+    if (currentAnimation) {
+      currentAnimation.destroy();
     }
 
-    // Animate quality items (Disposition view)
-    const qualityItems = view.querySelectorAll('.quality-item');
-    qualityItems.forEach((item, index) => {
-      const delay = parseFloat(item.getAttribute('data-delay') || 0);
-      setTimeout(() => {
-        item.classList.add('animate-in');
-        const progressFill = item.querySelector('.progress-fill');
-        if (progressFill) {
-          const width = progressFill.getAttribute('data-width');
-          progressFill.style.width = width + '%';
-          progressFill.classList.add('animated');
-        }
-      }, (0.3 + delay) * 1000);
+    // Load new animation
+    currentAnimation = lottie.loadAnimation({
+      container: container,
+      renderer: 'svg',
+      loop: true,
+      autoplay: true,
+      animationData: dashboardAnimations[index]
     });
 
-    // Animate conversion bars (Pipeline view)
-    const conversionItems = view.querySelectorAll('.conversion-item');
-    conversionItems.forEach((item, index) => {
-      setTimeout(() => {
-        const fill = item.querySelector('.conversion-fill');
-        if (fill) {
-          const width = fill.getAttribute('data-width');
-          fill.style.width = width + '%';
-          fill.classList.add('animated');
-        }
-      }, (0.2 + index * 0.1) * 1000);
-    });
+    // Update indicators
+    updateIndicators(index);
+  }
 
-    // Animate team bars (Performance view)
-    const teamItems = view.querySelectorAll('.team-item');
-    teamItems.forEach((item, index) => {
-      setTimeout(() => {
-        const fill = item.querySelector('.team-fill');
-        if (fill) {
-          const width = fill.getAttribute('data-width');
-          fill.style.width = width + '%';
-          fill.classList.add('animated');
-        }
-      }, (0.2 + index * 0.1) * 1000);
+  function updateIndicators(activeIndex) {
+    const indicators = document.querySelectorAll('.view-indicator');
+    indicators.forEach((indicator, i) => {
+      if (i === activeIndex) {
+        indicator.classList.add('active');
+      } else {
+        indicator.classList.remove('active');
+      }
     });
   }
 
-  // Reset animations for a view
-  function resetViewAnimations(viewId) {
-    const view = document.getElementById(viewId);
-    if (!view) return;
-
-    // Reset metric cards
-    view.querySelectorAll('.metric-card').forEach(card => {
-      card.classList.remove('animate-in');
-    });
-
-    // Reset funnel items
-    view.querySelectorAll('.funnel-item').forEach(item => {
-      item.classList.remove('animate-in');
-      const bar = item.querySelector('.funnel-bar');
-      if (bar) {
-        bar.style.width = '0';
-        bar.classList.remove('animated');
-      }
-    });
-
-    // Reset opportunity items
-    view.querySelectorAll('.opportunity-item').forEach(item => {
-      item.classList.remove('animate-in');
-    });
-
-    // Reset pie chart
-    const pieChart = view.querySelector('.pie-chart');
-    if (pieChart) {
-      pieChart.classList.remove('animate-in');
-    }
-
-    // Reset quality items
-    view.querySelectorAll('.quality-item').forEach(item => {
-      item.classList.remove('animate-in');
-      const progressFill = item.querySelector('.progress-fill');
-      if (progressFill) {
-        progressFill.style.width = '0';
-        progressFill.classList.remove('animated');
-      }
-    });
-
-    // Reset conversion bars
-    view.querySelectorAll('.conversion-fill').forEach(fill => {
-      fill.style.width = '0';
-      fill.classList.remove('animated');
-    });
-
-    // Reset team bars
-    view.querySelectorAll('.team-fill').forEach(fill => {
-      fill.style.width = '0';
-      fill.classList.remove('animated');
-    });
-  }
-
-  // Switch to a specific view
-  function switchToView(index) {
-    // Remove active class from all views
-    viewSequence.forEach((view, i) => {
-      const element = document.getElementById(view.id);
-      if (element) {
-        element.classList.remove('active');
-        if (i !== index) {
-          resetViewAnimations(view.id);
-        }
-      }
-    });
-
-    // Add active class to current view
-    const currentView = viewSequence[index];
-    const currentElement = document.getElementById(currentView.id);
-    if (currentElement) {
-      currentElement.classList.add('active');
-      
-      // Animate elements in the view
-      setTimeout(() => {
-        animateViewElements(currentView.id);
-      }, 100);
-    }
-  }
-
-  // Cycle through views
   function cycleViews() {
-    switchToView(currentViewIndex);
-
-    const currentView = viewSequence[currentViewIndex];
-    cycleTimeout = setTimeout(() => {
-      currentViewIndex = (currentViewIndex + 1) % viewSequence.length;
-      cycleViews();
-    }, currentView.delay);
+    currentViewIndex = (currentViewIndex + 1) % dashboardAnimations.length;
+    loadDashboardView(currentViewIndex);
   }
 
-  // Initialize the dashboard cycling
   function init() {
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', function() {
-        cycleViews();
-      });
-    } else {
-      cycleViews();
+    if (!window.lottie) {
+      console.error('Lottie library not loaded');
+      return;
     }
+
+    // Load first view
+    loadDashboardView(0);
+
+    // Setup indicator click handlers
+    const indicators = document.querySelectorAll('.view-indicator');
+    indicators.forEach((indicator, index) => {
+      indicator.addEventListener('click', function() {
+        clearInterval(cycleInterval);
+        currentViewIndex = index;
+        loadDashboardView(index);
+        // Restart cycling after manual selection
+        cycleInterval = setInterval(cycleViews, 4000);
+      });
+    });
+
+    // Start auto-cycling
+    cycleInterval = setInterval(cycleViews, 4000);
   }
 
-  // Clean up on page unload
+  // Initialize when DOM is ready
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+
+  // Cleanup on page unload
   window.addEventListener('beforeunload', function() {
-    if (cycleTimeout) {
-      clearTimeout(cycleTimeout);
+    if (cycleInterval) {
+      clearInterval(cycleInterval);
+    }
+    if (currentAnimation) {
+      currentAnimation.destroy();
     }
   });
-
-  init();
 })();

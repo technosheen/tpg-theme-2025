@@ -26,294 +26,25 @@
         </div>
       </div>
 
-      <!-- Right Column: Dashboard -->
+      <!-- Right Column: Dashboard with Lottie -->
       <div class="dashboard-column">
         <div class="dashboard-card">
-          <!-- Dashboard View 1: Executive Overview -->
-          <div class="dashboard-view" id="view-overview">
-            <div class="view-header">
-              <h3 class="view-title">Executive Overview</h3>
+          <!-- Lottie Animation Container -->
+          <div id="dashboardLottieAnimation"></div>
+          
+          <!-- View Indicators -->
+          <div class="view-indicators">
+            <div class="view-indicator active" data-view="0">
+              <span class="indicator-label">Overview</span>
             </div>
-            
-            <div class="metrics-grid-2">
-              <div class="metric-card" data-delay="0.1">
-                <div class="metric-label">Total Pipeline</div>
-                <div class="metric-value">$12.4M</div>
-                <div class="metric-change">↑ 12.4%</div>
-              </div>
-              <div class="metric-card" data-delay="0.15">
-                <div class="metric-label">Avg Deal Size</div>
-                <div class="metric-value">$284K</div>
-                <div class="metric-change">↑ 8.3%</div>
-              </div>
-              <div class="metric-card" data-delay="0.2">
-                <div class="metric-label">Win Rate</div>
-                <div class="metric-value">42.8%</div>
-                <div class="metric-change">↑ 4.2%</div>
-              </div>
-              <div class="metric-card" data-delay="0.25">
-                <div class="metric-label">Avg Sales Cycle</div>
-                <div class="metric-value">38 days</div>
-                <div class="metric-change">↓ 8 days</div>
-              </div>
+            <div class="view-indicator" data-view="1">
+              <span class="indicator-label">Leads</span>
             </div>
-            
-            <div class="chart-grid">
-              <div class="chart-card">
-                <div class="chart-title">Pipeline by Stage</div>
-                <div class="funnel-chart">
-                  <div class="funnel-item" data-delay="0">
-                    <div class="funnel-bar funnel-bar-1" data-width="100"></div>
-                    <span class="funnel-value">$3.8M</span>
-                  </div>
-                  <div class="funnel-item" data-delay="0.15">
-                    <div class="funnel-bar funnel-bar-2" data-width="85"></div>
-                    <span class="funnel-value">$3.4M</span>
-                  </div>
-                  <div class="funnel-item" data-delay="0.3">
-                    <div class="funnel-bar funnel-bar-3" data-width="70"></div>
-                    <span class="funnel-value">$2.9M</span>
-                  </div>
-                  <div class="funnel-item" data-delay="0.45">
-                    <div class="funnel-bar funnel-bar-4" data-width="55"></div>
-                    <span class="funnel-value">$2.3M</span>
-                  </div>
-                </div>
-              </div>
-
-              <div class="chart-card">
-                <div class="chart-title">Top Opportunities</div>
-                <div class="opportunity-list">
-                  <div class="opportunity-item" data-delay="0">
-                    <div>
-                      <div class="opp-company">Acme Corp</div>
-                      <div class="opp-stage">Negotiation</div>
-                    </div>
-                    <div class="opp-value">$450K</div>
-                  </div>
-                  <div class="opportunity-item" data-delay="0.1">
-                    <div>
-                      <div class="opp-company">TechStart</div>
-                      <div class="opp-stage">Proposal</div>
-                    </div>
-                    <div class="opp-value">$380K</div>
-                  </div>
-                  <div class="opportunity-item" data-delay="0.2">
-                    <div>
-                      <div class="opp-company">SecureNet</div>
-                      <div class="opp-stage">Qualification</div>
-                    </div>
-                    <div class="opp-value">$295K</div>
-                  </div>
-                </div>
-              </div>
+            <div class="view-indicator" data-view="2">
+              <span class="indicator-label">Pipeline</span>
             </div>
-          </div>
-
-          <!-- Dashboard View 2: Lead Disposition -->
-          <div class="dashboard-view" id="view-disposition">
-            <div class="view-header">
-              <h3 class="view-title">Lead Disposition</h3>
-            </div>
-            
-            <div class="metrics-grid-2">
-              <div class="metric-card" data-delay="0">
-                <div class="metric-label">Qualified</div>
-                <div class="metric-value">48.2%</div>
-                <div class="metric-sublabel">1,372 leads</div>
-              </div>
-              <div class="metric-card" data-delay="0.1">
-                <div class="metric-label">Nurturing</div>
-                <div class="metric-value">32.4%</div>
-                <div class="metric-sublabel">922 leads</div>
-              </div>
-              <div class="metric-card" data-delay="0.2">
-                <div class="metric-label">Disqualified</div>
-                <div class="metric-value">14.8%</div>
-                <div class="metric-sublabel">421 leads</div>
-              </div>
-              <div class="metric-card" data-delay="0.3">
-                <div class="metric-label">Unresponsive</div>
-                <div class="metric-value">4.6%</div>
-                <div class="metric-sublabel">131 leads</div>
-              </div>
-            </div>
-            
-            <div class="chart-grid">
-              <div class="chart-card">
-                <div class="chart-title">Lead Status Distribution</div>
-                <div class="pie-wrapper">
-                  <div class="pie-chart"></div>
-                </div>
-                <div class="pie-legend">
-                  <div class="legend-item"><div class="legend-dot legend-green"></div><span class="legend-label">Qualified</span><span class="legend-value">48%</span></div>
-                  <div class="legend-item"><div class="legend-dot legend-blue"></div><span class="legend-label">Nurturing</span><span class="legend-value">32%</span></div>
-                  <div class="legend-item"><div class="legend-dot legend-red"></div><span class="legend-label">Disqualified</span><span class="legend-value">15%</span></div>
-                  <div class="legend-item"><div class="legend-dot legend-gray"></div><span class="legend-label">Unresponsive</span><span class="legend-value">5%</span></div>
-                </div>
-              </div>
-
-              <div class="chart-card">
-                <div class="chart-title">Lead Quality Score</div>
-                <div class="quality-bars">
-                  <div class="quality-item" data-delay="0">
-                    <div class="quality-header">
-                      <span class="quality-label">ICP Match</span>
-                      <span class="quality-score quality-green">94</span>
-                    </div>
-                    <div class="progress-bar"><div class="progress-fill" data-width="94"></div></div>
-                  </div>
-                  <div class="quality-item" data-delay="0.1">
-                    <div class="quality-header">
-                      <span class="quality-label">Engagement</span>
-                      <span class="quality-score quality-blue">87</span>
-                    </div>
-                    <div class="progress-bar"><div class="progress-fill" data-width="87"></div></div>
-                  </div>
-                  <div class="quality-item" data-delay="0.2">
-                    <div class="quality-header">
-                      <span class="quality-label">Intent Signals</span>
-                      <span class="quality-score quality-purple">82</span>
-                    </div>
-                    <div class="progress-bar"><div class="progress-fill" data-width="82"></div></div>
-                  </div>
-                  <div class="quality-item" data-delay="0.3">
-                    <div class="quality-header">
-                      <span class="quality-label">Budget Fit</span>
-                      <span class="quality-score quality-indigo">78</span>
-                    </div>
-                    <div class="progress-bar"><div class="progress-fill" data-width="78"></div></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Dashboard View 3: Pipeline Health -->
-          <div class="dashboard-view" id="view-pipeline">
-            <div class="view-header">
-              <h3 class="view-title">Pipeline Health</h3>
-            </div>
-            
-            <div class="metrics-grid-2">
-              <div class="metric-card" data-delay="0">
-                <div class="metric-label">Response Time</div>
-                <div class="metric-value">&lt; 2 hrs</div>
-                <div class="status-badge"><div class="status-dot"></div><span>Excellent</span></div>
-              </div>
-              <div class="metric-card" data-delay="0.1">
-                <div class="metric-label">Stage Velocity</div>
-                <div class="metric-value">6.8 days</div>
-                <div class="status-badge"><div class="status-dot"></div><span>Excellent</span></div>
-              </div>
-              <div class="metric-card" data-delay="0.2">
-                <div class="metric-label">Data Complete</div>
-                <div class="metric-value">96%</div>
-                <div class="status-badge"><div class="status-dot"></div><span>Strong</span></div>
-              </div>
-              <div class="metric-card" data-delay="0.3">
-                <div class="metric-label">Stale Leads</div>
-                <div class="metric-value">8%</div>
-                <div class="status-badge"><div class="status-dot"></div><span>Good</span></div>
-              </div>
-            </div>
-            
-            <div class="full-chart-card">
-              <div class="chart-title">Stage Conversion Rates</div>
-              <div class="conversion-bars">
-                <div class="conversion-item">
-                  <div class="conversion-header">
-                    <span class="conversion-label">Lead → Qualified</span>
-                    <span class="conversion-value">72%</span>
-                  </div>
-                  <div class="conversion-bar"><div class="conversion-fill conversion-blue" data-width="72"></div></div>
-                </div>
-                <div class="conversion-item">
-                  <div class="conversion-header">
-                    <span class="conversion-label">Qualified → Proposal</span>
-                    <span class="conversion-value">58%</span>
-                  </div>
-                  <div class="conversion-bar"><div class="conversion-fill conversion-purple" data-width="58"></div></div>
-                </div>
-                <div class="conversion-item">
-                  <div class="conversion-header">
-                    <span class="conversion-label">Proposal → Negotiation</span>
-                    <span class="conversion-value">68%</span>
-                  </div>
-                  <div class="conversion-bar"><div class="conversion-fill conversion-indigo" data-width="68"></div></div>
-                </div>
-                <div class="conversion-item">
-                  <div class="conversion-header">
-                    <span class="conversion-label">Negotiation → Close</span>
-                    <span class="conversion-value">54%</span>
-                  </div>
-                  <div class="conversion-bar"><div class="conversion-fill conversion-green" data-width="54"></div></div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Dashboard View 4: Performance Summary -->
-          <div class="dashboard-view" id="view-performance">
-            <div class="view-header">
-              <h3 class="view-title">Performance Summary</h3>
-            </div>
-            
-            <div class="metrics-grid-2">
-              <div class="metric-card" data-delay="0">
-                <div class="metric-label">Monthly Quota</div>
-                <div class="metric-value">$3.2M</div>
-                <div class="metric-sublabel">Target</div>
-              </div>
-              <div class="metric-card" data-delay="0.1">
-                <div class="metric-label">Forecast</div>
-                <div class="metric-value">$3.4M</div>
-                <div class="metric-sublabel">Target</div>
-              </div>
-              <div class="metric-card" data-delay="0.2">
-                <div class="metric-label">Booked Revenue</div>
-                <div class="metric-value">$2.8M</div>
-                <div class="metric-sublabel">Target</div>
-              </div>
-              <div class="metric-card" data-delay="0.3">
-                <div class="metric-label">At Risk</div>
-                <div class="metric-value">$280K</div>
-                <div class="metric-sublabel">Target</div>
-              </div>
-            </div>
-            
-            <div class="full-chart-card">
-              <div class="chart-title">Team Performance vs Targets</div>
-              <div class="team-performance">
-                <div class="team-item">
-                  <div class="team-header">
-                    <span class="team-label">Enterprise Sales</span>
-                    <span class="team-value">106% ($3.2M)</span>
-                  </div>
-                  <div class="team-bar"><div class="team-fill team-green" data-width="100"></div></div>
-                </div>
-                <div class="team-item">
-                  <div class="team-header">
-                    <span class="team-label">Mid-Market</span>
-                    <span class="team-value">98% ($1.8M)</span>
-                  </div>
-                  <div class="team-bar"><div class="team-fill team-green" data-width="98"></div></div>
-                </div>
-                <div class="team-item">
-                  <div class="team-header">
-                    <span class="team-label">SMB</span>
-                    <span class="team-value">92% ($950K)</span>
-                  </div>
-                  <div class="team-bar"><div class="team-fill team-blue" data-width="92"></div></div>
-                </div>
-                <div class="team-item">
-                  <div class="team-header">
-                    <span class="team-label">Channel Partners</span>
-                    <span class="team-value">88% ($720K)</span>
-                  </div>
-                  <div class="team-bar"><div class="team-fill team-blue" data-width="88"></div></div>
-                </div>
-              </div>
+            <div class="view-indicator" data-view="3">
+              <span class="indicator-label">Performance</span>
             </div>
           </div>
         </div>
@@ -323,4 +54,5 @@
 </section>
 
 <link rel="stylesheet" href="module.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
 <script src="module.js"></script>
