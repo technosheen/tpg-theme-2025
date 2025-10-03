@@ -1,10 +1,11 @@
 /* Hero Section Styles */
 .hero-section {
   padding: 5rem 2rem;
+  position: relative;
 }
 
 .hero-container {
-  max-width: 1200px;
+  max-width: 72rem;
   margin: 0 auto;
 }
 
@@ -13,6 +14,7 @@
   grid-template-columns: 1fr;
   gap: 3rem;
   align-items: center;
+  margin-bottom: 3rem;
 }
 
 @media (min-width: 1024px) {
@@ -21,7 +23,7 @@
   }
 }
 
-/* Content */
+/* Left Content */
 .hero-content {
   display: flex;
   flex-direction: column;
@@ -66,16 +68,68 @@
 .hero-subheadline {
   font-size: 1.125rem;
   color: #6b7280;
-  line-height: 1.75;
+  line-height: 1.6;
+}
+
+/* Lottie Animation Container */
+.hero-animation-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 500px;
+}
+
+.lottie-container {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+}
+
+#heroLottieAnimation {
+  width: 100%;
+  height: 500px;
+}
+
+/* Animation Indicators */
+.animation-indicators {
+  position: absolute;
+  bottom: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 0.5rem;
+  z-index: 10;
+}
+
+.indicator {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: hsl(220, 8%, 60%);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.indicator.active {
+  width: 1.5rem;
+  border-radius: 0.25rem;
+  background: hsl(25, 95%, 53%);
+  transform: scale(1.2);
+}
+
+.indicator:hover {
+  background: hsl(25, 95%, 53%);
+  transform: scale(1.1);
 }
 
 /* CTAs */
 .hero-ctas {
-  margin-top: 3rem;
   display: flex;
   flex-direction: column;
   gap: 1rem;
   justify-content: center;
+  align-items: center;
 }
 
 @media (min-width: 640px) {
@@ -89,487 +143,36 @@
   align-items: center;
   justify-content: center;
   padding: 0.75rem 2rem;
-  font-size: 1rem;
+  font-size: 1.125rem;
   font-weight: 500;
-  border-radius: 0.375rem;
+  border-radius: 0.5rem;
   text-decoration: none;
-  transition: all 0.2s;
-  min-height: 2.75rem;
+  transition: all 0.2s ease;
+  min-height: 3rem;
+  white-space: nowrap;
 }
 
 .hero-btn-primary {
   background-color: hsl(25, 95%, 53%);
   color: white;
-  border: 1px solid hsl(25, 95%, 53%);
+  border: 2px solid hsl(25, 95%, 53%);
 }
 
 .hero-btn-primary:hover {
   background-color: hsl(25, 95%, 48%);
-  transform: translateY(-1px);
+  border-color: hsl(25, 95%, 48%);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(249, 115, 22, 0.3);
 }
 
 .hero-btn-secondary {
   background-color: transparent;
-  color: #262626;
-  border: 1px solid #d1d5db;
+  color: hsl(25, 95%, 53%);
+  border: 2px solid hsl(25, 95%, 53%);
 }
 
 .hero-btn-secondary:hover {
-  background-color: #f9fafb;
-  border-color: #9ca3af;
-}
-
-/* Animation Wrapper */
-.hero-animation-wrapper {
-  position: relative;
-  width: 100%;
-  max-width: 600px;
-  margin: 0 auto;
-}
-
-.process-animation {
-  position: relative;
-  width: 100%;
-  height: 500px;
-  overflow: hidden;
-}
-
-.animation-step {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  opacity: 0;
-  transform: translateX(30px);
-  transition: opacity 0.4s, transform 0.4s;
-}
-
-.animation-step.active {
-  opacity: 1;
-  transform: translateX(0);
-}
-
-/* AI Dialer Step */
-.dialer-container {
-  display: flex;
-  align-items: center;
-  gap: 3rem;
-}
-
-.prospect-list {
-  background: white;
-  border: 2px solid #e5e7eb;
-  border-radius: 0.5rem;
-  padding: 1rem;
-  width: 240px;
-}
-
-.prospect-item {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.5rem;
-  margin-bottom: 0.5rem;
-  background: #f9fafb;
-  border-radius: 0.375rem;
-  border-left: 3px solid transparent;
-  position: relative;
-  transition: all 0.3s ease;
-}
-
-.prospect-item.active-call {
-  background: #d1fae5;
-  border-left-color: #10b981;
-}
-
-/* Connection Lines */
-.connection-line {
-  position: absolute;
-  right: 100%;
-  top: 50%;
-  width: 2rem;
-  height: 2px;
-  background: #d1d5db;
-  transform: translateY(-50%);
-  transition: background 0.3s ease;
-}
-
-.connection-line::after {
-  content: '';
-  position: absolute;
-  right: -4px;
-  top: 50%;
-  width: 6px;
-  height: 6px;
-  background: hsl(25, 95%, 53%);
-  border-radius: 50%;
-  transform: translateY(-50%);
-  animation: pulse 2s infinite;
-}
-
-.connection-line.active {
-  background: #10b981;
-}
-
-.connection-line.active::after {
-  background: #10b981;
-}
-
-.prospect-avatar {
-  width: 1.5rem;
-  height: 1.5rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #6b7280;
-  background: #e5e7eb;
-  border-radius: 50%;
-  padding: 0.125rem;
-  transition: all 0.3s ease;
-}
-
-.prospect-item.active-call .prospect-avatar {
-  color: #059669;
-  background: #a7f3d0;
-}
-
-.prospect-info {
-  flex: 1;
-}
-
-.prospect-name {
-  font-size: 0.75rem;
-  font-weight: 500;
-  color: #1f2937;
-}
-
-.prospect-title {
-  font-size: 0.625rem;
-  color: #6b7280;
-}
-
-.pulse-dot {
-  width: 0.5rem;
-  height: 0.5rem;
-  background: hsl(25, 95%, 53%);
-  border-radius: 50%;
-  animation: pulse 2s infinite;
-}
-
-.live-indicator {
-  display: flex;
-  align-items: center;
-  gap: 0.375rem;
-  background: #d1fae5;
-  padding: 0.25rem 0.5rem;
-  border-radius: 9999px;
-}
-
-.waveform {
-  display: flex;
-  align-items: center;
-  gap: 2px;
-  height: 12px;
-}
-
-.waveform .bar {
-  width: 2px;
-  height: 6px;
-  background: #10b981;
-  border-radius: 1px;
-  animation: waveBar 0.8s infinite;
-}
-
-.waveform .bar:nth-child(1) {
-  animation-delay: 0s;
-}
-
-.waveform .bar:nth-child(2) {
-  animation-delay: 0.15s;
-}
-
-.waveform .bar:nth-child(3) {
-  animation-delay: 0.3s;
-}
-
-.live-text {
-  font-size: 0.625rem;
-  font-weight: 500;
-  color: #059669;
-}
-
-.ai-hub {
-  text-align: center;
-}
-
-.ai-circle {
-  position: relative;
-  width: 7rem;
-  height: 4rem;
-  background: linear-gradient(135deg, hsl(220, 100%, 50%), hsl(260, 100%, 60%));
-  border-radius: 1rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  color: white;
-  margin-bottom: 1rem;
-  overflow: hidden;
-  box-shadow: 0 0 30px hsla(25, 95%, 53%, 0.3);
-}
-
-.neural-bg {
-  position: absolute;
-  inset: 0;
-  background-image: 
-    radial-gradient(circle at 20% 20%, rgba(255,255,255,0.2) 1px, transparent 1px),
-    radial-gradient(circle at 80% 80%, rgba(255,255,255,0.2) 1px, transparent 1px);
-  background-size: 20px 20px;
-  opacity: 0.3;
-  animation: neuralMove 4s linear infinite;
-}
-
-.ai-icon {
-  position: relative;
-  z-index: 1;
-  color: white;
-  opacity: 0.3;
-  position: absolute;
-}
-
-.ai-text {
-  position: relative;
-  z-index: 2;
-  font-weight: bold;
-  font-size: 1.25rem;
-  letter-spacing: 0.1em;
-}
-
-.ai-status {
-  display: flex;
-  align-items: center;
-  gap: 0.375rem;
-  font-size: 0.75rem;
-  color: #059669;
-  font-weight: 500;
-  background: #d1fae5;
-  padding: 0.25rem 0.75rem;
-  border-radius: 9999px;
-  display: inline-flex;
-}
-
-.status-dot {
-  width: 6px;
-  height: 6px;
-  background: #10b981;
-  border-radius: 50%;
-  animation: pulse 2s infinite;
-}
-
-/* Conversation Step */
-.conversation-container {
-  width: 100%;
-  max-width: 400px;
-  padding: 1rem;
-}
-
-.live-call-badge {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  margin-bottom: 1.5rem;
-  font-size: 0.75rem;
-  color: #6b7280;
-}
-
-.live-call-badge svg {
-  color: #10b981;
-}
-
-.message-bubble {
-  position: relative;
-  padding: 0.75rem 1rem;
-  padding-left: 2.25rem;
-  border-radius: 0.5rem;
-  margin-bottom: 0.75rem;
-  font-size: 0.875rem;
-  max-width: 85%;
-  animation: slideIn 0.4s;
-  line-height: 1.5;
-}
-
-.message-icon {
-  position: absolute;
-  left: 0.625rem;
-  top: 0.75rem;
-  opacity: 0.6;
-}
-
-.message-bubble.sales-rep {
-  background: #d1fae5;
-  color: #065f46;
-  margin-left: auto;
-  border-bottom-right-radius: 0.25rem;
-}
-
-.message-bubble.sales-rep .message-icon {
-  color: #059669;
-}
-
-.message-bubble.prospect {
-  background: #dbeafe;
-  color: #1e3a8a;
-  border-bottom-left-radius: 0.25rem;
-}
-
-.message-bubble.prospect .message-icon {
-  color: #2563eb;
-}
-
-/* Calendar Step */
-.calendar-container {
-  background: white;
-  border: 2px solid #e5e7eb;
-  border-radius: 0.5rem;
-  padding: 1.5rem;
-  width: 280px;
-}
-
-.calendar-header {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  font-weight: 600;
-  margin-bottom: 1.25rem;
-  color: #1f2937;
-}
-
-.calendar-header svg {
-  color: #6b7280;
-}
-
-.calendar-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 0.5rem;
-  margin-bottom: 1rem;
-}
-
-.calendar-day {
-  position: relative;
-  aspect-ratio: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 0.375rem;
-  background: #f9fafb;
-  cursor: pointer;
-  transition: all 0.2s;
-  font-weight: 500;
-  color: #4b5563;
-}
-
-.calendar-day:hover {
-  background: #f3f4f6;
-}
-
-.calendar-day.selected {
-  background: hsl(25, 95%, 53%);
-  color: white;
-  transform: scale(1.05);
-}
-
-.selected-marker {
-  position: absolute;
-  bottom: 0.25rem;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 4px;
-  height: 4px;
-  background: white;
-  border-radius: 50%;
-}
-
-.calendar-time {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  font-size: 0.875rem;
-  color: #6b7280;
-  margin-bottom: 1.25rem;
-}
-
-.calendar-time svg {
-  color: #9ca3af;
-}
-
-.calendar-button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  width: 100%;
-  padding: 0.75rem;
-  background: hsl(25, 95%, 53%);
-  color: white;
-  border-radius: 0.375rem;
-  font-weight: 500;
-  cursor: pointer;
-  transition: all 0.2s;
-  border: none;
-}
-
-.calendar-button:hover {
-  background: hsl(25, 95%, 48%);
-  transform: translateY(-1px);
-}
-
-.calendar-button svg {
-  transition: transform 0.2s;
-}
-
-.calendar-button:hover svg {
-  transform: translateX(2px);
-}
-
-/* Animations */
-@keyframes pulse {
-  0%, 100% { opacity: 0.6; transform: scale(1); }
-  50% { opacity: 1; transform: scale(1.2); }
-}
-
-@keyframes waveBar {
-  0%, 100% { 
-    transform: scaleY(1); 
-  }
-  50% { 
-    transform: scaleY(2); 
-  }
-}
-
-@keyframes neuralMove {
-  0% {
-    background-position: 0% 0%;
-  }
-  100% {
-    background-position: 100% 100%;
-  }
-}
-
-@keyframes slideIn {
-  from {
-    opacity: 0;
-    transform: translateX(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
+  background-color: hsl(25, 95%, 97%);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(249, 115, 22, 0.15);
 }
