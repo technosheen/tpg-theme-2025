@@ -349,8 +349,10 @@ export default function Contact() {
                   </div>
                   <div className="space-y-3">
                     {[
+                      { label: "Email + Phone + LinkedIn", value: 42, benchmark: 22 },
                       { label: "Email + LinkedIn", value: 34, benchmark: 18 },
                       { label: "Phone + Email", value: 28, benchmark: 15 },
+                      { label: "Phone", value: 18, benchmark: 10 },
                       { label: "Email Only", value: 12, benchmark: 8 }
                     ].map((item) => (
                       <div key={item.label} className="space-y-1">
