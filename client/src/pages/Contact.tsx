@@ -68,7 +68,7 @@ export default function Contact() {
             <div className="grid lg:grid-cols-2 gap-16 items-start">
               {/* LEFT COLUMN */}
               <div className="space-y-12">
-                <div className="space-y-8">
+                <div className="space-y-6">
                   <div className="inline-block">
                     <span className="text-sm font-medium text-muted-foreground uppercase tracking-wide" data-testid="text-label">
                       Schedule a Call
@@ -80,19 +80,6 @@ export default function Contact() {
                   <p className="text-lg text-muted-foreground leading-relaxed" data-testid="text-contact-subheadline">
                     Schedule a strategy session with our team to see how The Pipeline Group delivers full visibility into your revenue engine.
                   </p>
-                  <div className="grid grid-cols-3 gap-3 pt-4">
-                    {["Broadcom", "Island", "Seagate", "HID Global", "Hexagon ETQ", "LRN"].map((logo, index) => (
-                      <div 
-                        key={index}
-                        className="bg-muted/30 border border-border rounded-md px-3 py-2 flex items-center justify-center min-h-[48px]"
-                        data-testid={`logo-${index}`}
-                      >
-                        <span className="text-xs text-muted-foreground font-medium text-center">
-                          {logo}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
                 </div>
 
                 <div className="space-y-4">
@@ -115,6 +102,20 @@ export default function Contact() {
                       <p className="text-base text-muted-foreground">Custom strategy for eliminating pipeline leaks in your business</p>
                     </div>
                   </div>
+                </div>
+
+                <div className="grid grid-cols-3 gap-3">
+                  {["Broadcom", "Island", "Seagate", "HID Global", "Hexagon ETQ", "LRN"].map((logo, index) => (
+                    <div 
+                      key={index}
+                      className="bg-muted/30 border border-border rounded-md px-3 py-2 flex items-center justify-center min-h-[48px]"
+                      data-testid={`logo-${index}`}
+                    >
+                      <span className="text-xs text-muted-foreground font-medium text-center">
+                        {logo}
+                      </span>
+                    </div>
+                  ))}
                 </div>
 
                 <div className="pt-8 border-t">
