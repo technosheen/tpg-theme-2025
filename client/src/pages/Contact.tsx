@@ -69,11 +69,6 @@ export default function Contact() {
               {/* LEFT COLUMN */}
               <div className="space-y-12">
                 <div className="space-y-6">
-                  <div className="inline-block">
-                    <span className="text-sm font-medium text-muted-foreground uppercase tracking-wide" data-testid="text-label">
-                      Schedule a Call
-                    </span>
-                  </div>
                   <h1 className="text-5xl font-semibold text-foreground leading-tight" data-testid="text-contact-headline">
                     Join 125+ Companies Building Predictable Pipeline With TPG
                   </h1>
