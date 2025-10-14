@@ -68,7 +68,7 @@ export default function Contact() {
             <div className="grid lg:grid-cols-2 gap-16 items-start">
               {/* LEFT COLUMN */}
               <div className="space-y-12">
-                <div className="space-y-6">
+                <div className="space-y-8">
                   <div className="inline-block">
                     <span className="text-sm font-medium text-muted-foreground uppercase tracking-wide" data-testid="text-label">
                       Schedule a Call
@@ -80,13 +80,7 @@ export default function Contact() {
                   <p className="text-lg text-muted-foreground leading-relaxed" data-testid="text-contact-subheadline">
                     Schedule a strategy session with our team to see how The Pipeline Group delivers full visibility into your revenue engine.
                   </p>
-                </div>
-
-                <div className="space-y-4">
-                  <p className="text-xs text-muted-foreground uppercase tracking-wide" data-testid="text-trusted-by">
-                    Trusted by 125+ Companies Including:
-                  </p>
-                  <div className="grid grid-cols-3 gap-3">
+                  <div className="grid grid-cols-3 gap-3 pt-4">
                     {["Broadcom", "Island", "Seagate", "HID Global", "Hexagon ETQ", "LRN"].map((logo, index) => (
                       <div 
                         key={index}
@@ -101,7 +95,7 @@ export default function Contact() {
                   </div>
                 </div>
 
-                <div className="space-y-4 pt-4">
+                <div className="space-y-4">
                   <p className="text-sm font-medium text-foreground uppercase tracking-wide">What You'll Get:</p>
                   <div className="space-y-3">
                     <div className="flex gap-3" data-testid="benefit-1">
