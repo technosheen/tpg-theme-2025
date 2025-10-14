@@ -349,11 +349,11 @@ export default function Contact() {
                   </div>
                   <div className="space-y-3">
                     {[
-                      { label: "Email + Phone + LinkedIn", value: 42, benchmark: 22 },
-                      { label: "Email + LinkedIn", value: 34, benchmark: 18 },
-                      { label: "Phone + Email", value: 28, benchmark: 15 },
-                      { label: "Phone", value: 18, benchmark: 10 },
-                      { label: "Email Only", value: 12, benchmark: 8 }
+                      { label: "Email + Phone + LinkedIn", value: 23, benchmark: 12 },
+                      { label: "Phone + Email", value: 19, benchmark: 10 },
+                      { label: "Email + LinkedIn", value: 16, benchmark: 8 },
+                      { label: "Phone", value: 11, benchmark: 6 },
+                      { label: "Email Only", value: 7, benchmark: 4 }
                     ].map((item) => (
                       <div key={item.label} className="space-y-1">
                         <div className="flex justify-between text-xs">
