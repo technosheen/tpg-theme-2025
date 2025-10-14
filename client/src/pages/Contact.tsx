@@ -430,6 +430,27 @@ export default function Contact() {
             </div>
           </div>
         </section>
+
+        {/* Final CTA Section */}
+        <section className="py-20 px-8 bg-muted/30 border-t">
+          <div className="max-w-4xl mx-auto text-center space-y-8">
+            <h2 className="text-3xl font-semibold text-foreground" data-testid="text-final-cta">
+              Ready to stop guessing and start growing?
+            </h2>
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+              Book a strategy call to see how TPG can build predictable pipeline for your team.
+            </p>
+            <Button 
+              size="lg" 
+              className="text-base"
+              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+              data-testid="button-scroll-to-form"
+            >
+              Schedule Your Call
+              <ArrowRight className="ml-2 h-4 w-4" />
+            </Button>
+          </div>
+        </section>
       </main>
     </div>
   );
