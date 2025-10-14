@@ -117,23 +117,6 @@ export default function Contact() {
                     </div>
                   ))}
                 </div>
-
-                <div className="pt-8 border-t">
-                  <div className="flex flex-wrap gap-12">
-                    <div>
-                      <div className="text-3xl font-bold text-foreground" data-testid="stat-companies">500+</div>
-                      <div className="text-sm text-muted-foreground mt-1">Companies Accelerated</div>
-                    </div>
-                    <div>
-                      <div className="text-3xl font-bold text-foreground" data-testid="stat-response">24h</div>
-                      <div className="text-sm text-muted-foreground mt-1">Response Time</div>
-                    </div>
-                    <div>
-                      <div className="text-3xl font-bold text-foreground" data-testid="stat-sources">28+</div>
-                      <div className="text-sm text-muted-foreground mt-1">Data Sources</div>
-                    </div>
-                  </div>
-                </div>
               </div>
 
               {/* RIGHT COLUMN - FORM */}
