@@ -84,7 +84,7 @@ export default function Contact() {
                     <span className="text-xs font-medium text-primary">Trusted by 125+ Companies</span>
                   </div>
                   <h1 className="text-5xl lg:text-6xl font-semibold text-foreground leading-tight tracking-tight" data-testid="text-contact-headline">
-                    Building Predictable Pipeline With TPG
+                    High-Growth Companies Choose TPG For Predictable Pipeline
                   </h1>
                   <p className="text-xl text-muted-foreground leading-relaxed" data-testid="text-contact-subheadline">
                     Schedule a strategy session with our team to see how The Pipeline Group can bring you results in just 30 days.
@@ -92,7 +92,7 @@ export default function Contact() {
                 </div>
 
                 <div className="space-y-4">
-                  <p className="text-sm font-medium text-foreground uppercase tracking-wide">With The Pipeline Group You Get</p>
+                  <p className="text-sm font-medium text-foreground uppercase tracking-wide">With The Pipeline Group You Get:</p>
                   <div className="space-y-3">
                     <div className="flex gap-3" data-testid="benefit-1">
                       <CheckCircle2 className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
