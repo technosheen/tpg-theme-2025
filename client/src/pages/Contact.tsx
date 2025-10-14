@@ -354,32 +354,38 @@ export default function Contact() {
                       { label: "Email + LinkedIn", value: 16, benchmark: 8 },
                       { label: "Phone", value: 11, benchmark: 6 },
                       { label: "Email Only", value: 7, benchmark: 4 }
-                    ].map((item) => (
-                      <div key={item.label} className="space-y-1">
-                        <div className="flex justify-between text-xs">
-                          <span className="text-muted-foreground">{item.label}</span>
-                          <div className="flex items-center gap-2">
-                            <span className="text-muted-foreground/60 line-through text-[10px]">{item.benchmark}%</span>
-                            <span className="font-medium text-primary">{item.value}%</span>
+                    ].map((item) => {
+                      const maxScale = 30; // Chart scales to 30% max
+                      const scaledValue = (item.value / maxScale) * 100;
+                      const scaledBenchmark = (item.benchmark / maxScale) * 100;
+                      
+                      return (
+                        <div key={item.label} className="space-y-1">
+                          <div className="flex justify-between text-xs">
+                            <span className="text-muted-foreground">{item.label}</span>
+                            <div className="flex items-center gap-2">
+                              <span className="text-muted-foreground/60 line-through text-[10px]">{item.benchmark}%</span>
+                              <span className="font-medium text-primary">{item.value}%</span>
+                            </div>
+                          </div>
+                          <div className="relative h-2 bg-muted/50 rounded-full overflow-hidden">
+                            {/* Benchmark line */}
+                            <div 
+                              className="absolute top-0 bottom-0 w-[2px] bg-muted-foreground/30 border-l-2 border-dashed border-muted-foreground/40"
+                              style={{ left: `${scaledBenchmark}%` }}
+                            />
+                            {/* Actual value bar */}
+                            <motion.div 
+                              initial={{ width: 0 }}
+                              whileInView={{ width: `${scaledValue}%` }}
+                              transition={{ duration: 1, ease: "easeOut" }}
+                              viewport={{ once: true }}
+                              className="h-full bg-gradient-to-r from-primary to-primary/70"
+                            />
                           </div>
                         </div>
-                        <div className="relative h-2 bg-muted/50 rounded-full overflow-hidden">
-                          {/* Benchmark line */}
-                          <div 
-                            className="absolute top-0 bottom-0 w-[2px] bg-muted-foreground/30 border-l-2 border-dashed border-muted-foreground/40"
-                            style={{ left: `${item.benchmark}%` }}
-                          />
-                          {/* Actual value bar */}
-                          <motion.div 
-                            initial={{ width: 0 }}
-                            whileInView={{ width: `${item.value}%` }}
-                            transition={{ duration: 1, ease: "easeOut" }}
-                            viewport={{ once: true }}
-                            className="h-full bg-gradient-to-r from-primary to-primary/70"
-                          />
-                        </div>
-                      </div>
-                    ))}
+                      );
+                    })}
                   </div>
                   <div className="pt-2 flex items-center gap-4 text-[10px] text-muted-foreground">
                     <div className="flex items-center gap-1">
