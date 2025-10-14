@@ -462,35 +462,78 @@ export default function Contact() {
                 whileInView={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.6 }}
                 viewport={{ once: true }}
-                className="bg-gradient-to-br from-card to-card/50 border border-card-border rounded-lg p-6 shadow-lg"
+                className="bg-gradient-to-br from-slate-950 to-slate-900 border border-slate-800 rounded-lg p-5 shadow-2xl"
               >
                 <div className="space-y-4">
-                  <div className="flex items-center justify-between pb-2 border-b border-border/50">
-                    <span className="text-sm font-medium text-foreground">Pipeline Activity</span>
-                    <div className="flex gap-1">
-                      <div className="w-1 h-1 bg-primary rounded-full animate-pulse" />
-                      <div className="w-1 h-1 bg-primary rounded-full animate-pulse" style={{ animationDelay: '0.2s' }} />
-                      <div className="w-1 h-1 bg-primary rounded-full animate-pulse" style={{ animationDelay: '0.4s' }} />
+                  {/* Terminal Header */}
+                  <div className="flex items-center justify-between pb-3 border-b border-slate-700/50">
+                    <div className="flex items-center gap-2">
+                      <div className="flex gap-1.5">
+                        <div className="w-2.5 h-2.5 rounded-full bg-red-500/80" />
+                        <div className="w-2.5 h-2.5 rounded-full bg-yellow-500/80" />
+                        <div className="w-2.5 h-2.5 rounded-full bg-green-500/80" />
+                      </div>
+                      <span className="text-xs font-mono text-slate-400 ml-2">TPG_PIPELINE_METRICS</span>
+                    </div>
+                    <div className="flex items-center gap-1">
+                      <div className="w-1.5 h-1.5 bg-green-500 rounded-full animate-pulse" />
+                      <span className="text-[10px] font-mono text-green-500">LIVE</span>
                     </div>
                   </div>
-                  <div className="grid grid-cols-3 gap-4 py-4">
+
+                  {/* Key Metrics Grid */}
+                  <div className="grid grid-cols-3 gap-3">
                     {[
-                      { value: "847", label: "Touches" },
-                      { value: "124", label: "Conversations" },
-                      { value: "38", label: "Meetings" }
+                      { value: "847", label: "TOUCHES", trend: "+12.3%" },
+                      { value: "124", label: "CONV", trend: "+8.1%" },
+                      { value: "38", label: "MEETINGS", trend: "+15.7%" }
                     ].map((stat, index) => (
                       <motion.div 
                         key={stat.label}
-                        initial={{ opacity: 0, scale: 0.8 }}
-                        whileInView={{ opacity: 1, scale: 1 }}
-                        transition={{ duration: 0.5, delay: index * 0.1 }}
+                        initial={{ opacity: 0, y: 10 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.4, delay: index * 0.1 }}
                         viewport={{ once: true }}
-                        className="text-center space-y-1"
+                        className="bg-slate-800/40 rounded border border-slate-700/50 p-2.5"
                       >
-                        <div className="text-2xl font-bold bg-gradient-to-br from-primary to-primary/70 bg-clip-text text-transparent">{stat.value}</div>
-                        <div className="text-xs text-muted-foreground">{stat.label}</div>
+                        <div className="text-[10px] font-mono text-slate-500 mb-1">{stat.label}</div>
+                        <div className="text-xl font-bold font-mono text-green-400">{stat.value}</div>
+                        <div className="text-[9px] font-mono text-green-500/70">{stat.trend}</div>
                       </motion.div>
                     ))}
+                  </div>
+
+                  {/* Mini Activity Chart */}
+                  <div className="space-y-2">
+                    <div className="text-[10px] font-mono text-slate-500">7D ACTIVITY</div>
+                    <div className="flex items-end justify-between gap-1 h-12">
+                      {[45, 62, 38, 71, 55, 82, 67].map((height, i) => (
+                        <motion.div
+                          key={i}
+                          initial={{ height: 0 }}
+                          whileInView={{ height: `${height}%` }}
+                          transition={{ duration: 0.5, delay: i * 0.05 }}
+                          viewport={{ once: true }}
+                          className="flex-1 bg-gradient-to-t from-primary/80 to-primary/40 rounded-sm min-w-0"
+                          style={{ height: `${height}%` }}
+                        />
+                      ))}
+                    </div>
+                    <div className="flex justify-between text-[8px] font-mono text-slate-600">
+                      <span>MON</span>
+                      <span>TUE</span>
+                      <span>WED</span>
+                      <span>THU</span>
+                      <span>FRI</span>
+                      <span>SAT</span>
+                      <span>SUN</span>
+                    </div>
+                  </div>
+
+                  {/* Bottom Status Bar */}
+                  <div className="flex items-center justify-between pt-2 border-t border-slate-700/50">
+                    <span className="text-[9px] font-mono text-slate-600">LAST_UPDATE: 2.3s ago</span>
+                    <span className="text-[9px] font-mono text-primary">RTM: 23.4%</span>
                   </div>
                 </div>
               </motion.div>
