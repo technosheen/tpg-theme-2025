@@ -500,7 +500,7 @@ export default function Contact() {
                   <div className="space-y-3">
                     <div className="text-xs text-muted-foreground">Weekly Trend</div>
                     <div className="flex items-end justify-between gap-1.5 h-16">
-                      {[45, 62, 38, 71, 55, 82, 67].map((height, i) => (
+                      {[45, 62, 38, 71, 55].map((height, i) => (
                         <motion.div
                           key={i}
                           initial={{ height: 0 }}
@@ -512,14 +512,12 @@ export default function Contact() {
                         />
                       ))}
                     </div>
-                    <div className="flex justify-between text-[10px] text-muted-foreground">
-                      <span>M</span>
-                      <span>T</span>
-                      <span>W</span>
-                      <span>T</span>
-                      <span>F</span>
-                      <span>S</span>
-                      <span>S</span>
+                    <div className="flex justify-between gap-1.5">
+                      {["Mon", "Tue", "Wed", "Thu", "Fri"].map((day) => (
+                        <div key={day} className="flex-1 text-center text-[10px] text-muted-foreground">
+                          {day}
+                        </div>
+                      ))}
                     </div>
                   </div>
 
