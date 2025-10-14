@@ -75,15 +75,15 @@ export default function Contact() {
                     </span>
                   </div>
                   <h1 className="text-5xl font-semibold text-foreground leading-tight" data-testid="text-contact-headline">
-                    Achieve Predictable Pipeline in 30 Days
+                    Join 125+ Companies Building Predictable Pipeline With TPG
                   </h1>
                   <p className="text-lg text-muted-foreground leading-relaxed" data-testid="text-contact-subheadline">
-                    Schedule a strategy session with our team to see how The Pipeline Group delivers full visibility into your revenue engine.
+                    Schedule a strategy session with our team to see how The Pipeline Group can bring you results in just 30 days.
                   </p>
                 </div>
 
                 <div className="space-y-4">
-                  <p className="text-sm font-medium text-foreground uppercase tracking-wide">What You'll Get:</p>
+                  <p className="text-sm font-medium text-foreground uppercase tracking-wide">With The Pipeline Group You Get</p>
                   <div className="space-y-3">
                     <div className="flex gap-3" data-testid="benefit-1">
                       <CheckCircle2 className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
@@ -99,7 +99,7 @@ export default function Contact() {
                     </div>
                     <div className="flex gap-3" data-testid="benefit-4">
                       <CheckCircle2 className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
-                      <p className="text-base text-muted-foreground">Custom strategy for eliminating pipeline leaks in your business</p>
+                      <p className="text-base text-muted-foreground">Propensity model built using your CRM & TAM data</p>
                     </div>
                   </div>
                 </div>
