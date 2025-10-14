@@ -12,9 +12,9 @@ export default function Header() {
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-8">
             <Link href="/">
-              <div className="text-xl font-semibold text-foreground cursor-pointer hover-elevate rounded-md px-2 py-1 -ml-2">
+              <a className="text-xl font-semibold text-foreground cursor-pointer hover-elevate rounded-md px-2 py-1 -ml-2">
                 TPG
-              </div>
+              </a>
             </Link>
             <nav className="hidden md:flex items-center gap-6">
               {isContactPage ? (
