@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation } from "@tanstack/react-query";
-import { ArrowRight, CheckCircle2 } from "lucide-react";
+import { ArrowRight, CheckCircle2, Target, Users, TrendingUp, BarChart3 } from "lucide-react";
 import Header from "@/components/Header";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -255,6 +255,176 @@ export default function Contact() {
                       </form>
                     </Form>
                   )}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* How It Works Section */}
+        <section className="py-20 px-8 bg-muted/30 border-y">
+          <div className="max-w-6xl mx-auto">
+            <div className="text-center mb-16">
+              <h2 className="text-3xl font-semibold text-foreground mb-4" data-testid="text-how-it-works">
+                How It Works
+              </h2>
+            </div>
+            
+            <div className="grid md:grid-cols-4 gap-8">
+              <div className="text-center space-y-4" data-testid="step-align">
+                <div className="w-16 h-16 rounded-lg bg-primary/10 flex items-center justify-center mx-auto">
+                  <Target className="w-8 h-8 text-primary" />
+                </div>
+                <h3 className="text-lg font-medium text-foreground">Align</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">
+                  We analyze your ICP, value prop, and revenue goals to build your custom strategy
+                </p>
+              </div>
+
+              <div className="text-center space-y-4" data-testid="step-activate">
+                <div className="w-16 h-16 rounded-lg bg-primary/10 flex items-center justify-center mx-auto">
+                  <Users className="w-8 h-8 text-primary" />
+                </div>
+                <h3 className="text-lg font-medium text-foreground">Activate</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">
+                  Our AI-enabled SDR teams deploy with full training on your segment and messaging
+                </p>
+              </div>
+
+              <div className="text-center space-y-4" data-testid="step-engage">
+                <div className="w-16 h-16 rounded-lg bg-primary/10 flex items-center justify-center mx-auto">
+                  <TrendingUp className="w-8 h-8 text-primary" />
+                </div>
+                <h3 className="text-lg font-medium text-foreground">Engage</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">
+                  We execute personalized outreach using insights from 28+ data sources
+                </p>
+              </div>
+
+              <div className="text-center space-y-4" data-testid="step-deliver">
+                <div className="w-16 h-16 rounded-lg bg-primary/10 flex items-center justify-center mx-auto">
+                  <BarChart3 className="w-8 h-8 text-primary" />
+                </div>
+                <h3 className="text-lg font-medium text-foreground">Deliver</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">
+                  You get qualified pipeline—tracked daily and reported with full transparency
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Data-Driven Section */}
+        <section className="py-20 px-8">
+          <div className="max-w-6xl mx-auto">
+            <div className="grid lg:grid-cols-2 gap-16 items-center">
+              <div className="space-y-6">
+                <h2 className="text-3xl font-semibold text-foreground" data-testid="text-data-driven">
+                  We don't guess what works — we know.
+                </h2>
+                <p className="text-lg text-muted-foreground leading-relaxed">
+                  Every day, our system analyzes thousands of SDR activities across hundreds of companies.
+                </p>
+                <p className="text-base text-muted-foreground leading-relaxed">
+                  The result? Messaging, timing, and channel insights that make outreach smarter from day one.
+                </p>
+              </div>
+              <div className="bg-card border border-card-border rounded-lg p-6">
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between pb-2 border-b">
+                    <span className="text-sm font-medium text-foreground">Response Rate by Channel</span>
+                  </div>
+                  <div className="space-y-3">
+                    <div className="space-y-1">
+                      <div className="flex justify-between text-xs">
+                        <span className="text-muted-foreground">Email + LinkedIn</span>
+                        <span className="font-medium text-foreground">34%</span>
+                      </div>
+                      <div className="h-2 bg-muted rounded-full overflow-hidden">
+                        <div className="h-full bg-primary w-[34%]"></div>
+                      </div>
+                    </div>
+                    <div className="space-y-1">
+                      <div className="flex justify-between text-xs">
+                        <span className="text-muted-foreground">Phone + Email</span>
+                        <span className="font-medium text-foreground">28%</span>
+                      </div>
+                      <div className="h-2 bg-muted rounded-full overflow-hidden">
+                        <div className="h-full bg-primary w-[28%]"></div>
+                      </div>
+                    </div>
+                    <div className="space-y-1">
+                      <div className="flex justify-between text-xs">
+                        <span className="text-muted-foreground">Email Only</span>
+                        <span className="font-medium text-foreground">12%</span>
+                      </div>
+                      <div className="h-2 bg-muted rounded-full overflow-hidden">
+                        <div className="h-full bg-primary w-[12%]"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Testimonials Section */}
+        <section className="py-20 px-8 bg-muted/30">
+          <div className="max-w-6xl mx-auto">
+            <div className="grid md:grid-cols-2 gap-8">
+              <div className="bg-background border border-border rounded-lg p-8 space-y-4" data-testid="testimonial-1">
+                <p className="text-lg text-foreground leading-relaxed">
+                  "TPG ramped faster than any in-house team we've built — 3x pipeline in 90 days."
+                </p>
+                <div className="text-sm text-muted-foreground">
+                  VP of Sales, SaaS Company
+                </div>
+              </div>
+
+              <div className="bg-background border border-border rounded-lg p-8 space-y-4" data-testid="testimonial-2">
+                <p className="text-lg text-foreground leading-relaxed">
+                  "The visibility into performance is next-level. We see every touch, every conversation."
+                </p>
+                <div className="text-sm text-muted-foreground">
+                  Head of Revenue Operations, B2B Tech
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Visibility Section */}
+        <section className="py-20 px-8">
+          <div className="max-w-6xl mx-auto">
+            <div className="grid lg:grid-cols-2 gap-16 items-center">
+              <div className="space-y-6">
+                <h2 className="text-3xl font-semibold text-foreground" data-testid="text-visibility">
+                  You see every touch, every conversation, every booked meeting.
+                </h2>
+                <p className="text-base text-muted-foreground leading-relaxed">
+                  Get daily insight into rep activity, conversion rates, and meeting quality—all in one live dashboard.
+                </p>
+              </div>
+              <div className="bg-card border border-card-border rounded-lg p-6">
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between pb-2 border-b">
+                    <span className="text-sm font-medium text-foreground">Pipeline Activity</span>
+                  </div>
+                  <div className="grid grid-cols-3 gap-4 py-4">
+                    <div className="text-center space-y-1">
+                      <div className="text-2xl font-bold text-primary">847</div>
+                      <div className="text-xs text-muted-foreground">Touches</div>
+                    </div>
+                    <div className="text-center space-y-1">
+                      <div className="text-2xl font-bold text-primary">124</div>
+                      <div className="text-xs text-muted-foreground">Conversations</div>
+                    </div>
+                    <div className="text-center space-y-1">
+                      <div className="text-2xl font-bold text-primary">38</div>
+                      <div className="text-xs text-muted-foreground">Meetings</div>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
