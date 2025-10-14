@@ -83,6 +83,25 @@ export default function Contact() {
                 </div>
 
                 <div className="space-y-4">
+                  <p className="text-xs text-muted-foreground uppercase tracking-wide" data-testid="text-trusted-by">
+                    Trusted by 125+ Companies Including:
+                  </p>
+                  <div className="grid grid-cols-3 gap-3">
+                    {["Broadcom", "Island", "Seagate", "HID Global", "Hexagon ETQ", "LRN"].map((logo, index) => (
+                      <div 
+                        key={index}
+                        className="bg-muted/30 border border-border rounded-md px-3 py-2 flex items-center justify-center min-h-[48px]"
+                        data-testid={`logo-${index}`}
+                      >
+                        <span className="text-xs text-muted-foreground font-medium text-center">
+                          {logo}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="space-y-4 pt-4">
                   <p className="text-sm font-medium text-foreground uppercase tracking-wide">What You'll Get:</p>
                   <div className="space-y-3">
                     <div className="flex gap-3" data-testid="benefit-1">
