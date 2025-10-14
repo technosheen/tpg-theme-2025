@@ -83,7 +83,7 @@ export default function Contact() {
                     <Sparkles className="w-3 h-3 text-primary" />
                     <span className="text-xs font-medium text-primary">Trusted by 125+ Companies</span>
                   </div>
-                  <h1 className="text-5xl lg:text-6xl font-semibold text-foreground leading-tight tracking-tight" data-testid="text-contact-headline">
+                  <h1 className="text-4xl lg:text-5xl font-semibold text-foreground leading-tight tracking-tight" data-testid="text-contact-headline">
                     High-Growth Companies Choose TPG For Predictable Pipeline
                   </h1>
                   <p className="text-xl text-muted-foreground leading-relaxed" data-testid="text-contact-subheadline">
