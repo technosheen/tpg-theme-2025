@@ -328,7 +328,7 @@ export default function Contact() {
                 <h2 className="text-3xl lg:text-4xl font-semibold text-foreground" data-testid="text-data-driven">
                   We don't guess what works — we know.
                 </h2>
-                <p className="text-lg text-muted-foreground leading-relaxed">
+                <p className="text-base text-muted-foreground leading-relaxed">
                   Every day, our system analyzes thousands of SDR activities across hundreds of companies.
                 </p>
                 <p className="text-base text-muted-foreground leading-relaxed">
