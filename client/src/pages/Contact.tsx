@@ -349,16 +349,25 @@ export default function Contact() {
                   </div>
                   <div className="space-y-3">
                     {[
-                      { label: "Email + LinkedIn", value: 34 },
-                      { label: "Phone + Email", value: 28 },
-                      { label: "Email Only", value: 12 }
+                      { label: "Email + LinkedIn", value: 34, benchmark: 18 },
+                      { label: "Phone + Email", value: 28, benchmark: 15 },
+                      { label: "Email Only", value: 12, benchmark: 8 }
                     ].map((item) => (
                       <div key={item.label} className="space-y-1">
                         <div className="flex justify-between text-xs">
                           <span className="text-muted-foreground">{item.label}</span>
-                          <span className="font-medium text-primary">{item.value}%</span>
+                          <div className="flex items-center gap-2">
+                            <span className="text-muted-foreground/60 line-through text-[10px]">{item.benchmark}%</span>
+                            <span className="font-medium text-primary">{item.value}%</span>
+                          </div>
                         </div>
-                        <div className="h-2 bg-muted/50 rounded-full overflow-hidden">
+                        <div className="relative h-2 bg-muted/50 rounded-full overflow-hidden">
+                          {/* Benchmark line */}
+                          <div 
+                            className="absolute top-0 bottom-0 w-[2px] bg-muted-foreground/30 border-l-2 border-dashed border-muted-foreground/40"
+                            style={{ left: `${item.benchmark}%` }}
+                          />
+                          {/* Actual value bar */}
                           <motion.div 
                             initial={{ width: 0 }}
                             whileInView={{ width: `${item.value}%` }}
@@ -369,6 +378,16 @@ export default function Contact() {
                         </div>
                       </div>
                     ))}
+                  </div>
+                  <div className="pt-2 flex items-center gap-4 text-[10px] text-muted-foreground">
+                    <div className="flex items-center gap-1">
+                      <div className="w-3 h-2 bg-gradient-to-r from-primary to-primary/70 rounded-sm" />
+                      <span>TPG Results</span>
+                    </div>
+                    <div className="flex items-center gap-1">
+                      <div className="w-3 h-[2px] border-t-2 border-dashed border-muted-foreground/40" />
+                      <span>Industry Avg</span>
+                    </div>
                   </div>
                 </div>
               </motion.div>
