@@ -352,7 +352,7 @@ export default function Contact() {
                       { label: "Email + Phone + LinkedIn", value: 23, benchmark: 12 },
                       { label: "Phone + Email", value: 19, benchmark: 10 },
                       { label: "Email + LinkedIn", value: 16, benchmark: 8 },
-                      { label: "Phone", value: 11, benchmark: 6 },
+                      { label: "Phone Only", value: 11, benchmark: 6 },
                       { label: "Email Only", value: 7, benchmark: 4 }
                     ].map((item) => {
                       const maxScale = 30; // Chart scales to 30% max
