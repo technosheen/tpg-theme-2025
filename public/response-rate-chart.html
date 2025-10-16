@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Response Rate by Channel</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif;
+      background: #f8f9fa;
+      padding: 40px 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .chart-container {
+      background: linear-gradient(135deg, hsl(0 0% 100%) 0%, hsl(0 0% 98%) 100%);
+      border: 1px solid hsl(220 13% 91%);
+      border-radius: 8px;
+      padding: 24px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+      max-width: 600px;
+      width: 100%;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .chart-container.animate {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .chart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
+      border-bottom: 1px solid hsl(220 13% 91% / 0.5);
+      margin-bottom: 16px;
+    }
+
+    .chart-title {
+      font-size: 14px;
+      font-weight: 500;
+      color: hsl(222.2 84% 4.9%);
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      background: hsl(220 100% 50%);
+      border-radius: 50%;
+      animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        opacity: 1;
+      }
+      50% {
+        opacity: 0.5;
+      }
+    }
+
+    .chart-items {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .chart-item {
+      opacity: 0;
+      transform: translateX(-20px);
+      transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .chart-item.animate {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .chart-item:nth-child(1).animate { transition-delay: 0.1s; }
+    .chart-item:nth-child(2).animate { transition-delay: 0.2s; }
+    .chart-item:nth-child(3).animate { transition-delay: 0.3s; }
+    .chart-item:nth-child(4).animate { transition-delay: 0.4s; }
+    .chart-item:nth-child(5).animate { transition-delay: 0.5s; }
+
+    .chart-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+
+    .channel-label {
+      font-size: 12px;
+      color: hsl(220 8.9% 46.1%);
+    }
+
+    .value-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .benchmark-value {
+      font-size: 10px;
+      color: hsl(220 8.9% 46.1% / 0.6);
+      text-decoration: line-through;
+    }
+
+    .actual-value {
+      font-size: 12px;
+      font-weight: 500;
+      color: hsl(220 100% 50%);
+    }
+
+    .bar-container {
+      position: relative;
+      height: 8px;
+      background: hsl(220 8.9% 46.1% / 0.1);
+      border-radius: 9999px;
+      overflow: visible;
+    }
+
+    .benchmark-line {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: hsl(220 8.9% 46.1% / 0.3);
+      border-left: 2px dashed hsl(220 8.9% 46.1% / 0.4);
+      z-index: 1;
+    }
+
+    .progress-bar {
+      height: 100%;
+      background: linear-gradient(to right, hsl(220 100% 50%), hsl(220 100% 50% / 0.7));
+      border-radius: 9999px;
+      width: 0;
+      transition: width 1s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .chart-legend {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding-top: 12px;
+      border-top: 1px solid hsl(220 13% 91% / 0.5);
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 10px;
+      color: hsl(220 8.9% 46.1%);
+    }
+
+    .legend-tpg {
+      width: 12px;
+      height: 8px;
+      background: linear-gradient(to right, hsl(220 100% 50%), hsl(220 100% 50% / 0.7));
+      border-radius: 2px;
+    }
+
+    .legend-industry {
+      width: 12px;
+      height: 2px;
+      border-top: 2px dashed hsl(220 8.9% 46.1% / 0.4);
+    }
+
+    /* Dark mode support */
+    @media (prefers-color-scheme: dark) {
+      body {
+        background: #0a0a0a;
+      }
+
+      .chart-container {
+        background: linear-gradient(135deg, hsl(222.2 84% 4.9%) 0%, hsl(222.2 84% 3%) 100%);
+        border-color: hsl(217.2 32.6% 17.5%);
+      }
+
+      .chart-title {
+        color: hsl(210 40% 98%);
+      }
+
+      .channel-label,
+      .benchmark-value,
+      .legend-item {
+        color: hsl(215 20.2% 65.1%);
+      }
+
+      .chart-header,
+      .chart-legend {
+        border-color: hsl(217.2 32.6% 17.5% / 0.5);
+      }
+
+      .bar-container {
+        background: hsl(215 20.2% 65.1% / 0.1);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="chart-container">
+    <!-- Header -->
+    <div class="chart-header">
+      <span class="chart-title">Response Rate by Channel</span>
+      <div class="live-dot"></div>
+    </div>
+
+    <!-- Chart Items -->
+    <div class="chart-items">
+      <div class="chart-item" data-value="23" data-benchmark="12">
+        <div class="chart-label-row">
+          <span class="channel-label">Email + Phone + LinkedIn</span>
+          <div class="value-group">
+            <span class="benchmark-value">12%</span>
+            <span class="actual-value">23%</span>
+          </div>
+        </div>
+        <div class="bar-container">
+          <div class="benchmark-line" style="left: 40%"></div>
+          <div class="progress-bar"></div>
+        </div>
+      </div>
+
+      <div class="chart-item" data-value="19" data-benchmark="10">
+        <div class="chart-label-row">
+          <span class="channel-label">Phone + Email</span>
+          <div class="value-group">
+            <span class="benchmark-value">10%</span>
+            <span class="actual-value">19%</span>
+          </div>
+        </div>
+        <div class="bar-container">
+          <div class="benchmark-line" style="left: 33.33%"></div>
+          <div class="progress-bar"></div>
+        </div>
+      </div>
+
+      <div class="chart-item" data-value="16" data-benchmark="8">
+        <div class="chart-label-row">
+          <span class="channel-label">Email + LinkedIn</span>
+          <div class="value-group">
+            <span class="benchmark-value">8%</span>
+            <span class="actual-value">16%</span>
+          </div>
+        </div>
+        <div class="bar-container">
+          <div class="benchmark-line" style="left: 26.67%"></div>
+          <div class="progress-bar"></div>
+        </div>
+      </div>
+
+      <div class="chart-item" data-value="11" data-benchmark="6">
+        <div class="chart-label-row">
+          <span class="channel-label">Phone Only</span>
+          <div class="value-group">
+            <span class="benchmark-value">6%</span>
+            <span class="actual-value">11%</span>
+          </div>
+        </div>
+        <div class="bar-container">
+          <div class="benchmark-line" style="left: 20%"></div>
+          <div class="progress-bar"></div>
+        </div>
+      </div>
+
+      <div class="chart-item" data-value="7" data-benchmark="4">
+        <div class="chart-label-row">
+          <span class="channel-label">Email Only</span>
+          <div class="value-group">
+            <span class="benchmark-value">4%</span>
+            <span class="actual-value">7%</span>
+          </div>
+        </div>
+        <div class="bar-container">
+          <div class="benchmark-line" style="left: 13.33%"></div>
+          <div class="progress-bar"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Legend -->
+    <div class="chart-legend">
+      <div class="legend-item">
+        <div class="legend-tpg"></div>
+        <span>TPG Results</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-industry"></div>
+        <span>Industry Avg</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Intersection Observer for viewport animations
+    const observerOptions = {
+      threshold: 0.2,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('animate');
+          
+          // Animate chart bars
+          if (entry.target.classList.contains('chart-container')) {
+            setTimeout(() => {
+              const items = document.querySelectorAll('.chart-item');
+              const maxScale = 30; // Chart scales to 30% max
+              
+              items.forEach(item => {
+                item.classList.add('animate');
+                const value = parseInt(item.dataset.value);
+                const scaledValue = (value / maxScale) * 100;
+                const bar = item.querySelector('.progress-bar');
+                
+                // Trigger animation
+                setTimeout(() => {
+                  bar.style.width = `${scaledValue}%`;
+                }, 100);
+              });
+            }, 200);
+          }
+        }
+      });
+    }, observerOptions);
+
+    // Observe chart container
+    document.addEventListener('DOMContentLoaded', () => {
+      const container = document.querySelector('.chart-container');
+      observer.observe(container);
+    });
+
+    // Optional: Dynamic update function
+    function updateChart(data) {
+      const items = document.querySelectorAll('.chart-item');
+      const maxScale = 30;
+      
+      data.forEach((item, index) => {
+        if (items[index]) {
+          const element = items[index];
+          const scaledValue = (item.value / maxScale) * 100;
+          const scaledBenchmark = (item.benchmark / maxScale) * 100;
+          
+          // Update values
+          element.querySelector('.actual-value').textContent = `${item.value}%`;
+          element.querySelector('.benchmark-value').textContent = `${item.benchmark}%`;
+          element.querySelector('.channel-label').textContent = item.label;
+          
+          // Update bar
+          element.querySelector('.progress-bar').style.width = `${scaledValue}%`;
+          element.querySelector('.benchmark-line').style.left = `${scaledBenchmark}%`;
+        }
+      });
+    }
+
+    // Example usage:
+    // updateChart([
+    //   { label: "Email + Phone + LinkedIn", value: 25, benchmark: 13 },
+    //   { label: "Phone + Email", value: 21, benchmark: 11 },
+    //   { label: "Email + LinkedIn", value: 18, benchmark: 9 },
+    //   { label: "Phone Only", value: 13, benchmark: 7 },
+    //   { label: "Email Only", value: 9, benchmark: 5 }
+    // ]);
+  </script>
+</body>
+</html>

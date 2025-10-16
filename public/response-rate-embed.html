@@ -1,0 +1,110 @@
+<!-- TPG Response Rate Chart - Copy this entire block into your CMS -->
+<div id="tpg-chart" style="font-family:-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',Roboto,sans-serif;background:linear-gradient(135deg,hsl(0 0% 100%) 0%,hsl(0 0% 98%) 100%);border:1px solid hsl(220 13% 91%);border-radius:8px;padding:24px;box-shadow:0 4px 6px -1px rgba(0,0,0,0.1),0 2px 4px -1px rgba(0,0,0,0.06);max-width:600px;margin:0 auto;opacity:0;transform:translateY(30px);transition:opacity 0.8s cubic-bezier(0.16,1,0.3,1),transform 0.8s cubic-bezier(0.16,1,0.3,1)">
+  <!-- Header -->
+  <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1px solid hsl(220 13% 91%/0.5);margin-bottom:16px">
+    <span style="font-size:14px;font-weight:500;color:hsl(222.2 84% 4.9%)">Response Rate by Channel</span>
+    <div id="tpg-chart-dot" style="width:8px;height:8px;background:hsl(220 100% 50%);border-radius:50%"></div>
+  </div>
+  
+  <!-- Chart Items -->
+  <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:16px">
+    <div class="tpg-chart-item" data-value="23" data-benchmark="12" style="opacity:0;transform:translateX(-20px);transition:opacity 0.6s cubic-bezier(0.16,1,0.3,1) 0.1s,transform 0.6s cubic-bezier(0.16,1,0.3,1) 0.1s">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+        <span style="font-size:12px;color:hsl(220 8.9% 46.1%)">Email + Phone + LinkedIn</span>
+        <div style="display:flex;align-items:center;gap:8px">
+          <span style="font-size:10px;color:hsl(220 8.9% 46.1%/0.6);text-decoration:line-through">12%</span>
+          <span style="font-size:12px;font-weight:500;color:hsl(220 100% 50%)">23%</span>
+        </div>
+      </div>
+      <div style="position:relative;height:8px;background:hsl(220 8.9% 46.1%/0.1);border-radius:9999px;overflow:visible">
+        <div style="position:absolute;top:0;bottom:0;width:2px;left:40%;background:hsl(220 8.9% 46.1%/0.3);border-left:2px dashed hsl(220 8.9% 46.1%/0.4);z-index:1"></div>
+        <div class="tpg-bar" style="height:100%;background:linear-gradient(to right,hsl(220 100% 50%),hsl(220 100% 50%/0.7));border-radius:9999px;width:0;transition:width 1s cubic-bezier(0.16,1,0.3,1)"></div>
+      </div>
+    </div>
+    
+    <div class="tpg-chart-item" data-value="19" data-benchmark="10" style="opacity:0;transform:translateX(-20px);transition:opacity 0.6s cubic-bezier(0.16,1,0.3,1) 0.2s,transform 0.6s cubic-bezier(0.16,1,0.3,1) 0.2s">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+        <span style="font-size:12px;color:hsl(220 8.9% 46.1%)">Phone + Email</span>
+        <div style="display:flex;align-items:center;gap:8px">
+          <span style="font-size:10px;color:hsl(220 8.9% 46.1%/0.6);text-decoration:line-through">10%</span>
+          <span style="font-size:12px;font-weight:500;color:hsl(220 100% 50%)">19%</span>
+        </div>
+      </div>
+      <div style="position:relative;height:8px;background:hsl(220 8.9% 46.1%/0.1);border-radius:9999px;overflow:visible">
+        <div style="position:absolute;top:0;bottom:0;width:2px;left:33.33%;background:hsl(220 8.9% 46.1%/0.3);border-left:2px dashed hsl(220 8.9% 46.1%/0.4);z-index:1"></div>
+        <div class="tpg-bar" style="height:100%;background:linear-gradient(to right,hsl(220 100% 50%),hsl(220 100% 50%/0.7));border-radius:9999px;width:0;transition:width 1s cubic-bezier(0.16,1,0.3,1)"></div>
+      </div>
+    </div>
+    
+    <div class="tpg-chart-item" data-value="16" data-benchmark="8" style="opacity:0;transform:translateX(-20px);transition:opacity 0.6s cubic-bezier(0.16,1,0.3,1) 0.3s,transform 0.6s cubic-bezier(0.16,1,0.3,1) 0.3s">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+        <span style="font-size:12px;color:hsl(220 8.9% 46.1%)">Email + LinkedIn</span>
+        <div style="display:flex;align-items:center;gap:8px">
+          <span style="font-size:10px;color:hsl(220 8.9% 46.1%/0.6);text-decoration:line-through">8%</span>
+          <span style="font-size:12px;font-weight:500;color:hsl(220 100% 50%)">16%</span>
+        </div>
+      </div>
+      <div style="position:relative;height:8px;background:hsl(220 8.9% 46.1%/0.1);border-radius:9999px;overflow:visible">
+        <div style="position:absolute;top:0;bottom:0;width:2px;left:26.67%;background:hsl(220 8.9% 46.1%/0.3);border-left:2px dashed hsl(220 8.9% 46.1%/0.4);z-index:1"></div>
+        <div class="tpg-bar" style="height:100%;background:linear-gradient(to right,hsl(220 100% 50%),hsl(220 100% 50%/0.7));border-radius:9999px;width:0;transition:width 1s cubic-bezier(0.16,1,0.3,1)"></div>
+      </div>
+    </div>
+    
+    <div class="tpg-chart-item" data-value="11" data-benchmark="6" style="opacity:0;transform:translateX(-20px);transition:opacity 0.6s cubic-bezier(0.16,1,0.3,1) 0.4s,transform 0.6s cubic-bezier(0.16,1,0.3,1) 0.4s">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+        <span style="font-size:12px;color:hsl(220 8.9% 46.1%)">Phone Only</span>
+        <div style="display:flex;align-items:center;gap:8px">
+          <span style="font-size:10px;color:hsl(220 8.9% 46.1%/0.6);text-decoration:line-through">6%</span>
+          <span style="font-size:12px;font-weight:500;color:hsl(220 100% 50%)">11%</span>
+        </div>
+      </div>
+      <div style="position:relative;height:8px;background:hsl(220 8.9% 46.1%/0.1);border-radius:9999px;overflow:visible">
+        <div style="position:absolute;top:0;bottom:0;width:2px;left:20%;background:hsl(220 8.9% 46.1%/0.3);border-left:2px dashed hsl(220 8.9% 46.1%/0.4);z-index:1"></div>
+        <div class="tpg-bar" style="height:100%;background:linear-gradient(to right,hsl(220 100% 50%),hsl(220 100% 50%/0.7));border-radius:9999px;width:0;transition:width 1s cubic-bezier(0.16,1,0.3,1)"></div>
+      </div>
+    </div>
+    
+    <div class="tpg-chart-item" data-value="7" data-benchmark="4" style="opacity:0;transform:translateX(-20px);transition:opacity 0.6s cubic-bezier(0.16,1,0.3,1) 0.5s,transform 0.6s cubic-bezier(0.16,1,0.3,1) 0.5s">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+        <span style="font-size:12px;color:hsl(220 8.9% 46.1%)">Email Only</span>
+        <div style="display:flex;align-items:center;gap:8px">
+          <span style="font-size:10px;color:hsl(220 8.9% 46.1%/0.6);text-decoration:line-through">4%</span>
+          <span style="font-size:12px;font-weight:500;color:hsl(220 100% 50%)">7%</span>
+        </div>
+      </div>
+      <div style="position:relative;height:8px;background:hsl(220 8.9% 46.1%/0.1);border-radius:9999px;overflow:visible">
+        <div style="position:absolute;top:0;bottom:0;width:2px;left:13.33%;background:hsl(220 8.9% 46.1%/0.3);border-left:2px dashed hsl(220 8.9% 46.1%/0.4);z-index:1"></div>
+        <div class="tpg-bar" style="height:100%;background:linear-gradient(to right,hsl(220 100% 50%),hsl(220 100% 50%/0.7));border-radius:9999px;width:0;transition:width 1s cubic-bezier(0.16,1,0.3,1)"></div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Legend -->
+  <div style="display:flex;align-items:center;gap:16px;padding-top:12px;border-top:1px solid hsl(220 13% 91%/0.5)">
+    <div style="display:flex;align-items:center;gap:6px;font-size:10px;color:hsl(220 8.9% 46.1%)">
+      <div style="width:12px;height:8px;background:linear-gradient(to right,hsl(220 100% 50%),hsl(220 100% 50%/0.7));border-radius:2px"></div>
+      <span>TPG Results</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:6px;font-size:10px;color:hsl(220 8.9% 46.1%)">
+      <div style="width:12px;height:2px;border-top:2px dashed hsl(220 8.9% 46.1%/0.4)"></div>
+      <span>Industry Avg</span>
+    </div>
+  </div>
+</div>
+
+<style>
+@keyframes tpg-chart-pulse{0%,100%{opacity:1}50%{opacity:0.5}}
+#tpg-chart-dot{animation:tpg-chart-pulse 2s cubic-bezier(0.4,0,0.6,1) infinite}
+@media(prefers-color-scheme:dark){
+#tpg-chart{background:linear-gradient(135deg,hsl(222.2 84% 4.9%) 0%,hsl(222.2 84% 3%) 100%);border-color:hsl(217.2 32.6% 17.5%)}
+}
+</style>
+
+<script>
+(function(){
+const c=document.getElementById('tpg-chart');
+const obs=new IntersectionObserver(e=>{e.forEach(t=>{if(t.isIntersecting){t.target.style.opacity='1';t.target.style.transform='translateY(0)';if(t.target.id==='tpg-chart'){setTimeout(()=>{const items=document.querySelectorAll('.tpg-chart-item');const maxScale=30;items.forEach(item=>{item.style.opacity='1';item.style.transform='translateX(0)';const value=parseInt(item.dataset.value);const scaledValue=(value/maxScale)*100;const bar=item.querySelector('.tpg-bar');setTimeout(()=>{bar.style.width=scaledValue+'%'},100)})},200)}}})},{threshold:0.2,rootMargin:'0px 0px -50px 0px'});
+obs.observe(c);
+})();
+</script>
+<!-- End TPG Chart -->
