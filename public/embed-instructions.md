@@ -36,8 +36,8 @@ Copy the entire contents of any `-embed.html` file and paste into your CMS code 
 If your CMS doesn't support raw HTML:
 1. Host the file on your server
 2. Use an iframe:
-   - Dashboard: `<iframe src="/metrics-embed.html" width="100%" height="400" frameborder="0"></iframe>`
-   - Chart: `<iframe src="/response-rate-embed.html" width="100%" height="450" frameborder="0"></iframe>`
+   - Dashboard: `<iframe src="/metrics-embed.html" width="100%" height="380" frameborder="0" style="border:none;"></iframe>`
+   - Chart: `<iframe src="/response-rate-embed.html" width="100%" height="420" frameborder="0" style="border:none;"></iframe>`
 
 ## Features Included
 
@@ -71,6 +71,18 @@ Find and replace these HSL values:
 - **Primary Blue**: `hsl(220 100% 50%)` 
 - **Background**: `hsl(0 0% 100%)`
 - **Text**: `hsl(222.2 84% 4.9%)`
+
+## Sizing & Dimensions
+
+Both embeds are designed to be responsive and work on all screen sizes:
+- **Container width**: 100% (fills parent container)
+- **Maximum width**: 600px (optimal readability)
+- **Auto-centered**: Uses `margin: 0 auto` for center alignment
+- **Minimum recommended width**: 320px (mobile devices)
+
+**Recommended heights for iframe embeds:**
+- Dashboard: 380px
+- Response Rate Chart: 420px
 
 ## File Sizes
 - **Dashboard**: ~4KB minified
