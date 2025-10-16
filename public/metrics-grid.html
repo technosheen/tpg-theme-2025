@@ -29,6 +29,15 @@
       box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
       max-width: 600px;
       width: 100%;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .dashboard-container.animate {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     .dashboard-header {
@@ -83,20 +92,19 @@
 
     .metric-item {
       opacity: 0;
-      transform: translateY(10px);
-      animation: fadeInUp 0.4s ease-out forwards;
+      transform: translateY(20px);
+      transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), 
+                  transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    .metric-item:nth-child(1) { animation-delay: 0s; }
-    .metric-item:nth-child(2) { animation-delay: 0.1s; }
-    .metric-item:nth-child(3) { animation-delay: 0.2s; }
-
-    @keyframes fadeInUp {
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+    .metric-item.animate {
+      opacity: 1;
+      transform: translateY(0);
     }
+
+    .metric-item:nth-child(1).animate { transition-delay: 0s; }
+    .metric-item:nth-child(2).animate { transition-delay: 0.1s; }
+    .metric-item:nth-child(3).animate { transition-delay: 0.15s; }
 
     .metric-label {
       font-size: 12px;
@@ -141,25 +149,19 @@
       background: linear-gradient(to top, hsl(220 100% 50%), hsl(220 100% 50% / 0.5));
       border-radius: 2px;
       height: 0;
-      transition: background 0.3s ease;
-      animation: barGrow 0.6s ease-out forwards;
+      transition: height 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+                  background 0.3s ease;
     }
 
     .chart-bar:hover {
       background: linear-gradient(to top, hsl(220 100% 50% / 0.9), hsl(220 100% 50% / 0.6));
     }
 
-    .chart-bar:nth-child(1) { animation-delay: 0s; }
-    .chart-bar:nth-child(2) { animation-delay: 0.05s; }
-    .chart-bar:nth-child(3) { animation-delay: 0.1s; }
-    .chart-bar:nth-child(4) { animation-delay: 0.15s; }
-    .chart-bar:nth-child(5) { animation-delay: 0.2s; }
-
-    @keyframes barGrow {
-      from {
-        height: 0;
-      }
-    }
+    .chart-bar:nth-child(1).animate { transition-delay: 0s; }
+    .chart-bar:nth-child(2).animate { transition-delay: 0.05s; }
+    .chart-bar:nth-child(3).animate { transition-delay: 0.1s; }
+    .chart-bar:nth-child(4).animate { transition-delay: 0.15s; }
+    .chart-bar:nth-child(5).animate { transition-delay: 0.2s; }
 
     .chart-labels {
       display: flex;
@@ -281,6 +283,41 @@
   </div>
 
   <script>
+    // Intersection Observer for smooth viewport animations
+    const observerOptions = {
+      threshold: 0.2,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('animate');
+          
+          // Animate chart bars
+          if (entry.target.classList.contains('dashboard-container')) {
+            setTimeout(() => {
+              const bars = document.querySelectorAll('.chart-bar');
+              const heights = [45, 62, 38, 71, 55];
+              bars.forEach((bar, index) => {
+                bar.classList.add('animate');
+                bar.style.height = `${heights[index]}%`;
+              });
+            }, 400);
+          }
+        }
+      });
+    }, observerOptions);
+
+    // Observe all animated elements
+    document.addEventListener('DOMContentLoaded', () => {
+      const dashboard = document.querySelector('.dashboard-container');
+      const metrics = document.querySelectorAll('.metric-item');
+      
+      observer.observe(dashboard);
+      metrics.forEach(metric => observer.observe(metric));
+    });
+
     // Dynamic update time
     let seconds = 2;
     setInterval(() => {
