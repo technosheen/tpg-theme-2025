@@ -1,0 +1,75 @@
+<!-- TPG Pipeline Activity Dashboard - Copy this entire block into your CMS -->
+<div id="tpg-dashboard" style="font-family:-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',Roboto,sans-serif;background:linear-gradient(135deg,hsl(0 0% 100%) 0%,hsl(0 0% 98%) 100%);border:1px solid hsl(220 13% 91%);border-radius:8px;padding:24px;box-shadow:0 4px 6px -1px rgba(0,0,0,0.1),0 2px 4px -1px rgba(0,0,0,0.06);max-width:600px;margin:0 auto;opacity:0;transform:translateY(30px);transition:opacity 0.8s cubic-bezier(0.16,1,0.3,1),transform 0.8s cubic-bezier(0.16,1,0.3,1)">
+  <!-- Header -->
+  <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1px solid hsl(220 13% 91%/0.5);margin-bottom:20px">
+    <span style="font-size:14px;font-weight:500;color:hsl(222.2 84% 4.9%)">Pipeline Activity</span>
+    <div style="display:flex;align-items:center;gap:6px">
+      <div id="tpg-live-dot" style="width:6px;height:6px;background:hsl(220 100% 50%);border-radius:50%"></div>
+      <span style="font-size:12px;color:hsl(220 100% 50%)">Live</span>
+    </div>
+  </div>
+  
+  <!-- Metrics Grid -->
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px">
+    <div class="tpg-metric" style="opacity:0;transform:translateY(20px);transition:opacity 0.6s cubic-bezier(0.16,1,0.3,1),transform 0.6s cubic-bezier(0.16,1,0.3,1)">
+      <div style="font-size:12px;color:hsl(220 8.9% 46.1%);margin-bottom:4px">Touches</div>
+      <div style="font-size:24px;font-weight:600;color:hsl(222.2 84% 4.9%);margin-bottom:4px">847</div>
+      <div style="font-size:12px;color:hsl(220 100% 50%);font-weight:500">+12%</div>
+    </div>
+    <div class="tpg-metric" style="opacity:0;transform:translateY(20px);transition:opacity 0.6s cubic-bezier(0.16,1,0.3,1) 0.1s,transform 0.6s cubic-bezier(0.16,1,0.3,1) 0.1s">
+      <div style="font-size:12px;color:hsl(220 8.9% 46.1%);margin-bottom:4px">Conversations</div>
+      <div style="font-size:24px;font-weight:600;color:hsl(222.2 84% 4.9%);margin-bottom:4px">124</div>
+      <div style="font-size:12px;color:hsl(220 100% 50%);font-weight:500">+8%</div>
+    </div>
+    <div class="tpg-metric" style="opacity:0;transform:translateY(20px);transition:opacity 0.6s cubic-bezier(0.16,1,0.3,1) 0.15s,transform 0.6s cubic-bezier(0.16,1,0.3,1) 0.15s">
+      <div style="font-size:12px;color:hsl(220 8.9% 46.1%);margin-bottom:4px">Meetings</div>
+      <div style="font-size:24px;font-weight:600;color:hsl(222.2 84% 4.9%);margin-bottom:4px">38</div>
+      <div style="font-size:12px;color:hsl(220 100% 50%);font-weight:500">+16%</div>
+    </div>
+  </div>
+  
+  <!-- Chart -->
+  <div style="margin-bottom:20px">
+    <div style="font-size:12px;color:hsl(220 8.9% 46.1%);margin-bottom:12px">Weekly Trend</div>
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:6px;height:64px;margin-bottom:8px">
+      <div class="tpg-bar" style="flex:1;background:linear-gradient(to top,hsl(220 100% 50%),hsl(220 100% 50%/0.5));border-radius:2px;height:0;transition:height 0.8s cubic-bezier(0.16,1,0.3,1)"></div>
+      <div class="tpg-bar" style="flex:1;background:linear-gradient(to top,hsl(220 100% 50%),hsl(220 100% 50%/0.5));border-radius:2px;height:0;transition:height 0.8s cubic-bezier(0.16,1,0.3,1) 0.05s"></div>
+      <div class="tpg-bar" style="flex:1;background:linear-gradient(to top,hsl(220 100% 50%),hsl(220 100% 50%/0.5));border-radius:2px;height:0;transition:height 0.8s cubic-bezier(0.16,1,0.3,1) 0.1s"></div>
+      <div class="tpg-bar" style="flex:1;background:linear-gradient(to top,hsl(220 100% 50%),hsl(220 100% 50%/0.5));border-radius:2px;height:0;transition:height 0.8s cubic-bezier(0.16,1,0.3,1) 0.15s"></div>
+      <div class="tpg-bar" style="flex:1;background:linear-gradient(to top,hsl(220 100% 50%),hsl(220 100% 50%/0.5));border-radius:2px;height:0;transition:height 0.8s cubic-bezier(0.16,1,0.3,1) 0.2s"></div>
+    </div>
+    <div style="display:flex;justify-content:space-between;gap:6px">
+      <div style="flex:1;text-align:center;font-size:10px;color:hsl(220 8.9% 46.1%)">Mon</div>
+      <div style="flex:1;text-align:center;font-size:10px;color:hsl(220 8.9% 46.1%)">Tue</div>
+      <div style="flex:1;text-align:center;font-size:10px;color:hsl(220 8.9% 46.1%)">Wed</div>
+      <div style="flex:1;text-align:center;font-size:10px;color:hsl(220 8.9% 46.1%)">Thu</div>
+      <div style="flex:1;text-align:center;font-size:10px;color:hsl(220 8.9% 46.1%)">Fri</div>
+    </div>
+  </div>
+  
+  <!-- Footer -->
+  <div style="display:flex;justify-content:space-between;align-items:center;padding-top:12px;border-top:1px solid hsl(220 13% 91%/0.5)">
+    <div style="font-size:12px;color:hsl(220 8.9% 46.1%)">Response Rate: <span style="font-weight:500;color:hsl(220 100% 50%)">23.4%</span></div>
+    <div style="font-size:12px;color:hsl(220 8.9% 46.1%)">Updated <span id="tpg-update-time">2s ago</span></div>
+  </div>
+</div>
+
+<style>
+@keyframes tpg-pulse{0%,100%{opacity:1}50%{opacity:0.5}}
+#tpg-live-dot{animation:tpg-pulse 2s cubic-bezier(0.4,0,0.6,1) infinite}
+@media(prefers-color-scheme:dark){
+#tpg-dashboard{background:linear-gradient(135deg,hsl(222.2 84% 4.9%) 0%,hsl(222.2 84% 3%) 100%);border-color:hsl(217.2 32.6% 17.5%)}
+#tpg-dashboard>div:first-child,#tpg-dashboard>div:last-child{border-color:hsl(217.2 32.6% 17.5%/0.5)}
+}
+</style>
+
+<script>
+(function(){
+const d=document.getElementById('tpg-dashboard');
+const obs=new IntersectionObserver(e=>{e.forEach(t=>{if(t.isIntersecting){t.target.style.opacity='1';t.target.style.transform='translateY(0)';if(t.target.id==='tpg-dashboard'){setTimeout(()=>{document.querySelectorAll('.tpg-metric').forEach(m=>{m.style.opacity='1';m.style.transform='translateY(0)'});const b=document.querySelectorAll('.tpg-bar');[45,62,38,71,55].forEach((h,i)=>{if(b[i])b[i].style.height=h+'%'})},400)}}})},{threshold:0.2,rootMargin:'0px 0px -50px 0px'});
+obs.observe(d);
+let s=2;
+setInterval(()=>{s++;document.getElementById('tpg-update-time').textContent=s+'s ago'},1000)
+})();
+</script>
+<!-- End TPG Dashboard -->
