@@ -12,16 +12,16 @@ export default function Header() {
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-8">
             <Link href="/">
-              <a className="text-xl font-semibold text-foreground cursor-pointer hover-elevate rounded-md px-2 py-1 -ml-2">
+              <span className="text-xl font-semibold text-foreground cursor-pointer hover-elevate rounded-md px-2 py-1 -ml-2 inline-block">
                 TPG
-              </a>
+              </span>
             </Link>
             <nav className="hidden md:flex items-center gap-6">
               {!isHomePage && (
                 <Link href="/">
-                  <a className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="link-home">
+                  <span className="text-sm text-muted-foreground hover:text-foreground transition-colors cursor-pointer" data-testid="link-home">
                     Home
-                  </a>
+                  </span>
                 </Link>
               )}
               {isHomePage ? (
@@ -34,13 +34,11 @@ export default function Header() {
                   </a>
                 </>
               ) : (
-                <>
-                  <Link href="/process">
-                    <a className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="link-process">
-                      Our Process
-                    </a>
-                  </Link>
-                </>
+                <Link href="/process">
+                  <span className="text-sm text-muted-foreground hover:text-foreground transition-colors cursor-pointer" data-testid="link-process">
+                    Our Process
+                  </span>
+                </Link>
               )}
             </nav>
           </div>
