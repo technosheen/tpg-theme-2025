@@ -4,7 +4,7 @@ import ThemeToggle from "@/components/ThemeToggle";
 
 export default function Header() {
   const [location] = useLocation();
-  const isContactPage = location === "/contact";
+  const isHomePage = location === "/";
 
   return (
     <header className="sticky top-0 z-50 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 border-b">
@@ -17,13 +17,14 @@ export default function Header() {
               </a>
             </Link>
             <nav className="hidden md:flex items-center gap-6">
-              {isContactPage ? (
+              {!isHomePage && (
                 <Link href="/">
                   <a className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="link-home">
                     Home
                   </a>
                 </Link>
-              ) : (
+              )}
+              {isHomePage ? (
                 <>
                   <a href="#solutions" className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="link-solutions">
                     Solutions
@@ -31,9 +32,14 @@ export default function Header() {
                   <a href="#results" className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="link-results">
                     Results
                   </a>
-                  <a href="#process" className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="link-process">
-                    How It Works
-                  </a>
+                </>
+              ) : (
+                <>
+                  <Link href="/process">
+                    <a className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="link-process">
+                      Our Process
+                    </a>
+                  </Link>
                 </>
               )}
             </nav>
