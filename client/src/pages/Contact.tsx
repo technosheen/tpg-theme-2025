@@ -65,9 +65,13 @@ export default function Contact() {
       <Header />
       <main>
         <section className="relative py-20 px-8 overflow-hidden">
-          {/* Gradient Background */}
-          <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-background to-background pointer-events-none" />
-          <div className="absolute top-0 right-0 w-96 h-96 bg-primary/10 rounded-full blur-3xl pointer-events-none" />
+          {/* SVG Background */}
+          <img 
+            src="/contact-hero-bg.svg" 
+            alt="" 
+            className="absolute inset-0 w-full h-full object-cover pointer-events-none"
+            aria-hidden="true"
+          />
           
           <div className="max-w-6xl mx-auto relative">
             <div className="grid lg:grid-cols-2 gap-16 items-start">
