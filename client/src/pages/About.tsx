@@ -213,62 +213,37 @@ function ResultsTestimonialSection() {
   const isInView = useInView(sectionRef, { once: true, margin: "-100px" });
 
   return (
-    <section ref={sectionRef} className="py-32 px-8 bg-gradient-to-br from-primary/5 to-background">
-      <div className="max-w-6xl mx-auto">
-        <motion.div 
-          className="text-center space-y-6 mb-16"
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-          transition={{ duration: 0.6 }}
-        >
-          <h2 className="text-5xl font-medium text-foreground" data-testid="text-results-headline">
-            The Results Speak
-          </h2>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-        >
-          <Card className="bg-card p-12 max-w-4xl mx-auto">
-            <div className="space-y-8">
-              <div className="text-primary/20 text-6xl font-serif leading-none">"</div>
-              <blockquote className="text-2xl text-foreground leading-relaxed -mt-4" data-testid="text-testimonial-quote">
-                Every dollar we invest in The Pipeline Group turns into three. Finding the right people is the single biggest problem in business today.
-              </blockquote>
-              <div className="flex items-center gap-4 pt-6 border-t">
-                <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center">
-                  <span className="text-xl font-bold text-primary">RD</span>
+    <section ref={sectionRef} className="relative py-20 px-8 bg-muted/30 overflow-hidden">
+      <div className="absolute top-0 left-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl pointer-events-none" />
+      <div className="max-w-6xl mx-auto relative">
+        <div className="grid md:grid-cols-2 gap-8">
+          {[
+            { quote: "TPG ramped faster than any in-house team we've built — 3x pipeline in 90 days.", author: "VP of Sales, SaaS Company", testid: "testimonial-1" },
+            { quote: "The visibility into performance is next-level. We see every touch, every conversation.", author: "Head of Revenue Operations, B2B Tech", testid: "testimonial-2" }
+          ].map((testimonial, index) => (
+            <motion.div
+              key={index}
+              initial={{ opacity: 0, y: 20 }}
+              animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+              transition={{ duration: 0.5, delay: index * 0.2 }}
+              className="bg-background/50 backdrop-blur-sm border border-border rounded-lg p-8 space-y-4 hover:shadow-lg transition-shadow"
+              data-testid={testimonial.testid}
+            >
+              <div className="text-primary/20 text-4xl font-serif">"</div>
+              <p className="text-lg text-foreground leading-relaxed -mt-4">
+                {testimonial.quote}
+              </p>
+              <div className="flex items-center gap-2">
+                <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center">
+                  <span className="text-xs font-medium text-primary">{testimonial.author.charAt(0)}</span>
                 </div>
-                <div>
-                  <div className="font-semibold text-foreground text-lg">Rhon Daguro</div>
-                  <div className="text-muted-foreground">CEO, AuthID</div>
+                <div className="text-sm text-muted-foreground">
+                  {testimonial.author}
                 </div>
               </div>
-            </div>
-          </Card>
-        </motion.div>
-
-        <motion.div
-          className="flex items-center justify-center gap-12 mt-16"
-          initial={{ opacity: 0 }}
-          animate={isInView ? { opacity: 1 } : { opacity: 0 }}
-          transition={{ duration: 0.6, delay: 0.4 }}
-        >
-          <div className="text-center">
-            <div className="text-5xl font-bold bg-gradient-to-r from-primary to-orange-500 bg-clip-text text-transparent">3.5x</div>
-            <div className="text-sm text-muted-foreground mt-2">ROI</div>
-          </div>
-          <div className="text-center">
-            <div className="text-5xl font-bold bg-gradient-to-r from-primary to-orange-500 bg-clip-text text-transparent">9x</div>
-            <div className="text-sm text-muted-foreground mt-2">More Activity</div>
-          </div>
-          <div className="text-center">
-            <div className="text-5xl font-bold bg-gradient-to-r from-primary to-orange-500 bg-clip-text text-transparent">Zero</div>
-            <div className="text-sm text-muted-foreground mt-2">SDR Headaches</div>
-          </div>
-        </motion.div>
+            </motion.div>
+          ))}
+        </div>
       </div>
     </section>
   );
