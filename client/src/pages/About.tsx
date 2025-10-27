@@ -106,10 +106,10 @@ function DifferentiatorsSection() {
   ];
 
   return (
-    <section ref={sectionRef} className="py-32 px-8 bg-muted/30">
+    <section ref={sectionRef} className="py-20 px-8 bg-muted/30">
       <div className="max-w-6xl mx-auto">
         <motion.div 
-          className="text-center space-y-4 mb-20"
+          className="text-center space-y-4 mb-16"
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
           transition={{ duration: 0.6 }}
@@ -167,15 +167,15 @@ function IndustriesSection() {
   ];
 
   return (
-    <section ref={sectionRef} className="py-32 px-8">
+    <section ref={sectionRef} className="py-20 px-8">
       <div className="max-w-6xl mx-auto">
         <motion.div 
-          className="text-center space-y-6 mb-20"
+          className="text-center space-y-4 mb-12"
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
           transition={{ duration: 0.6 }}
         >
-          <h2 className="text-5xl font-medium text-foreground" data-testid="text-industries-headline">
+          <h2 className="text-4xl font-medium text-foreground" data-testid="text-industries-headline">
             Industries We Serve
           </h2>
         </motion.div>
@@ -216,6 +216,17 @@ function ResultsTestimonialSection() {
     <section ref={sectionRef} className="relative py-20 px-8 bg-muted/30 overflow-hidden">
       <div className="absolute top-0 left-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl pointer-events-none" />
       <div className="max-w-6xl mx-auto relative">
+        <motion.div 
+          className="text-center space-y-4 mb-12"
+          initial={{ opacity: 0, y: 20 }}
+          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+          transition={{ duration: 0.6 }}
+        >
+          <h2 className="text-4xl font-medium text-foreground">
+            Don't Just Take Our Word For It
+          </h2>
+        </motion.div>
+
         <div className="grid md:grid-cols-2 gap-8">
           {[
             { quote: "TPG ramped faster than any in-house team we've built — 3x pipeline in 90 days.", author: "VP of Sales, SaaS Company", testid: "testimonial-1" },
@@ -254,10 +265,10 @@ function FounderSection() {
   const isInView = useInView(sectionRef, { once: true, margin: "-100px" });
 
   return (
-    <section ref={sectionRef} className="py-32 px-8 bg-muted/30">
+    <section ref={sectionRef} className="py-20 px-8 bg-muted/30">
       <div className="max-w-6xl mx-auto">
         <motion.div 
-          className="mb-20"
+          className="mb-12"
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
           transition={{ duration: 0.6 }}
@@ -382,18 +393,18 @@ function LeadershipSection() {
   ];
 
   return (
-    <section ref={sectionRef} className="py-32 px-8">
+    <section ref={sectionRef} className="py-20 px-8">
       <div className="max-w-6xl mx-auto">
         <motion.div 
-          className="text-center space-y-6 mb-20"
+          className="text-center space-y-4 mb-12"
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
           transition={{ duration: 0.6 }}
         >
-          <h2 className="text-5xl font-medium text-foreground" data-testid="text-leadership-headline">
+          <h2 className="text-4xl font-medium text-foreground" data-testid="text-leadership-headline">
             Leadership Team
           </h2>
-          <p className="text-xl text-muted-foreground">The operators behind the engine.</p>
+          <p className="text-lg text-muted-foreground">The operators behind the engine.</p>
         </motion.div>
 
         <div className="space-y-12">
