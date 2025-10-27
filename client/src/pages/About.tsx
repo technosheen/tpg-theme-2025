@@ -114,7 +114,7 @@ function DifferentiatorsSection() {
           </h2>
         </motion.div>
 
-        <div className="grid md:grid-cols-3 gap-12">
+        <div className="grid md:grid-cols-3 gap-8">
           {differentiators.map((item, index) => {
             const Icon = item.icon;
             return (
@@ -124,18 +124,21 @@ function DifferentiatorsSection() {
                 animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
                 transition={{ duration: 0.6, delay: index * 0.1 }}
                 data-testid={`differentiator-${index}`}
-                className="space-y-4"
               >
-                <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center">
-                  <Icon className="w-6 h-6 text-primary" />
-                </div>
-                <h3 className="text-xl font-semibold text-foreground">{item.title}</h3>
-                <p className="text-base text-muted-foreground leading-relaxed">
-                  {item.description}
-                </p>
-                <p className="text-sm text-foreground font-medium pt-2">
-                  {item.highlight}
-                </p>
+                <Card className="p-8 h-full flex flex-col hover-elevate">
+                  <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-6">
+                    <Icon className="w-6 h-6 text-primary" />
+                  </div>
+                  <h3 className="text-xl font-semibold text-foreground mb-4">{item.title}</h3>
+                  <p className="text-base text-muted-foreground leading-relaxed mb-6 flex-1">
+                    {item.description}
+                  </p>
+                  <div className="pt-4 border-t">
+                    <p className="text-sm text-foreground font-medium">
+                      {item.highlight}
+                    </p>
+                  </div>
+                </Card>
               </motion.div>
             );
           })}
