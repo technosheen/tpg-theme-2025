@@ -332,7 +332,7 @@ function FounderSection() {
             transition={{ duration: 0.8, delay: 0.2 }}
             className="lg:sticky lg:top-24"
           >
-            <Card className="p-8 space-y-6">
+            <Card className="p-8 space-y-6 max-w-md mx-auto lg:max-w-none">
               <img 
                 src={kenJisserPhoto} 
                 alt="Ken Jisser, Founder & CEO of The Pipeline Group"
