@@ -18,6 +18,9 @@ import {
   Zap
 } from "lucide-react";
 import kenJisserPhoto from "@assets/67c9a3eae8d88f6dfb76d8d2_ken-jisser_1761568715977.webp";
+import eugeneLarkinPhoto from "@assets/image_1761591876107.png";
+import viganSejdiuPhoto from "@assets/image_1761591887287.png";
+import markoMaraisPhoto from "@assets/image_1761591904452.png";
 
 function AboutHero() {
   const sectionRef = useRef(null);
@@ -361,34 +364,31 @@ function LeadershipSection() {
 
   const leaders = [
     {
-      initials: "EL",
+      photo: eugeneLarkinPhoto,
       name: "Eugene Larkin",
       title: "Chief Technology Officer",
       tagline: "Building the AI that makes SDRs unstoppable.",
       description: "Eugene brings 30+ years of technology leadership scaling PE-backed startups, and he's applying every lesson to TPG's AI infrastructure. He's the architect behind our proprietary AI dialer and propensity scoring platform that analyzes 28+ data sources in real-time to connect SDRs with ready-to-buy decision-makers.",
       insight: "While others talk about AI, Eugene ships it. His focus: building technology that doesn't replace human SDRs, it makes them superhuman. Under his leadership, TPG's tech stack is becoming the competitive moat that drives our 3.5x ROI and 9x performance advantage.",
-      drive: "Proving that the best technology amplifies people, not replaces them.",
-      color: "from-blue-600 to-blue-700"
+      drive: "Proving that the best technology amplifies people, not replaces them."
     },
     {
-      initials: "VS",
+      photo: viganSejdiuPhoto,
       name: "Vigan Sejdiu",
       title: "Chief Operating Officer",
       tagline: "Scaling excellence!",
       description: "Vigan is the reason TPG delivers consistent results whether you're working with SDRs in North America, EMEA, or APAC. As COO, he orchestrates global operations, quality control, and team performance across our organization.",
       insight: "Before TPG, Vigan built his reputation scaling outbound pipeline for high-growth SaaS, cybersecurity, and enterprise tech companies. He brought that expertise to TPG and turned it into a repeatable system, one that ensures every client engagement delivers the same world-class experience, regardless of geography or industry vertical.",
-      drive: "Building systems that scale excellence, not mediocrity.",
-      color: "from-orange-600 to-orange-700"
+      drive: "Building systems that scale excellence, not mediocrity."
     },
     {
-      initials: "MM",
+      photo: markoMaraisPhoto,
       name: "Marko Marais",
       title: "Chief Product Officer",
       tagline: "Turning data into decisions that drive pipeline.",
       description: "As CPO, he transforms millions of data points from 28+ data sources, calls, emails, and meetings into intelligence that continuously refines messaging, targeting, and timing across every client campaign.",
       insight: "With over a decade in tech and data analytics, Marko built TPG's feedback loop: every interaction feeds our AI engine, every campaign gets sharper, every week performance improves. It's not magic, it's systematic optimization at scale.",
-      drive: "Making every data point count. Every conversation better. Every campaign smarter. Every TPG SDR more productive.",
-      color: "from-slate-700 to-slate-800"
+      drive: "Making every data point count. Every conversation better. Every campaign smarter. Every TPG SDR more productive."
     }
   ];
 
@@ -418,13 +418,15 @@ function LeadershipSection() {
             >
               <Card className="overflow-hidden hover-elevate">
                 <div className="grid md:grid-cols-4 gap-0">
-                  <div className={`bg-gradient-to-br ${leader.color} text-white p-8 flex flex-col items-center justify-center text-center`}>
-                    <div className="w-32 h-32 rounded-full bg-white/20 flex items-center justify-center mb-6">
-                      <span className="text-5xl font-bold">{leader.initials}</span>
-                    </div>
-                    <h3 className="text-2xl font-bold mb-2">{leader.name}</h3>
-                    <p className="text-sm opacity-90 mb-4">{leader.title}</p>
-                    <div className="w-12 h-1 bg-white/30 rounded-full" />
+                  <div className="bg-card p-8 flex flex-col items-center justify-center text-center">
+                    <img 
+                      src={leader.photo} 
+                      alt={`${leader.name}, ${leader.title}`}
+                      className="w-full aspect-square object-cover rounded-lg mb-6"
+                    />
+                    <h3 className="text-2xl font-bold mb-2 text-foreground">{leader.name}</h3>
+                    <p className="text-sm text-muted-foreground mb-4">{leader.title}</p>
+                    <div className="w-12 h-1 bg-primary/30 rounded-full" />
                   </div>
                   
                   <div className="md:col-span-3 p-8 space-y-6">
