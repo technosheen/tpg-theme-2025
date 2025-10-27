@@ -24,17 +24,16 @@ function AboutHero() {
   const isInView = useInView(sectionRef, { once: true, margin: "-100px" });
 
   return (
-    <section ref={sectionRef} className="py-32 px-8 relative overflow-hidden">
+    <section ref={sectionRef} className="py-24 px-8 relative overflow-hidden">
       <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-background to-background pointer-events-none" />
-      <div className="absolute top-20 right-0 w-96 h-96 bg-primary/10 rounded-full blur-3xl pointer-events-none" />
       
       <div className="max-w-6xl mx-auto relative">
-        <div className="grid lg:grid-cols-2 gap-16 items-center">
+        <div className="grid lg:grid-cols-2 gap-12 items-center">
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -30 }}
             transition={{ duration: 0.8 }}
-            className="space-y-8"
+            className="space-y-6"
           >
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20">
               <Award className="w-4 h-4 text-primary" />
@@ -43,22 +42,19 @@ function AboutHero() {
             <h1 className="text-5xl font-semibold text-foreground" data-testid="text-about-hero-headline">
               From 3 People in 2 Garages to 500-Person Revenue Engine in 8 Years
             </h1>
-            <p className="text-lg text-muted-foreground leading-relaxed" data-testid="text-about-hero-description">
-              The Pipeline Group is the premier SDR-as-a-Service partner for scaling B2B technology companies. We've built what others couldn't: an AI-augmented sales development operation that consistently delivers 3.5x ROI without the cost, complexity, or chaos of in-house SDR teams.
-            </p>
-            <div className="flex items-center gap-8 pt-4">
+            <div className="flex items-center gap-8 pt-2">
               <div>
-                <div className="text-4xl font-bold text-primary" data-testid="metric-clients">125+</div>
+                <div className="text-3xl font-bold text-primary" data-testid="metric-clients">125+</div>
                 <div className="text-sm text-muted-foreground">Clients</div>
               </div>
               <div className="w-px h-12 bg-border" />
               <div>
-                <div className="text-4xl font-bold text-primary" data-testid="metric-team">500+</div>
+                <div className="text-3xl font-bold text-primary" data-testid="metric-team">500+</div>
                 <div className="text-sm text-muted-foreground">Team Members</div>
               </div>
               <div className="w-px h-12 bg-border" />
               <div>
-                <div className="text-4xl font-bold text-primary" data-testid="metric-roi">3.5x</div>
+                <div className="text-3xl font-bold text-primary" data-testid="metric-roi">3.5x</div>
                 <div className="text-sm text-muted-foreground">Average ROI</div>
               </div>
             </div>
@@ -68,49 +64,13 @@ function AboutHero() {
             initial={{ opacity: 0, x: 30 }}
             animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: 30 }}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="space-y-6"
           >
-            <Card className="p-8 bg-gradient-to-br from-primary/5 to-orange-500/5">
-              <div className="space-y-6">
-                <div className="flex items-start justify-between">
-                  <div>
-                    <div className="text-sm font-medium text-muted-foreground mb-2">2017</div>
-                    <div className="text-3xl font-bold text-foreground">3 People</div>
-                    <div className="text-base text-muted-foreground mt-1">2 Garages</div>
-                  </div>
-                  <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
-                    <Users className="w-6 h-6 text-primary" />
-                  </div>
-                </div>
-              </div>
-            </Card>
-
-            <div className="flex items-center justify-center py-4">
-              <TrendingUp className="w-8 h-8 text-primary" />
-            </div>
-
-            <Card className="p-8 bg-gradient-to-br from-primary/10 to-orange-500/10">
-              <div className="space-y-6">
-                <div className="flex items-start justify-between">
-                  <div>
-                    <div className="text-sm font-medium text-muted-foreground mb-2">2025</div>
-                    <div className="text-3xl font-bold text-foreground">500+ Team</div>
-                    <div className="text-base text-muted-foreground mt-1">125+ Clients</div>
-                  </div>
-                  <div className="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center">
-                    <Building2 className="w-6 h-6 text-primary" />
-                  </div>
-                </div>
-              </div>
-            </Card>
-
-            <Card className="p-6 border-primary/20">
-              <div className="flex items-center gap-4">
-                <Award className="w-8 h-8 text-primary" />
-                <div>
-                  <div className="text-sm font-semibold text-foreground">Inc. 5000</div>
-                  <div className="text-sm text-muted-foreground">5 Consecutive Years</div>
-                </div>
+            <Card className="p-8 border-l-4 border-primary">
+              <div className="space-y-4">
+                <div className="text-xs font-bold text-primary uppercase tracking-wider">The Story</div>
+                <p className="text-base text-muted-foreground leading-relaxed" data-testid="text-about-hero-description">
+                  The Pipeline Group is the premier SDR-as-a-Service partner for scaling B2B technology companies. We've built what others couldn't: an AI-augmented sales development operation that consistently delivers 3.5x ROI without the cost, complexity, or chaos of in-house SDR teams.
+                </p>
               </div>
             </Card>
           </motion.div>
