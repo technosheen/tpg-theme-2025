@@ -1,10 +1,20 @@
 import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import ThemeToggle from "@/components/ThemeToggle";
+import { Menu } from "lucide-react";
+import { useState } from "react";
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
 
 export default function Header() {
   const [location] = useLocation();
   const isHomePage = location === "/";
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
     <header className="sticky top-0 z-50 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 border-b">
@@ -48,11 +58,59 @@ export default function Header() {
           </div>
           <div className="flex items-center gap-4">
             <ThemeToggle />
-            <Link href="/contact">
+            <Link href="/contact" className="hidden md:block">
               <Button data-testid="button-talk-to-tpg">
                 Talk to TPG
               </Button>
             </Link>
+            
+            {/* Mobile Menu */}
+            <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
+              <SheetTrigger asChild className="md:hidden">
+                <Button variant="ghost" size="icon" data-testid="button-mobile-menu">
+                  <Menu className="h-5 w-5" />
+                </Button>
+              </SheetTrigger>
+              <SheetContent side="right">
+                <SheetHeader>
+                  <SheetTitle>Menu</SheetTitle>
+                </SheetHeader>
+                <nav className="flex flex-col gap-6 mt-8">
+                  {!isHomePage && (
+                    <Link href="/" onClick={() => setMobileMenuOpen(false)}>
+                      <span className="text-base text-foreground hover:text-primary transition-colors cursor-pointer" data-testid="mobile-link-home">
+                        Home
+                      </span>
+                    </Link>
+                  )}
+                  {isHomePage && (
+                    <>
+                      <a href="#solutions" className="text-base text-foreground hover:text-primary transition-colors" onClick={() => setMobileMenuOpen(false)} data-testid="mobile-link-solutions">
+                        Solutions
+                      </a>
+                      <a href="#results" className="text-base text-foreground hover:text-primary transition-colors" onClick={() => setMobileMenuOpen(false)} data-testid="mobile-link-results">
+                        Results
+                      </a>
+                    </>
+                  )}
+                  <Link href="/process" onClick={() => setMobileMenuOpen(false)}>
+                    <span className="text-base text-foreground hover:text-primary transition-colors cursor-pointer" data-testid="mobile-link-process">
+                      Our Process
+                    </span>
+                  </Link>
+                  <Link href="/about" onClick={() => setMobileMenuOpen(false)}>
+                    <span className="text-base text-foreground hover:text-primary transition-colors cursor-pointer" data-testid="mobile-link-about">
+                      About
+                    </span>
+                  </Link>
+                  <Link href="/contact" onClick={() => setMobileMenuOpen(false)}>
+                    <Button className="w-full" data-testid="mobile-button-talk-to-tpg">
+                      Talk to TPG
+                    </Button>
+                  </Link>
+                </nav>
+              </SheetContent>
+            </Sheet>
           </div>
         </div>
       </div>
