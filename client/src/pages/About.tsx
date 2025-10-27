@@ -40,7 +40,7 @@ function AboutHero() {
             </h1>
           </motion.div>
           <motion.p 
-            className="text-2xl text-muted-foreground leading-relaxed"
+            className="text-lg text-muted-foreground leading-relaxed max-w-3xl mx-auto"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
@@ -84,22 +84,19 @@ function DifferentiatorsSection() {
       icon: Brain,
       title: "AI That Amplifies Human Performance",
       description: "Our proprietary AI dialer and propensity models don't replace SDRs—they make them unstoppable. By analyzing 28+ data sources in real-time, we identify high-intent accounts and connect reps to decision-makers 9x faster than traditional methods.",
-      highlight: "Less dialing. More conversations. Better results.",
-      color: "from-orange-600 to-orange-700"
+      highlight: "Less dialing. More conversations. Better results."
     },
     {
       icon: Users,
       title: "Elite SDRs, Zero Management Overhead",
       description: "Full-time, battle-tested reps aligned to your ICP and driving pipeline within 30 days.",
-      highlight: "No hiring. No turnover. No ramp time.",
-      color: "from-slate-700 to-slate-800"
+      highlight: "No hiring. No turnover. No ramp time."
     },
     {
       icon: TrendingUp,
       title: "Relentless Optimization",
       description: "Every interaction feeds our AI engine. Every campaign gets sharper. Every week, performance improves—automatically.",
-      highlight: "Continuous improvement at scale.",
-      color: "from-orange-500 to-orange-600"
+      highlight: "Continuous improvement at scale."
     }
   ];
 
@@ -107,39 +104,38 @@ function DifferentiatorsSection() {
     <section ref={sectionRef} className="py-32 px-8 bg-muted/30">
       <div className="max-w-6xl mx-auto">
         <motion.div 
-          className="text-center space-y-6 mb-20"
+          className="text-center space-y-4 mb-20"
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
           transition={{ duration: 0.6 }}
         >
-          <h2 className="text-5xl font-medium text-foreground" data-testid="text-differentiators-headline">
+          <h2 className="text-4xl font-medium text-foreground" data-testid="text-differentiators-headline">
             What Makes Us Different
           </h2>
         </motion.div>
 
-        <div className="grid md:grid-cols-3 gap-8">
+        <div className="grid md:grid-cols-3 gap-12">
           {differentiators.map((item, index) => {
             const Icon = item.icon;
             return (
               <motion.div
                 key={index}
-                initial={{ opacity: 0, y: 50 }}
-                animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
-                transition={{ duration: 0.6, delay: index * 0.15 }}
+                initial={{ opacity: 0, y: 30 }}
+                animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
+                transition={{ duration: 0.6, delay: index * 0.1 }}
                 data-testid={`differentiator-${index}`}
+                className="space-y-4"
               >
-                <Card className={`bg-gradient-to-br ${item.color} text-white p-8 h-full flex flex-col hover-elevate`}>
-                  <div className="mb-6">
-                    <Icon className="w-12 h-12 opacity-90" />
-                  </div>
-                  <h3 className="text-2xl font-bold mb-4">{item.title}</h3>
-                  <p className="text-base opacity-90 leading-relaxed mb-4 flex-1">
-                    {item.description}
-                  </p>
-                  <div className="pt-4 border-t border-white/20">
-                    <p className="text-sm font-semibold italic">{item.highlight}</p>
-                  </div>
-                </Card>
+                <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center">
+                  <Icon className="w-6 h-6 text-primary" />
+                </div>
+                <h3 className="text-xl font-semibold text-foreground">{item.title}</h3>
+                <p className="text-base text-muted-foreground leading-relaxed">
+                  {item.description}
+                </p>
+                <p className="text-sm text-foreground font-medium pt-2">
+                  {item.highlight}
+                </p>
               </motion.div>
             );
           })}
@@ -276,92 +272,79 @@ function FounderSection() {
 
   return (
     <section ref={sectionRef} className="py-32 px-8 bg-muted/30">
-      <div className="max-w-6xl mx-auto">
+      <div className="max-w-4xl mx-auto">
         <motion.div 
-          className="text-center space-y-6 mb-20"
+          className="text-center space-y-4 mb-20"
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
           transition={{ duration: 0.6 }}
         >
-          <h2 className="text-5xl font-medium text-foreground" data-testid="text-founder-headline">
+          <h2 className="text-4xl font-medium text-foreground" data-testid="text-founder-headline">
             Our Founder
           </h2>
         </motion.div>
 
-        <div className="grid lg:grid-cols-5 gap-12 items-start">
-          <motion.div
-            className="lg:col-span-2"
-            initial={{ opacity: 0, x: -30 }}
-            animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -30 }}
-            transition={{ duration: 0.8 }}
-          >
-            <Card className="bg-gradient-to-br from-slate-900 to-slate-800 text-white p-8 sticky top-24 z-40">
-              <div className="space-y-6">
-                <div className="w-32 h-32 rounded-full bg-primary/20 flex items-center justify-center mx-auto mb-6">
-                  <span className="text-5xl font-bold text-primary">KJ</span>
-                </div>
-                <div className="text-center space-y-2">
-                  <h3 className="text-3xl font-bold">Ken Jisser</h3>
-                  <p className="text-lg text-white/80">Founder & CEO</p>
-                </div>
-                <div className="pt-6 border-t border-white/20">
-                  <p className="text-sm text-white/70 italic leading-relaxed">
-                    "The future of sales development isn't choosing between human reps or AI—it's building AI that makes human reps superhuman."
-                  </p>
-                </div>
-              </div>
-            </Card>
-          </motion.div>
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
+          transition={{ duration: 0.8 }}
+          className="space-y-12"
+        >
+          <div className="text-center space-y-6 pb-12 border-b">
+            <div className="w-24 h-24 rounded-full bg-primary/10 flex items-center justify-center mx-auto">
+              <span className="text-3xl font-bold text-primary">KJ</span>
+            </div>
+            <div>
+              <h3 className="text-2xl font-semibold text-foreground mb-2">Ken Jisser</h3>
+              <p className="text-base text-muted-foreground">Founder & CEO</p>
+            </div>
+            <blockquote className="text-lg text-foreground italic max-w-2xl mx-auto">
+              "The future of sales development isn't choosing between human reps or AI—it's building AI that makes human reps superhuman."
+            </blockquote>
+          </div>
 
-          <motion.div
-            className="lg:col-span-3 space-y-8"
-            initial={{ opacity: 0, x: 30 }}
-            animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -30 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-          >
-            <div className="space-y-6 text-lg text-muted-foreground leading-relaxed">
+          <div className="space-y-8 text-base text-muted-foreground leading-relaxed">
+            <p>
+              Ken Jisser didn't set out to build just another outsourced sales company. He set out to solve the most expensive, frustrating problem in B2B sales: why outbound prospecting fails most companies, most of the time.
+            </p>
+
+            <div className="space-y-4">
+              <h4 className="text-xl font-semibold text-foreground">The Breakthrough</h4>
               <p>
-                Ken Jisser didn't set out to build just another outsourced sales company. He set out to solve the most expensive, frustrating problem in B2B sales: why outbound prospecting fails most companies, most of the time.
+                In 2017, Ken had a contrarian insight: the future of sales development wasn't choosing between human reps or AI—it was building AI that makes human reps superhuman. While others debated automation versus personalization, Ken built both into a single engine.
               </p>
-
-              <div className="bg-primary/5 border-l-4 border-primary pl-6 py-4">
-                <h4 className="text-2xl font-semibold text-foreground mb-4">The Breakthrough</h4>
-                <p>
-                  In 2017, Ken had a contrarian insight: the future of sales development wasn't choosing between human reps or AI—it was building AI that makes human reps superhuman. While others debated automation versus personalization, Ken built both into a single engine.
-                </p>
-              </div>
-
               <p>
                 He developed TPG's proprietary AI dialer and propensity scoring platform—technology that analyzes firmographic, technographic, and behavioral signals across 28+ data sources to identify who's ready to buy and connects SDRs to those decision-makers at precisely the right moment.
               </p>
+            </div>
 
-              <p className="font-semibold text-foreground text-xl">
+            <Card className="bg-primary/5 border-l-4 border-primary p-6">
+              <p className="text-foreground font-medium">
                 The result? SDRs who spend less time dialing dead air and more time having conversations that convert.
               </p>
+            </Card>
 
-              <div className="bg-orange-500/10 border-l-4 border-orange-500 pl-6 py-4">
-                <h4 className="text-2xl font-semibold text-foreground mb-4">From Garage to Growth Machine</h4>
-                <p>
-                  Ken started TPG with 3 people working out of 2 garages. Eight years later, The Pipeline Group is a 500-person operation serving 125+ B2B technology clients and recognized on the Inc. 5000 fastest-growing companies list for five consecutive years.
-                </p>
-              </div>
-
+            <div className="space-y-4">
+              <h4 className="text-xl font-semibold text-foreground">From Garage to Growth Machine</h4>
+              <p>
+                Ken started TPG with 3 people working out of 2 garages. Eight years later, The Pipeline Group is a 500-person operation serving 125+ B2B technology clients and recognized on the Inc. 5000 fastest-growing companies list for five consecutive years.
+              </p>
               <p>
                 That growth wasn't luck. It was the compounding effect of a simple principle: invest relentlessly in technology that makes people better, not technology that replaces them.
               </p>
-
-              <div className="bg-card border border-card-border rounded-lg p-6">
-                <h4 className="text-2xl font-semibold text-foreground mb-4">Why This Matters</h4>
-                <p>
-                  Ken's vision for TPG has always been bigger than pipeline generation. It's about proving that AI and human intelligence can create something neither could achieve alone—a repeatable, scalable, predictable revenue engine that actually works.
-                </p>
-                <p className="mt-4">
-                  Today, that vision powers millions in pipeline for companies who bet on building revenue the right way: with precision, with people, and with technology that never stops learning.
-                </p>
-              </div>
             </div>
-          </motion.div>
-        </div>
+
+            <div className="space-y-4">
+              <h4 className="text-xl font-semibold text-foreground">Why This Matters</h4>
+              <p>
+                Ken's vision for TPG has always been bigger than pipeline generation. It's about proving that AI and human intelligence can create something neither could achieve alone—a repeatable, scalable, predictable revenue engine that actually works.
+              </p>
+              <p>
+                Today, that vision powers millions in pipeline for companies who bet on building revenue the right way: with precision, with people, and with technology that never stops learning.
+              </p>
+            </div>
+          </div>
+        </motion.div>
       </div>
     </section>
   );
