@@ -68,31 +68,51 @@ function AboutHero() {
             initial={{ opacity: 0, x: 30 }}
             animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: 30 }}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="relative"
+            className="space-y-6"
           >
-            <div className="relative aspect-square">
-              <div className="absolute inset-0 bg-gradient-to-br from-primary/20 to-orange-500/20 rounded-2xl"></div>
-              <div className="absolute inset-8 bg-card rounded-xl p-8 flex flex-col justify-center gap-8">
-                <div className="space-y-2">
-                  <div className="text-sm font-medium text-muted-foreground">2017</div>
-                  <div className="text-2xl font-bold text-foreground">3 People, 2 Garages</div>
-                  <div className="h-2 bg-primary/20 rounded-full w-16"></div>
-                </div>
-                <div className="flex items-center gap-4">
-                  <TrendingUp className="w-12 h-12 text-primary" />
-                  <div className="flex-1 space-y-1">
-                    <div className="h-3 bg-primary/30 rounded-full w-full"></div>
-                    <div className="h-3 bg-primary/50 rounded-full w-3/4"></div>
-                    <div className="h-3 bg-primary rounded-full w-1/2"></div>
+            <Card className="p-8 bg-gradient-to-br from-primary/5 to-orange-500/5">
+              <div className="space-y-6">
+                <div className="flex items-start justify-between">
+                  <div>
+                    <div className="text-sm font-medium text-muted-foreground mb-2">2017</div>
+                    <div className="text-3xl font-bold text-foreground">3 People</div>
+                    <div className="text-base text-muted-foreground mt-1">2 Garages</div>
+                  </div>
+                  <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
+                    <Users className="w-6 h-6 text-primary" />
                   </div>
                 </div>
-                <div className="space-y-2">
-                  <div className="text-sm font-medium text-muted-foreground">2025</div>
-                  <div className="text-2xl font-bold text-foreground">500+ Team Members</div>
-                  <div className="h-2 bg-primary rounded-full w-full"></div>
+              </div>
+            </Card>
+
+            <div className="flex items-center justify-center py-4">
+              <TrendingUp className="w-8 h-8 text-primary" />
+            </div>
+
+            <Card className="p-8 bg-gradient-to-br from-primary/10 to-orange-500/10">
+              <div className="space-y-6">
+                <div className="flex items-start justify-between">
+                  <div>
+                    <div className="text-sm font-medium text-muted-foreground mb-2">2025</div>
+                    <div className="text-3xl font-bold text-foreground">500+ Team</div>
+                    <div className="text-base text-muted-foreground mt-1">125+ Clients</div>
+                  </div>
+                  <div className="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center">
+                    <Building2 className="w-6 h-6 text-primary" />
+                  </div>
                 </div>
               </div>
-            </div>
+            </Card>
+
+            <Card className="p-6 border-primary/20">
+              <div className="flex items-center gap-4">
+                <Award className="w-8 h-8 text-primary" />
+                <div>
+                  <div className="text-sm font-semibold text-foreground">Inc. 5000</div>
+                  <div className="text-sm text-muted-foreground">5 Consecutive Years</div>
+                </div>
+              </div>
+            </Card>
           </motion.div>
         </div>
       </div>
