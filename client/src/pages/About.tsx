@@ -17,6 +17,7 @@ import {
   Award,
   Zap
 } from "lucide-react";
+import kenJisserPhoto from "@assets/67c9a3eae8d88f6dfb76d8d2_ken-jisser_1761568715977.webp";
 
 function AboutHero() {
   return (
@@ -294,9 +295,11 @@ function FounderSection() {
           className="space-y-12"
         >
           <div className="text-center space-y-6 pb-12 border-b">
-            <div className="w-24 h-24 rounded-full bg-primary/10 flex items-center justify-center mx-auto">
-              <span className="text-3xl font-bold text-primary">KJ</span>
-            </div>
+            <img 
+              src={kenJisserPhoto} 
+              alt="Ken Jisser, Founder & CEO of The Pipeline Group"
+              className="w-40 h-40 rounded-full mx-auto object-cover"
+            />
             <div>
               <h3 className="text-2xl font-semibold text-foreground mb-2">Ken Jisser</h3>
               <p className="text-base text-muted-foreground">Founder & CEO</p>
