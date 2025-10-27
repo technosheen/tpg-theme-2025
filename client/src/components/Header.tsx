@@ -24,7 +24,7 @@ export default function Header() {
                   </span>
                 </Link>
               )}
-              {isHomePage ? (
+              {isHomePage && (
                 <>
                   <a href="#solutions" className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="link-solutions">
                     Solutions
@@ -33,20 +33,17 @@ export default function Header() {
                     Results
                   </a>
                 </>
-              ) : (
-                <>
-                  <Link href="/process">
-                    <span className="text-sm text-muted-foreground hover:text-foreground transition-colors cursor-pointer" data-testid="link-process">
-                      Our Process
-                    </span>
-                  </Link>
-                  <Link href="/about">
-                    <span className="text-sm text-muted-foreground hover:text-foreground transition-colors cursor-pointer" data-testid="link-about">
-                      About
-                    </span>
-                  </Link>
-                </>
               )}
+              <Link href="/process">
+                <span className="text-sm text-muted-foreground hover:text-foreground transition-colors cursor-pointer" data-testid="link-process">
+                  Our Process
+                </span>
+              </Link>
+              <Link href="/about">
+                <span className="text-sm text-muted-foreground hover:text-foreground transition-colors cursor-pointer" data-testid="link-about">
+                  About
+                </span>
+              </Link>
             </nav>
           </div>
           <div className="flex items-center gap-4">
