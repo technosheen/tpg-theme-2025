@@ -36,10 +36,10 @@ export default function Header() {
               )}
               {isHomePage && (
                 <>
-                  <a href="#solutions" className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="link-solutions">
+                  <a href="/solutions" className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="link-solutions">
                     Solutions
                   </a>
-                  <a href="#results" className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="link-results">
+                  <a href="/results" className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="link-results">
                     Results
                   </a>
                 </>
@@ -85,10 +85,10 @@ export default function Header() {
                   )}
                   {isHomePage && (
                     <>
-                      <a href="#solutions" className="text-base text-foreground hover:text-primary transition-colors" onClick={() => setMobileMenuOpen(false)} data-testid="mobile-link-solutions">
+                      <a href="/solutions" className="text-base text-foreground hover:text-primary transition-colors" onClick={() => setMobileMenuOpen(false)} data-testid="mobile-link-solutions">
                         Solutions
                       </a>
-                      <a href="#results" className="text-base text-foreground hover:text-primary transition-colors" onClick={() => setMobileMenuOpen(false)} data-testid="mobile-link-results">
+                      <a href="/results" className="text-base text-foreground hover:text-primary transition-colors" onClick={() => setMobileMenuOpen(false)} data-testid="mobile-link-results">
                         Results
                       </a>
                     </>
