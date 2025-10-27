@@ -20,54 +20,78 @@ import {
 import kenJisserPhoto from "@assets/67c9a3eae8d88f6dfb76d8d2_ken-jisser_1761568715977.webp";
 
 function AboutHero() {
+  const sectionRef = useRef(null);
+  const isInView = useInView(sectionRef, { once: true, margin: "-100px" });
+
   return (
-    <section className="py-32 px-8 relative overflow-hidden">
+    <section ref={sectionRef} className="py-32 px-8 relative overflow-hidden">
       <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-background to-background pointer-events-none" />
       <div className="absolute top-20 right-0 w-96 h-96 bg-primary/10 rounded-full blur-3xl pointer-events-none" />
       
       <div className="max-w-6xl mx-auto relative">
-        <div className="text-center space-y-8 max-w-4xl mx-auto">
+        <div className="grid lg:grid-cols-2 gap-16 items-center">
           <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
+            initial={{ opacity: 0, x: -30 }}
+            animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -30 }}
             transition={{ duration: 0.8 }}
+            className="space-y-8"
           >
-            <div className="inline-flex items-center gap-2 mb-6 px-4 py-2 rounded-full bg-primary/10 border border-primary/20">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20">
               <Award className="w-4 h-4 text-primary" />
-              <span className="text-sm font-medium text-primary">Inc. 5000 Fastest-Growing • 5 Consecutive Years</span>
+              <span className="text-sm font-medium text-primary">Inc. 5000 • 5 Consecutive Years</span>
             </div>
-            <h1 className="text-6xl font-semibold text-foreground mb-6" data-testid="text-about-hero-headline">
+            <h1 className="text-5xl font-semibold text-foreground" data-testid="text-about-hero-headline">
               From 3 People in 2 Garages to 500-Person Revenue Engine in 8 Years
             </h1>
+            <p className="text-lg text-muted-foreground leading-relaxed" data-testid="text-about-hero-description">
+              The Pipeline Group is the premier SDR-as-a-Service partner for scaling B2B technology companies. We've built what others couldn't: an AI-augmented sales development operation that consistently delivers 3.5x ROI without the cost, complexity, or chaos of in-house SDR teams.
+            </p>
+            <div className="flex items-center gap-8 pt-4">
+              <div>
+                <div className="text-4xl font-bold text-primary" data-testid="metric-clients">125+</div>
+                <div className="text-sm text-muted-foreground">Clients</div>
+              </div>
+              <div className="w-px h-12 bg-border" />
+              <div>
+                <div className="text-4xl font-bold text-primary" data-testid="metric-team">500+</div>
+                <div className="text-sm text-muted-foreground">Team Members</div>
+              </div>
+              <div className="w-px h-12 bg-border" />
+              <div>
+                <div className="text-4xl font-bold text-primary" data-testid="metric-roi">3.5x</div>
+                <div className="text-sm text-muted-foreground">Average ROI</div>
+              </div>
+            </div>
           </motion.div>
-          <motion.p 
-            className="text-lg text-muted-foreground leading-relaxed max-w-3xl mx-auto"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            data-testid="text-about-hero-description"
-          >
-            The Pipeline Group is the premier SDR-as-a-Service partner for scaling B2B technology companies. We've built what others couldn't: an AI-augmented sales development operation that consistently delivers 3.5x ROI without the cost, complexity, or chaos of in-house SDR teams.
-          </motion.p>
+
           <motion.div
-            className="flex items-center justify-center gap-8 pt-4"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.4 }}
+            initial={{ opacity: 0, x: 30 }}
+            animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: 30 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+            className="relative"
           >
-            <div className="text-center">
-              <div className="text-4xl font-bold text-primary" data-testid="metric-clients">125+</div>
-              <div className="text-sm text-muted-foreground">Clients</div>
-            </div>
-            <div className="w-px h-12 bg-border" />
-            <div className="text-center">
-              <div className="text-4xl font-bold text-primary" data-testid="metric-team">500+</div>
-              <div className="text-sm text-muted-foreground">Team Members</div>
-            </div>
-            <div className="w-px h-12 bg-border" />
-            <div className="text-center">
-              <div className="text-4xl font-bold text-primary" data-testid="metric-roi">3.5x</div>
-              <div className="text-sm text-muted-foreground">Average ROI</div>
+            <div className="relative aspect-square">
+              <div className="absolute inset-0 bg-gradient-to-br from-primary/20 to-orange-500/20 rounded-2xl"></div>
+              <div className="absolute inset-8 bg-card rounded-xl p-8 flex flex-col justify-center gap-8">
+                <div className="space-y-2">
+                  <div className="text-sm font-medium text-muted-foreground">2017</div>
+                  <div className="text-2xl font-bold text-foreground">3 People, 2 Garages</div>
+                  <div className="h-2 bg-primary/20 rounded-full w-16"></div>
+                </div>
+                <div className="flex items-center gap-4">
+                  <TrendingUp className="w-12 h-12 text-primary" />
+                  <div className="flex-1 space-y-1">
+                    <div className="h-3 bg-primary/30 rounded-full w-full"></div>
+                    <div className="h-3 bg-primary/50 rounded-full w-3/4"></div>
+                    <div className="h-3 bg-primary rounded-full w-1/2"></div>
+                  </div>
+                </div>
+                <div className="space-y-2">
+                  <div className="text-sm font-medium text-muted-foreground">2025</div>
+                  <div className="text-2xl font-bold text-foreground">500+ Team Members</div>
+                  <div className="h-2 bg-primary rounded-full w-full"></div>
+                </div>
+              </div>
             </div>
           </motion.div>
         </div>
@@ -276,9 +300,9 @@ function FounderSection() {
 
   return (
     <section ref={sectionRef} className="py-32 px-8 bg-muted/30">
-      <div className="max-w-4xl mx-auto">
+      <div className="max-w-6xl mx-auto">
         <motion.div 
-          className="text-center space-y-4 mb-20"
+          className="mb-20"
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
           transition={{ duration: 0.6 }}
@@ -288,28 +312,13 @@ function FounderSection() {
           </h2>
         </motion.div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
-          transition={{ duration: 0.8 }}
-          className="space-y-12"
-        >
-          <div className="text-center space-y-6 pb-12 border-b">
-            <img 
-              src={kenJisserPhoto} 
-              alt="Ken Jisser, Founder & CEO of The Pipeline Group"
-              className="w-40 h-40 rounded-full mx-auto object-cover"
-            />
-            <div>
-              <h3 className="text-2xl font-semibold text-foreground mb-2">Ken Jisser</h3>
-              <p className="text-base text-muted-foreground">Founder & CEO</p>
-            </div>
-            <blockquote className="text-lg text-foreground italic max-w-2xl mx-auto">
-              "The future of sales development isn't choosing between human reps or AI—it's building AI that makes human reps superhuman."
-            </blockquote>
-          </div>
-
-          <div className="space-y-8 text-base text-muted-foreground leading-relaxed">
+        <div className="grid lg:grid-cols-2 gap-16 items-start">
+          <motion.div
+            initial={{ opacity: 0, x: -30 }}
+            animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -30 }}
+            transition={{ duration: 0.8 }}
+            className="space-y-8 text-base text-muted-foreground leading-relaxed"
+          >
             <p>
               Ken Jisser didn't set out to build just another outsourced sales company. He set out to solve the most expensive, frustrating problem in B2B sales: why outbound prospecting fails most companies, most of the time.
             </p>
@@ -349,8 +358,32 @@ function FounderSection() {
                 Today, that vision powers millions in pipeline for companies who bet on building revenue the right way: with precision, with people, and with technology that never stops learning.
               </p>
             </div>
-          </div>
-        </motion.div>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, x: 30 }}
+            animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: 30 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+            className="lg:sticky lg:top-24"
+          >
+            <Card className="p-8 space-y-6">
+              <img 
+                src={kenJisserPhoto} 
+                alt="Ken Jisser, Founder & CEO of The Pipeline Group"
+                className="w-full aspect-square object-cover rounded-lg"
+              />
+              <div className="space-y-2">
+                <h3 className="text-2xl font-semibold text-foreground">Ken Jisser</h3>
+                <p className="text-base text-muted-foreground">Founder & CEO</p>
+              </div>
+              <div className="pt-6 border-t">
+                <blockquote className="text-base text-foreground italic leading-relaxed">
+                  "The future of sales development isn't choosing between human reps or AI—it's building AI that makes human reps superhuman."
+                </blockquote>
+              </div>
+            </Card>
+          </motion.div>
+        </div>
       </div>
     </section>
   );
