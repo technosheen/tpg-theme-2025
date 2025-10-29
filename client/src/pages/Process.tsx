@@ -1,8 +1,24 @@
 import { useRef, useState } from "react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useMutation } from "@tanstack/react-query";
 import { motion, useInView } from "framer-motion";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "@/components/ui/form";
+import { useToast } from "@/hooks/use-toast";
+import { insertContactSchema, type InsertContact } from "@shared/schema";
+import { apiRequest } from "@/lib/queryClient";
 import Header from "@/components/Header";
 import { Link } from "wouter";
 import {
@@ -32,7 +48,8 @@ import {
   UserX,
   ThumbsDown,
   DollarSign,
-  AlertTriangle
+  AlertTriangle,
+  CheckCircle2
 } from "lucide-react";
 import {
   Accordion,
@@ -42,36 +59,230 @@ import {
 } from "@/components/ui/accordion";
 
 function ProcessHero() {
+  const { toast } = useToast();
+  const [isSubmitted, setIsSubmitted] = useState(false);
   const sectionRef = useRef(null);
   const isInView = useInView(sectionRef, { once: true, margin: "-100px" });
+
+  const form = useForm<InsertContact>({
+    resolver: zodResolver(insertContactSchema),
+    defaultValues: {
+      name: "",
+      email: "",
+      company: "",
+      phone: "",
+      message: "",
+    },
+  });
+
+  const mutation = useMutation({
+    mutationFn: async (data: InsertContact) => {
+      return await apiRequest("POST", "/api/contact", data);
+    },
+    onSuccess: () => {
+      setIsSubmitted(true);
+      toast({
+        title: "Request received!",
+        description: "We'll contact you within 24 hours.",
+      });
+      form.reset();
+    },
+    onError: () => {
+      toast({
+        title: "Something went wrong",
+        description: "Please try again.",
+        variant: "destructive",
+      });
+    },
+  });
+
+  const onSubmit = (data: InsertContact) => {
+    mutation.mutate(data);
+  };
 
   return (
     <section ref={sectionRef} className="pt-24 pb-20 px-8">
       <div className="max-w-6xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-          transition={{ duration: 0.8 }}
-          className="text-center max-w-4xl mx-auto space-y-6"
-        >
-          <h1 className="text-5xl font-bold text-foreground leading-tight">
-            Our Process
-          </h1>
-          <p className="text-2xl text-foreground font-medium">
-            Predictable pipeline is never an accident
-          </p>
-          <p className="text-lg text-muted-foreground leading-relaxed max-w-3xl mx-auto">
-            What you—even now—see: meetings booked, opportunities created, growth accelerating. What you don't see is the full engine beneath the surface: a deep, always-on system powered by AI, rich data, and disciplined execution.
-          </p>
-          <p className="text-lg text-muted-foreground">
-            At TPG we bring that engine to your go-to-market motion so your pipeline stops being guesswork and starts being predictable.
-          </p>
-          <div className="pt-4">
-            <Badge variant="secondary" className="text-sm">
-              Trusted by more than 125 growth-focused companies worldwide
-            </Badge>
-          </div>
-        </motion.div>
+        <div className="grid lg:grid-cols-2 gap-16 items-start">
+          {/* LEFT COLUMN */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+            transition={{ duration: 0.6 }}
+            className="space-y-6"
+          >
+            <h1 className="text-5xl font-bold text-foreground leading-tight" data-testid="text-process-headline">
+              Our Process
+            </h1>
+            <p className="text-2xl text-foreground font-medium">
+              Predictable pipeline is never an accident
+            </p>
+            <p className="text-lg text-muted-foreground leading-relaxed">
+              What you—even now—see: meetings booked, opportunities created, growth accelerating. What you don't see is the full engine beneath the surface: a deep, always-on system powered by AI, rich data, and disciplined execution.
+            </p>
+            <p className="text-lg text-muted-foreground">
+              At TPG we bring that engine to your go-to-market motion so your pipeline stops being guesswork and starts being predictable.
+            </p>
+            <div className="pt-4">
+              <Badge variant="secondary" className="text-sm">
+                Trusted by more than 125 growth-focused companies worldwide
+              </Badge>
+            </div>
+          </motion.div>
+
+          {/* RIGHT COLUMN - FORM */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="lg:sticky lg:top-24"
+          >
+            <div className="bg-card border border-card-border rounded-lg p-8 shadow-lg">
+              {isSubmitted ? (
+                <div className="text-center py-12 space-y-4" data-testid="success-message">
+                  <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mx-auto">
+                    <CheckCircle2 className="w-8 h-8 text-primary" />
+                  </div>
+                  <h3 className="text-xl font-semibold text-foreground">We'll Be In Touch!</h3>
+                  <p className="text-muted-foreground">
+                    Our team will contact you within 24 hours to schedule your call.
+                  </p>
+                  <Button
+                    onClick={() => setIsSubmitted(false)}
+                    variant="outline"
+                    className="mt-4"
+                    data-testid="button-send-another"
+                  >
+                    Submit Another Request
+                  </Button>
+                </div>
+              ) : (
+                <Form {...form}>
+                  <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+                    <div className="mb-6">
+                      <h3 className="text-xl font-semibold text-foreground mb-2">
+                        See How It Works
+                      </h3>
+                      <p className="text-sm text-muted-foreground">
+                        Schedule a call to see our full process in action
+                      </p>
+                    </div>
+
+                    <FormField
+                      control={form.control}
+                      name="name"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Full name *</FormLabel>
+                          <FormControl>
+                            <Input
+                              placeholder="John Smith"
+                              {...field}
+                              data-testid="input-name"
+                            />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+
+                    <FormField
+                      control={form.control}
+                      name="email"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Work email *</FormLabel>
+                          <FormControl>
+                            <Input
+                              type="email"
+                              placeholder="john@company.com"
+                              {...field}
+                              data-testid="input-email"
+                            />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+
+                    <FormField
+                      control={form.control}
+                      name="company"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Company name *</FormLabel>
+                          <FormControl>
+                            <Input
+                              placeholder="Acme Inc."
+                              {...field}
+                              data-testid="input-company"
+                            />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+
+                    <FormField
+                      control={form.control}
+                      name="phone"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Phone number</FormLabel>
+                          <FormControl>
+                            <Input
+                              type="tel"
+                              placeholder="+1 (555) 000-0000"
+                              {...field}
+                              data-testid="input-phone"
+                            />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+
+                    <FormField
+                      control={form.control}
+                      name="message"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Tell us about your pipeline challenges *</FormLabel>
+                          <FormControl>
+                            <Textarea
+                              placeholder="What are your biggest pipeline challenges?"
+                              className="resize-none min-h-24"
+                              {...field}
+                              data-testid="input-message"
+                            />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+
+                    <Button
+                      type="submit"
+                      className="w-full"
+                      size="lg"
+                      disabled={mutation.isPending}
+                      data-testid="button-submit-contact"
+                    >
+                      {mutation.isPending ? (
+                        "Sending..."
+                      ) : (
+                        <>
+                          Schedule Your Call
+                          <ArrowRight className="ml-2 w-4 h-4" />
+                        </>
+                      )}
+                    </Button>
+                  </form>
+                </Form>
+              )}
+            </div>
+          </motion.div>
+        </div>
       </div>
     </section>
   );
