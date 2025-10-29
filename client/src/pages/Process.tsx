@@ -139,7 +139,7 @@ function IcebergSection() {
                   <div className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center">
                     <Eye className="w-5 h-5 text-primary" />
                   </div>
-                  <h3 className="text-xl font-semibold text-foreground">Above the Surface</h3>
+                  <h3 className="text-xl font-semibold text-foreground">Surface Level</h3>
                   <Badge variant="secondary" className="ml-auto">Visible Wins</Badge>
                 </div>
               </Card>
@@ -157,8 +157,8 @@ function IcebergSection() {
                   <div className="w-10 h-10 rounded-full bg-muted/50 flex items-center justify-center">
                     <Lightbulb className="w-5 h-5 text-muted-foreground" />
                   </div>
-                  <h3 className="text-xl font-semibold text-foreground">Just Below the Surface</h3>
-                  <Badge variant="secondary" className="ml-auto">Enablement</Badge>
+                  <h3 className="text-xl font-semibold text-foreground">Enablement Layer</h3>
+                  <Badge variant="secondary" className="ml-auto">Training & Tools</Badge>
                 </div>
               </Card>
             </motion.div>
@@ -175,8 +175,8 @@ function IcebergSection() {
                   <div className="w-10 h-10 rounded-full bg-muted/70 flex items-center justify-center">
                     <Database className="w-5 h-5 text-foreground/70" />
                   </div>
-                  <h3 className="text-xl font-semibold text-foreground">Middle Depth</h3>
-                  <Badge variant="secondary" className="ml-auto">Intelligence & Execution</Badge>
+                  <h3 className="text-xl font-semibold text-foreground">Intelligence Engine</h3>
+                  <Badge variant="secondary" className="ml-auto">Data & Execution</Badge>
                 </div>
               </Card>
             </motion.div>
@@ -193,8 +193,8 @@ function IcebergSection() {
                   <div className="w-10 h-10 rounded-full bg-foreground/20 dark:bg-foreground/10 flex items-center justify-center">
                     <Shield className="w-5 h-5 text-foreground" />
                   </div>
-                  <h3 className="text-xl font-semibold text-foreground">Deep Core</h3>
-                  <Badge variant="secondary" className="ml-auto">Always-On Control</Badge>
+                  <h3 className="text-xl font-semibold text-foreground">Control Center</h3>
+                  <Badge variant="secondary" className="ml-auto">Always-On Monitoring</Badge>
                 </div>
               </Card>
             </motion.div>
@@ -248,7 +248,7 @@ function AboveSurfaceSection() {
           className="mb-12"
         >
           <h2 className="text-4xl font-bold text-foreground mb-4">
-            Above the Surface – Visible Wins
+            Surface Level – Visible Wins
           </h2>
         </motion.div>
 
@@ -294,7 +294,7 @@ function BelowSurfaceSection() {
           className="mb-12"
         >
           <h2 className="text-4xl font-bold text-foreground mb-4">
-            Just Below the Surface – Enablement
+            Enablement Layer
           </h2>
         </motion.div>
 
@@ -350,7 +350,7 @@ function MiddleDepthSection() {
           className="mb-12"
         >
           <h2 className="text-4xl font-bold text-foreground mb-4">
-            Middle Depth – Intelligence & Execution
+            Intelligence Engine
           </h2>
         </motion.div>
 
@@ -406,7 +406,7 @@ function DeepCoreSection() {
           className="mb-12"
         >
           <h2 className="text-4xl font-bold text-foreground mb-4">
-            Deep Core – Always-On Control
+            Control Center
           </h2>
         </motion.div>
 
