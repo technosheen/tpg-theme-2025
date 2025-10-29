@@ -955,11 +955,7 @@ export default function Process() {
     <div className="min-h-screen bg-background">
       <Header />
       <ProcessHero />
-      <IcebergSection />
       <CombinedBestVersion />
-      <Option3CleanerContent />
-      <Option5Minimalism />
-      <Option6Accordion />
       <AboveSurfaceSection />
       <BelowSurfaceSection />
       <MiddleDepthSection />
