@@ -54,6 +54,11 @@ export default function Header() {
                   About
                 </span>
               </Link>
+              <Link href="/careers">
+                <span className="text-sm text-muted-foreground hover:text-foreground transition-colors cursor-pointer" data-testid="link-careers">
+                  Careers
+                </span>
+              </Link>
             </nav>
           </div>
           <div className="flex items-center gap-4">
@@ -101,6 +106,11 @@ export default function Header() {
                   <Link href="/about" onClick={() => setMobileMenuOpen(false)}>
                     <span className="text-base text-foreground hover:text-primary transition-colors cursor-pointer" data-testid="mobile-link-about">
                       About
+                    </span>
+                  </Link>
+                  <Link href="/careers" onClick={() => setMobileMenuOpen(false)}>
+                    <span className="text-base text-foreground hover:text-primary transition-colors cursor-pointer" data-testid="mobile-link-careers">
+                      Careers
                     </span>
                   </Link>
                   <Link href="/contact" onClick={() => setMobileMenuOpen(false)}>
