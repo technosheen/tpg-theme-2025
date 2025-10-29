@@ -24,11 +24,6 @@ import {
   GraduationCap,
   ChevronDown
 } from "lucide-react";
-import {
-  Collapsible,
-  CollapsibleContent,
-  CollapsibleTrigger,
-} from "@/components/ui/collapsible";
 
 function ProcessHero() {
   const sectionRef = useRef(null);
@@ -69,7 +64,50 @@ function ProcessHero() {
 function IcebergSection() {
   const sectionRef = useRef(null);
   const isInView = useInView(sectionRef, { once: true, margin: "-100px" });
-  const [openLayer, setOpenLayer] = useState<string | null>(null);
+  const [selectedLayer, setSelectedLayer] = useState<string>('surface');
+
+  const layerContent = {
+    surface: {
+      title: 'Surface Level',
+      subtitle: 'The results you see every day',
+      description: 'These are the visible wins that demonstrate pipeline success—the outcomes that get reported in board meetings and celebrated across your team.',
+      items: [
+        { label: 'Dedicated SDR teams', detail: 'Fully immersed in your business, culture, and market. These reps don\'t "outsource" your message—they live it.' },
+        { label: 'All-bound pipeline model', detail: 'Processing inbound leads and executing outbound at scale, qualifying and routing every lead so no opportunity slips.' },
+        { label: 'Consistent qualified opportunities', detail: 'It\'s not about volume alone—it\'s about consistent, meaningful outcomes that fuel sustainable growth.' },
+        { label: 'Real-time dashboards', detail: 'Full visibility into daily activity, metrics, and pipeline health. No surprises.' }
+      ]
+    },
+    enablement: {
+      title: 'Enablement Layer',
+      subtitle: 'Tools and training that empower your team',
+      description: 'Just below what clients see lies the training and technology that keeps SDR performance sharp and improving.',
+      items: [
+        { label: 'Smart Conversation Guides', detail: 'AI-driven assistants that adapt in real time to buyer role, industry signals, and objection patterns—so every call advances the deal.' },
+        { label: 'TPG University', detail: 'Weekly coaching, role-plays, live reviews and continuous learning that keeps teams elite and messaging razor-sharp.' }
+      ]
+    },
+    intelligence: {
+      title: 'Intelligence Engine',
+      subtitle: 'Data and execution frameworks',
+      description: 'The middle layer powers decisions with data, ensuring every action is informed by intelligence and proven playbooks.',
+      items: [
+        { label: 'Persona Intelligence & Data Engine', detail: 'Integration of 28+ data sources, predictive modeling and live enrichment so SDRs know exactly who to engage and how.' },
+        { label: 'Proven Sales Execution Framework', detail: 'Playbooks, QA, and experienced leadership embedded in your GTM team to keep execution consistent and tightly aligned with your goals.' }
+      ]
+    },
+    control: {
+      title: 'Control Center',
+      subtitle: 'Always-on monitoring and optimization',
+      description: 'At the foundation is continuous oversight—monitoring every interaction, tracking every metric, and ensuring nothing falls through the cracks.',
+      items: [
+        { label: 'Network Operations Center (NOC)', detail: 'Every conversation, follow-up and disposition is monitored. No lead falls through the cracks, standards stay high.' },
+        { label: 'Bloomberg-style Pipeline Terminal', detail: 'Real-time funnel health, benchmark tracking and early-warning signals give you one source of truth for pipeline performance.' }
+      ]
+    }
+  };
+
+  const currentContent = layerContent[selectedLayer as keyof typeof layerContent];
 
   return (
     <section ref={sectionRef} className="py-20 px-8 bg-gradient-to-b from-primary/5 to-background">
@@ -83,114 +121,78 @@ function IcebergSection() {
           <h2 className="text-4xl font-bold text-foreground mb-4">
             The Pipeline Group Iceberg
           </h2>
+          <p className="text-lg text-muted-foreground max-w-3xl">
+            Like an iceberg, what you see is only the beginning. Click each layer to explore the system that powers predictable revenue growth.
+          </p>
         </motion.div>
 
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
-          {/* Left Column - Explanation */}
+        <div className="grid lg:grid-cols-2 gap-12 items-start">
+          {/* Left Column - Dynamic Content */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -30 }}
             transition={{ duration: 0.8 }}
             className="space-y-6"
           >
-            <p className="text-lg text-muted-foreground leading-relaxed">
-              Like an iceberg, what you see is only the beginning. Below the surface lies a sophisticated system that powers predictable revenue growth.
-            </p>
-            <p className="text-base text-muted-foreground leading-relaxed">
-              Most companies focus on the visible wins—meetings booked, opportunities created, deals closed. But sustainable pipeline generation requires a deep foundation of intelligence, enablement, and control.
-            </p>
-            <div className="space-y-3 pt-4">
-              <Collapsible open={openLayer === 'surface'} onOpenChange={(open) => setOpenLayer(open ? 'surface' : null)}>
-                <CollapsibleTrigger className="flex items-start gap-3 w-full text-left hover-elevate p-3 rounded-md">
-                  <div className="w-2 h-2 rounded-full bg-primary mt-2 flex-shrink-0" />
-                  <div className="flex-1">
-                    <div className="flex items-center justify-between">
-                      <h3 className="text-base font-semibold text-foreground">Surface Level</h3>
-                      <ChevronDown className={`w-4 h-4 text-muted-foreground transition-transform ${openLayer === 'surface' ? 'rotate-180' : ''}`} />
-                    </div>
-                    <p className="text-sm text-muted-foreground">The results you see every day</p>
-                  </div>
-                </CollapsibleTrigger>
-                <CollapsibleContent className="pl-8 pt-3 space-y-3">
-                  <div className="space-y-2 text-sm text-muted-foreground">
-                    <p><span className="font-medium text-foreground">Dedicated SDR teams</span> fully immersed in your business, culture, and market</p>
-                    <p><span className="font-medium text-foreground">All-bound pipeline model</span> processing inbound and executing outbound at scale</p>
-                    <p><span className="font-medium text-foreground">Consistent qualified opportunities</span> that fuel sustainable growth</p>
-                    <p><span className="font-medium text-foreground">Real-time dashboards</span> with full visibility into activity and pipeline health</p>
-                  </div>
-                </CollapsibleContent>
-              </Collapsible>
+            <motion.div
+              key={selectedLayer}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4 }}
+            >
+              <div className="flex items-center gap-3 mb-4">
+                <div className={`w-3 h-3 rounded-full ${
+                  selectedLayer === 'surface' ? 'bg-primary' :
+                  selectedLayer === 'enablement' ? 'bg-muted-foreground/60' :
+                  selectedLayer === 'intelligence' ? 'bg-muted-foreground/80' :
+                  'bg-foreground/80'
+                }`} />
+                <div>
+                  <h3 className="text-2xl font-bold text-foreground">{currentContent.title}</h3>
+                  <p className="text-sm text-muted-foreground">{currentContent.subtitle}</p>
+                </div>
+              </div>
+              
+              <p className="text-base text-muted-foreground leading-relaxed mb-6">
+                {currentContent.description}
+              </p>
 
-              <Collapsible open={openLayer === 'enablement'} onOpenChange={(open) => setOpenLayer(open ? 'enablement' : null)}>
-                <CollapsibleTrigger className="flex items-start gap-3 w-full text-left hover-elevate p-3 rounded-md">
-                  <div className="w-2 h-2 rounded-full bg-muted-foreground/60 mt-2 flex-shrink-0" />
-                  <div className="flex-1">
-                    <div className="flex items-center justify-between">
-                      <h3 className="text-base font-semibold text-foreground">Enablement Layer</h3>
-                      <ChevronDown className={`w-4 h-4 text-muted-foreground transition-transform ${openLayer === 'enablement' ? 'rotate-180' : ''}`} />
-                    </div>
-                    <p className="text-sm text-muted-foreground">Tools and training that empower your team</p>
-                  </div>
-                </CollapsibleTrigger>
-                <CollapsibleContent className="pl-8 pt-3 space-y-3">
-                  <div className="space-y-2 text-sm text-muted-foreground">
-                    <p><span className="font-medium text-foreground">Smart Conversation Guides:</span> AI-driven assistants that adapt in real time to buyer role, industry signals, and objection patterns</p>
-                    <p><span className="font-medium text-foreground">TPG University:</span> Weekly coaching, role-plays, live reviews and continuous learning that keeps teams elite and messaging razor-sharp</p>
-                  </div>
-                </CollapsibleContent>
-              </Collapsible>
-
-              <Collapsible open={openLayer === 'intelligence'} onOpenChange={(open) => setOpenLayer(open ? 'intelligence' : null)}>
-                <CollapsibleTrigger className="flex items-start gap-3 w-full text-left hover-elevate p-3 rounded-md">
-                  <div className="w-2 h-2 rounded-full bg-muted-foreground/80 mt-2 flex-shrink-0" />
-                  <div className="flex-1">
-                    <div className="flex items-center justify-between">
-                      <h3 className="text-base font-semibold text-foreground">Intelligence Engine</h3>
-                      <ChevronDown className={`w-4 h-4 text-muted-foreground transition-transform ${openLayer === 'intelligence' ? 'rotate-180' : ''}`} />
-                    </div>
-                    <p className="text-sm text-muted-foreground">Data and execution frameworks</p>
-                  </div>
-                </CollapsibleTrigger>
-                <CollapsibleContent className="pl-8 pt-3 space-y-3">
-                  <div className="space-y-2 text-sm text-muted-foreground">
-                    <p><span className="font-medium text-foreground">Persona Intelligence & Data Engine:</span> Integration of 28+ data sources, predictive modeling and live enrichment so SDRs know exactly who to engage and how</p>
-                    <p><span className="font-medium text-foreground">Proven Sales Execution Framework:</span> Playbooks, QA, and experienced leadership embedded in your GTM team for consistent execution</p>
-                  </div>
-                </CollapsibleContent>
-              </Collapsible>
-
-              <Collapsible open={openLayer === 'control'} onOpenChange={(open) => setOpenLayer(open ? 'control' : null)}>
-                <CollapsibleTrigger className="flex items-start gap-3 w-full text-left hover-elevate p-3 rounded-md">
-                  <div className="w-2 h-2 rounded-full bg-foreground/80 mt-2 flex-shrink-0" />
-                  <div className="flex-1">
-                    <div className="flex items-center justify-between">
-                      <h3 className="text-base font-semibold text-foreground">Control Center</h3>
-                      <ChevronDown className={`w-4 h-4 text-muted-foreground transition-transform ${openLayer === 'control' ? 'rotate-180' : ''}`} />
-                    </div>
-                    <p className="text-sm text-muted-foreground">Always-on monitoring and optimization</p>
-                  </div>
-                </CollapsibleTrigger>
-                <CollapsibleContent className="pl-8 pt-3 space-y-3">
-                  <div className="space-y-2 text-sm text-muted-foreground">
-                    <p><span className="font-medium text-foreground">Network Operations Center (NOC):</span> Monitoring every conversation, follow-up and disposition so no lead falls through the cracks</p>
-                    <p><span className="font-medium text-foreground">Bloomberg-style Pipeline Terminal:</span> Real-time funnel health, benchmark tracking and early-warning signals for complete pipeline visibility</p>
-                  </div>
-                </CollapsibleContent>
-              </Collapsible>
-            </div>
+              <div className="space-y-4">
+                {currentContent.items.map((item, index) => (
+                  <motion.div
+                    key={index}
+                    initial={{ opacity: 0, x: -20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.3, delay: index * 0.1 }}
+                    className="space-y-1"
+                  >
+                    <h4 className="text-base font-semibold text-foreground">{item.label}</h4>
+                    <p className="text-sm text-muted-foreground leading-relaxed">{item.detail}</p>
+                  </motion.div>
+                ))}
+              </div>
+            </motion.div>
           </motion.div>
 
-          {/* Right Column - Funnel Visual */}
+          {/* Right Column - Interactive Funnel */}
           <div className="relative">
             <div className="space-y-4 flex flex-col items-center">
-            {/* Above Surface - Orange */}
+            {/* Surface Level - Orange */}
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
               transition={{ duration: 0.6, delay: 0.1 }}
               className="w-full max-w-4xl"
             >
-              <Card className="p-6 bg-primary/10 border-l-4 border-l-primary">
+              <Card 
+                className={`p-6 cursor-pointer transition-all ${
+                  selectedLayer === 'surface' 
+                    ? 'bg-primary/20 border-l-4 border-l-primary ring-2 ring-primary/50' 
+                    : 'bg-primary/10 border-l-4 border-l-primary hover:bg-primary/15'
+                }`}
+                onClick={() => setSelectedLayer('surface')}
+                data-testid="layer-surface"
+              >
                 <div className="flex items-center gap-3 mb-2">
                   <div className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center">
                     <Eye className="w-5 h-5 text-primary" />
@@ -201,14 +203,22 @@ function IcebergSection() {
               </Card>
             </motion.div>
 
-            {/* Just Below - Light Grey */}
+            {/* Enablement Layer - Light Grey */}
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
               transition={{ duration: 0.6, delay: 0.2 }}
               className="w-full max-w-3xl"
             >
-              <Card className="p-6 bg-muted/30 border-l-4 border-l-muted-foreground/30">
+              <Card 
+                className={`p-6 cursor-pointer transition-all ${
+                  selectedLayer === 'enablement' 
+                    ? 'bg-muted/50 border-l-4 border-l-muted-foreground/50 ring-2 ring-muted-foreground/30' 
+                    : 'bg-muted/30 border-l-4 border-l-muted-foreground/30 hover:bg-muted/40'
+                }`}
+                onClick={() => setSelectedLayer('enablement')}
+                data-testid="layer-enablement"
+              >
                 <div className="flex items-center gap-3 mb-2">
                   <div className="w-10 h-10 rounded-full bg-muted/50 flex items-center justify-center">
                     <Lightbulb className="w-5 h-5 text-muted-foreground" />
@@ -219,14 +229,22 @@ function IcebergSection() {
               </Card>
             </motion.div>
 
-            {/* Middle Depth - Darker Grey */}
+            {/* Intelligence Engine - Darker Grey */}
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
               transition={{ duration: 0.6, delay: 0.3 }}
               className="w-full max-w-2xl"
             >
-              <Card className="p-6 bg-muted/50 border-l-4 border-l-muted-foreground/50">
+              <Card 
+                className={`p-6 cursor-pointer transition-all ${
+                  selectedLayer === 'intelligence' 
+                    ? 'bg-muted/70 border-l-4 border-l-muted-foreground/70 ring-2 ring-muted-foreground/50' 
+                    : 'bg-muted/50 border-l-4 border-l-muted-foreground/50 hover:bg-muted/60'
+                }`}
+                onClick={() => setSelectedLayer('intelligence')}
+                data-testid="layer-intelligence"
+              >
                 <div className="flex items-center gap-3 mb-2">
                   <div className="w-10 h-10 rounded-full bg-muted/70 flex items-center justify-center">
                     <Database className="w-5 h-5 text-foreground/70" />
@@ -237,14 +255,22 @@ function IcebergSection() {
               </Card>
             </motion.div>
 
-            {/* Deep Core - Almost Black */}
+            {/* Control Center - Almost Black */}
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
               transition={{ duration: 0.6, delay: 0.4 }}
               className="w-full max-w-xl"
             >
-              <Card className="p-6 bg-foreground/10 dark:bg-foreground/5 border-l-4 border-l-foreground/70">
+              <Card 
+                className={`p-6 cursor-pointer transition-all ${
+                  selectedLayer === 'control' 
+                    ? 'bg-foreground/20 dark:bg-foreground/10 border-l-4 border-l-foreground ring-2 ring-foreground/50' 
+                    : 'bg-foreground/10 dark:bg-foreground/5 border-l-4 border-l-foreground/70 hover:bg-foreground/15 dark:hover:bg-foreground/8'
+                }`}
+                onClick={() => setSelectedLayer('control')}
+                data-testid="layer-control"
+              >
                 <div className="flex items-center gap-3 mb-2">
                   <div className="w-10 h-10 rounded-full bg-foreground/20 dark:bg-foreground/10 flex items-center justify-center">
                     <Shield className="w-5 h-5 text-foreground" />
