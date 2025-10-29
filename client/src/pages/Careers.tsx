@@ -127,12 +127,12 @@ function WhyTPGSection() {
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
           transition={{ duration: 0.6 }}
-          className="mb-12"
+          className="mb-12 text-center"
         >
           <h2 className="text-4xl font-bold text-foreground mb-4">
             Why The Pipeline Group?
           </h2>
-          <p className="text-lg text-muted-foreground max-w-3xl">
+          <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
             We're not another sales outsourcing firm. With 10+ years of process enhancements, 25+ data partners, and 100+ active partnerships, we've built the proven system for predictable revenue growth.
           </p>
         </motion.div>
@@ -192,7 +192,7 @@ function CultureSection() {
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
           transition={{ duration: 0.6 }}
-          className="mb-12"
+          className="mb-12 text-center"
         >
           <h2 className="text-4xl font-bold text-foreground mb-4">Our Culture</h2>
         </motion.div>
