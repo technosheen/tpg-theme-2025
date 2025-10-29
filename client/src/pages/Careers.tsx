@@ -259,11 +259,11 @@ function BenefitsSection() {
   const isInView = useInView(sectionRef, { once: true, margin: "-100px" });
 
   const benefits = [
+    "Competitive compensation package with performance based incentives",
     "Comprehensive healthcare from day one",
     "Flexible time off to recharge and maintain peak performance",
     "Professional development support and continuous learning opportunities",
     "Remote-first culture with the tools and technology you need to succeed",
-    "Performance-based incentives that reward your impact",
     "Team connection through regular offsites and celebrations"
   ];
 
@@ -285,9 +285,6 @@ function BenefitsSection() {
             transition={{ duration: 0.8 }}
           >
             <h2 className="text-4xl font-bold text-foreground mb-8">Benefits</h2>
-            <p className="text-lg text-muted-foreground mb-8">
-              We offer competitive compensation and a comprehensive benefits package designed to support high performers:
-            </p>
             <div className="space-y-4">
               {benefits.map((benefit, index) => (
                 <div key={index} className="flex items-start gap-3" data-testid={`benefit-item-${index}`}>
