@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -21,8 +21,14 @@ import {
   Lightbulb,
   Database,
   MessageSquare,
-  GraduationCap
+  GraduationCap,
+  ChevronDown
 } from "lucide-react";
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "@/components/ui/collapsible";
 
 function ProcessHero() {
   const sectionRef = useRef(null);
@@ -63,6 +69,7 @@ function ProcessHero() {
 function IcebergSection() {
   const sectionRef = useRef(null);
   const isInView = useInView(sectionRef, { once: true, margin: "-100px" });
+  const [openLayer, setOpenLayer] = useState<string | null>(null);
 
   return (
     <section ref={sectionRef} className="py-20 px-8 bg-gradient-to-b from-primary/5 to-background">
@@ -92,35 +99,84 @@ function IcebergSection() {
             <p className="text-base text-muted-foreground leading-relaxed">
               Most companies focus on the visible wins—meetings booked, opportunities created, deals closed. But sustainable pipeline generation requires a deep foundation of intelligence, enablement, and control.
             </p>
-            <div className="space-y-4 pt-4">
-              <div className="flex items-start gap-3">
-                <div className="w-2 h-2 rounded-full bg-primary mt-2" />
-                <div>
-                  <h3 className="text-base font-semibold text-foreground mb-1">Surface Level</h3>
-                  <p className="text-sm text-muted-foreground">The results you see every day</p>
-                </div>
-              </div>
-              <div className="flex items-start gap-3">
-                <div className="w-2 h-2 rounded-full bg-muted-foreground/60 mt-2" />
-                <div>
-                  <h3 className="text-base font-semibold text-foreground mb-1">Enablement Layer</h3>
-                  <p className="text-sm text-muted-foreground">Tools and training that empower your team</p>
-                </div>
-              </div>
-              <div className="flex items-start gap-3">
-                <div className="w-2 h-2 rounded-full bg-muted-foreground/80 mt-2" />
-                <div>
-                  <h3 className="text-base font-semibold text-foreground mb-1">Intelligence Engine</h3>
-                  <p className="text-sm text-muted-foreground">Data and execution frameworks</p>
-                </div>
-              </div>
-              <div className="flex items-start gap-3">
-                <div className="w-2 h-2 rounded-full bg-foreground/80 mt-2" />
-                <div>
-                  <h3 className="text-base font-semibold text-foreground mb-1">Control Center</h3>
-                  <p className="text-sm text-muted-foreground">Always-on monitoring and optimization</p>
-                </div>
-              </div>
+            <div className="space-y-3 pt-4">
+              <Collapsible open={openLayer === 'surface'} onOpenChange={(open) => setOpenLayer(open ? 'surface' : null)}>
+                <CollapsibleTrigger className="flex items-start gap-3 w-full text-left hover-elevate p-3 rounded-md">
+                  <div className="w-2 h-2 rounded-full bg-primary mt-2 flex-shrink-0" />
+                  <div className="flex-1">
+                    <div className="flex items-center justify-between">
+                      <h3 className="text-base font-semibold text-foreground">Surface Level</h3>
+                      <ChevronDown className={`w-4 h-4 text-muted-foreground transition-transform ${openLayer === 'surface' ? 'rotate-180' : ''}`} />
+                    </div>
+                    <p className="text-sm text-muted-foreground">The results you see every day</p>
+                  </div>
+                </CollapsibleTrigger>
+                <CollapsibleContent className="pl-8 pt-3 space-y-3">
+                  <div className="space-y-2 text-sm text-muted-foreground">
+                    <p><span className="font-medium text-foreground">Dedicated SDR teams</span> fully immersed in your business, culture, and market</p>
+                    <p><span className="font-medium text-foreground">All-bound pipeline model</span> processing inbound and executing outbound at scale</p>
+                    <p><span className="font-medium text-foreground">Consistent qualified opportunities</span> that fuel sustainable growth</p>
+                    <p><span className="font-medium text-foreground">Real-time dashboards</span> with full visibility into activity and pipeline health</p>
+                  </div>
+                </CollapsibleContent>
+              </Collapsible>
+
+              <Collapsible open={openLayer === 'enablement'} onOpenChange={(open) => setOpenLayer(open ? 'enablement' : null)}>
+                <CollapsibleTrigger className="flex items-start gap-3 w-full text-left hover-elevate p-3 rounded-md">
+                  <div className="w-2 h-2 rounded-full bg-muted-foreground/60 mt-2 flex-shrink-0" />
+                  <div className="flex-1">
+                    <div className="flex items-center justify-between">
+                      <h3 className="text-base font-semibold text-foreground">Enablement Layer</h3>
+                      <ChevronDown className={`w-4 h-4 text-muted-foreground transition-transform ${openLayer === 'enablement' ? 'rotate-180' : ''}`} />
+                    </div>
+                    <p className="text-sm text-muted-foreground">Tools and training that empower your team</p>
+                  </div>
+                </CollapsibleTrigger>
+                <CollapsibleContent className="pl-8 pt-3 space-y-3">
+                  <div className="space-y-2 text-sm text-muted-foreground">
+                    <p><span className="font-medium text-foreground">Smart Conversation Guides:</span> AI-driven assistants that adapt in real time to buyer role, industry signals, and objection patterns</p>
+                    <p><span className="font-medium text-foreground">TPG University:</span> Weekly coaching, role-plays, live reviews and continuous learning that keeps teams elite and messaging razor-sharp</p>
+                  </div>
+                </CollapsibleContent>
+              </Collapsible>
+
+              <Collapsible open={openLayer === 'intelligence'} onOpenChange={(open) => setOpenLayer(open ? 'intelligence' : null)}>
+                <CollapsibleTrigger className="flex items-start gap-3 w-full text-left hover-elevate p-3 rounded-md">
+                  <div className="w-2 h-2 rounded-full bg-muted-foreground/80 mt-2 flex-shrink-0" />
+                  <div className="flex-1">
+                    <div className="flex items-center justify-between">
+                      <h3 className="text-base font-semibold text-foreground">Intelligence Engine</h3>
+                      <ChevronDown className={`w-4 h-4 text-muted-foreground transition-transform ${openLayer === 'intelligence' ? 'rotate-180' : ''}`} />
+                    </div>
+                    <p className="text-sm text-muted-foreground">Data and execution frameworks</p>
+                  </div>
+                </CollapsibleTrigger>
+                <CollapsibleContent className="pl-8 pt-3 space-y-3">
+                  <div className="space-y-2 text-sm text-muted-foreground">
+                    <p><span className="font-medium text-foreground">Persona Intelligence & Data Engine:</span> Integration of 28+ data sources, predictive modeling and live enrichment so SDRs know exactly who to engage and how</p>
+                    <p><span className="font-medium text-foreground">Proven Sales Execution Framework:</span> Playbooks, QA, and experienced leadership embedded in your GTM team for consistent execution</p>
+                  </div>
+                </CollapsibleContent>
+              </Collapsible>
+
+              <Collapsible open={openLayer === 'control'} onOpenChange={(open) => setOpenLayer(open ? 'control' : null)}>
+                <CollapsibleTrigger className="flex items-start gap-3 w-full text-left hover-elevate p-3 rounded-md">
+                  <div className="w-2 h-2 rounded-full bg-foreground/80 mt-2 flex-shrink-0" />
+                  <div className="flex-1">
+                    <div className="flex items-center justify-between">
+                      <h3 className="text-base font-semibold text-foreground">Control Center</h3>
+                      <ChevronDown className={`w-4 h-4 text-muted-foreground transition-transform ${openLayer === 'control' ? 'rotate-180' : ''}`} />
+                    </div>
+                    <p className="text-sm text-muted-foreground">Always-on monitoring and optimization</p>
+                  </div>
+                </CollapsibleTrigger>
+                <CollapsibleContent className="pl-8 pt-3 space-y-3">
+                  <div className="space-y-2 text-sm text-muted-foreground">
+                    <p><span className="font-medium text-foreground">Network Operations Center (NOC):</span> Monitoring every conversation, follow-up and disposition so no lead falls through the cracks</p>
+                    <p><span className="font-medium text-foreground">Bloomberg-style Pipeline Terminal:</span> Real-time funnel health, benchmark tracking and early-warning signals for complete pipeline visibility</p>
+                  </div>
+                </CollapsibleContent>
+              </Collapsible>
             </div>
           </motion.div>
 
