@@ -1062,8 +1062,8 @@ export default function Process() {
       <Header />
       <ProcessHero />
       <CombinedBestVersion />
-      <PerilsOfOutsourcingSection />
       <HowItWorksSection />
+      <PerilsOfOutsourcingSection />
       <ProcessCTA />
     </div>
   );
