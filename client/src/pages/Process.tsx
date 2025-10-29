@@ -411,9 +411,9 @@ function CombinedBestVersion() {
     <section ref={sectionRef} className="py-20 px-8 border-t-4 border-primary bg-gradient-to-b from-primary/5 to-background">
       <div className="max-w-6xl mx-auto">
         <h2 className="text-4xl font-bold mb-2">COMBINED: Best of All</h2>
-        <p className="text-lg text-muted-foreground mb-12">Clean sidebar navigation + Grid icon cards + Synchronized visual</p>
+        <p className="text-lg text-muted-foreground mb-12">Clean sidebar navigation + Grid icon cards</p>
         
-        <div className="grid lg:grid-cols-[280px_1fr_200px] gap-8">
+        <div className="grid lg:grid-cols-[280px_1fr] gap-8">
           {/* Left Sidebar - Clean Navigation (from Option 5) */}
           <div className="space-y-2">
             {layers.map((layer) => {
@@ -444,14 +444,6 @@ function CombinedBestVersion() {
                 <p className="text-xs text-muted-foreground leading-relaxed">{item.detail}</p>
               </Card>
             ))}
-          </div>
-          
-          {/* Right - Synchronized Funnel Visual (from Option 6) */}
-          <div className="space-y-2 hidden lg:block">
-            <div className={`h-16 bg-primary/20 border-l-4 border-l-primary rounded-sm transition-all ${selectedLayer === 'surface' ? 'ring-2 ring-primary/50' : 'opacity-40'}`} />
-            <div className={`h-16 bg-muted/40 border-l-4 border-l-muted-foreground/50 rounded-sm transition-all mx-2 ${selectedLayer === 'enablement' ? 'ring-2 ring-muted-foreground/30' : 'opacity-40'}`} />
-            <div className={`h-16 bg-muted/60 border-l-4 border-l-muted-foreground/70 rounded-sm transition-all mx-4 ${selectedLayer === 'intelligence' ? 'ring-2 ring-muted-foreground/50' : 'opacity-40'}`} />
-            <div className={`h-16 bg-foreground/20 border-l-4 border-l-foreground/70 rounded-sm transition-all mx-6 ${selectedLayer === 'control' ? 'ring-2 ring-foreground/50' : 'opacity-40'}`} />
           </div>
         </div>
       </div>
