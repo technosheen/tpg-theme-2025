@@ -388,30 +388,35 @@ function CombinedBestVersion() {
 
   const contentItems = {
     surface: [
-      { icon: Users, title: 'Dedicated SDR teams', detail: 'Fully immersed in your business, culture, and market' },
-      { icon: Target, title: 'All-bound pipeline model', detail: 'Processing inbound and executing outbound at scale' },
-      { icon: TrendingUp, title: 'Qualified opportunities', detail: 'Consistent, meaningful outcomes that fuel growth' },
-      { icon: BarChart3, title: 'Real-time dashboards', detail: 'Full visibility into activity and pipeline health' }
+      { icon: Users, title: 'Dedicated, in-market SDR teams', detail: 'Fully immersed in your business, your culture, your market. These reps don\'t "outsource" your message—they live it.' },
+      { icon: Target, title: 'All-bound pipeline model', detail: 'We process inbound leads and execute outbound at scale, qualifying and routing every lead so no opportunity slips.' },
+      { icon: Award, title: 'Consistent meetings & qualified opportunities', detail: 'It\'s not about volume alone—it\'s about consistent, meaningful outcomes that fuel growth.' },
+      { icon: BarChart3, title: 'Clear, real-time dashboards', detail: 'You get full visibility into daily activity, metrics, and pipeline health. No surprises.' },
+      { icon: Zap, title: 'Agile market responsiveness', detail: 'When markets shift—new territories, message changes, competitive moves—we adapt fast so momentum never stalls.' }
     ],
     enablement: [
-      { icon: MessageSquare, title: 'Smart Conversation Guides', detail: 'AI-driven assistants that adapt in real time to buyer signals' },
-      { icon: GraduationCap, title: 'TPG University', detail: 'Weekly coaching, role-plays and continuous learning' }
+      { icon: MessageSquare, title: 'Smart Conversation Guides', detail: 'AI-driven assistants adapt in real time to buyer role, industry signals, even objection patterns—so every call advances the deal.' },
+      { icon: GraduationCap, title: 'TPG University', detail: 'Weekly coaching, role-plays, live reviews and continuous learning keep our teams elite and your messaging razor-sharp.' }
     ],
     intelligence: [
-      { icon: Database, title: 'Persona Intelligence & Data Engine', detail: '28+ data sources with predictive modeling' },
-      { icon: Brain, title: 'Proven Sales Execution Framework', detail: 'Playbooks and experienced leadership embedded in your GTM' }
+      { icon: Brain, title: 'Persona Intelligence & Data Engine', detail: 'We integrate 28+ data sources, predictive modeling and live enrichment so your SDRs know exactly who to engage—and how.' },
+      { icon: Database, title: 'Proven Sales Execution Framework', detail: 'Playbooks, QA, and experienced leadership embedded in your GTM team keep execution consistent and tightly aligned with your goals.' }
     ],
     control: [
-      { icon: Radio, title: 'Network Operations Center', detail: 'Monitoring every conversation and follow-up' },
-      { icon: Gauge, title: 'Bloomberg-style Pipeline Terminal', detail: 'Real-time funnel health and benchmark tracking' }
+      { icon: Radio, title: 'Network Operations Center (NOC)', detail: 'Every conversation, follow-up and disposition is monitored. No lead falls through the cracks, standards stay high.' },
+      { icon: Gauge, title: 'Reporting & "Bloomberg-style" Pipeline Terminal', detail: 'Real-time funnel health, benchmark tracking and early-warning signals give you one source of truth for pipeline performance.' }
     ]
   };
 
   return (
-    <section ref={sectionRef} className="py-20 px-8 border-t-4 border-primary bg-gradient-to-b from-primary/5 to-background">
+    <section ref={sectionRef} className="py-20 px-8 bg-gradient-to-b from-primary/5 to-background">
       <div className="max-w-6xl mx-auto">
-        <h2 className="text-4xl font-bold mb-2">COMBINED: Best of All</h2>
-        <p className="text-lg text-muted-foreground mb-12">Clean sidebar navigation + Grid icon cards</p>
+        <h2 className="text-4xl font-bold text-foreground mb-4">
+          The Pipeline Group Iceberg
+        </h2>
+        <p className="text-lg text-muted-foreground mb-12 max-w-3xl">
+          Like an iceberg, what you see is only the beginning. Click each layer to explore the system that powers predictable revenue growth.
+        </p>
         
         <div className="grid lg:grid-cols-[280px_1fr] gap-8">
           {/* Left Sidebar - Clean Navigation (from Option 5) */}
@@ -956,10 +961,6 @@ export default function Process() {
       <Header />
       <ProcessHero />
       <CombinedBestVersion />
-      <AboveSurfaceSection />
-      <BelowSurfaceSection />
-      <MiddleDepthSection />
-      <DeepCoreSection />
       <HowItWorksSection />
       <ProcessCTA />
     </div>
