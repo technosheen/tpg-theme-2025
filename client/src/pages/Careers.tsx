@@ -229,60 +229,25 @@ function OpenPositionsSection() {
 
   return (
     <section ref={sectionRef} id="positions" className="py-20 px-8">
-      <div className="max-w-6xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-          transition={{ duration: 0.6 }}
-          className="mb-12"
-        >
-          <h2 className="text-4xl font-bold text-foreground mb-4">Open Positions</h2>
-          <p className="text-lg text-muted-foreground">
-            All roles are remote-first with competitive compensation, performance bonuses, and equity opportunities.
-          </p>
-        </motion.div>
-
+      <div className="max-w-4xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
+          transition={{ duration: 0.8 }}
         >
-          <Card className="p-8 hover-elevate">
-            <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
-              <div className="space-y-3 flex-1">
-                <div className="flex items-center gap-3">
-                  <h3 className="text-2xl font-semibold text-foreground">
-                    Sales Development Representative (SDR)
-                  </h3>
-                  <Badge variant="secondary">Remote</Badge>
-                </div>
-                <p className="text-base text-muted-foreground">
-                  Drive qualified pipeline using AI-powered targeting and proven methodologies. Perfect for launching or accelerating your sales career.
-                </p>
-              </div>
-              <Button size="lg" className="md:self-start" asChild data-testid="button-apply-sdr">
-                <a href="https://app.trinethire.com/companies/39658-the-pipeline-group-inc/jobs" target="_blank" rel="noopener noreferrer">
-                  Apply for SDR Role
-                </a>
-              </Button>
-            </div>
+          <Card className="p-12 text-center bg-gradient-to-br from-primary/5 to-background">
+            <h2 className="text-4xl font-bold text-foreground mb-6">
+              Explore Open Positions
+            </h2>
+            <p className="text-lg text-muted-foreground mb-8 max-w-2xl mx-auto">
+              All roles are remote-first with competitive compensation, performance bonuses, and equity opportunities. From SDRs to leadership positions, find your next career move with TPG.
+            </p>
+            <Button size="lg" asChild data-testid="button-view-positions">
+              <a href="https://app.trinethire.com/companies/39658-the-pipeline-group-inc/jobs" target="_blank" rel="noopener noreferrer">
+                View All Open Positions
+              </a>
+            </Button>
           </Card>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-          transition={{ duration: 0.6, delay: 0.4 }}
-          className="mt-8 text-center"
-        >
-          <p className="text-base text-muted-foreground mb-4">
-            Don't see your perfect fit? We're always looking for exceptional talent.
-          </p>
-          <Button variant="outline" size="lg" asChild data-testid="button-submit-resume">
-            <a href="https://app.trinethire.com/companies/39658-the-pipeline-group-inc/jobs" target="_blank" rel="noopener noreferrer">
-              View All Openings
-            </a>
-          </Button>
         </motion.div>
       </div>
     </section>
