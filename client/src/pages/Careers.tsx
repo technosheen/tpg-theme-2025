@@ -13,9 +13,7 @@ import {
   Target,
   Lightbulb,
   Handshake,
-  CheckCircle2,
-  MessageCircle,
-  Mail
+  CheckCircle2
 } from "lucide-react";
 
 function CareersHero() {
@@ -262,8 +260,10 @@ function OpenPositionsSection() {
                   Drive qualified pipeline using AI-powered targeting and proven methodologies. Perfect for launching or accelerating your sales career.
                 </p>
               </div>
-              <Button size="lg" className="md:self-start" data-testid="button-apply-sdr">
-                Apply for SDR Role
+              <Button size="lg" className="md:self-start" asChild data-testid="button-apply-sdr">
+                <a href="https://app.trinethire.com/companies/39658-the-pipeline-group-inc/jobs" target="_blank" rel="noopener noreferrer">
+                  Apply for SDR Role
+                </a>
               </Button>
             </div>
           </Card>
@@ -278,8 +278,10 @@ function OpenPositionsSection() {
           <p className="text-base text-muted-foreground mb-4">
             Don't see your perfect fit? We're always looking for exceptional talent.
           </p>
-          <Button variant="outline" size="lg" data-testid="button-submit-resume">
-            Submit Your Resume
+          <Button variant="outline" size="lg" asChild data-testid="button-submit-resume">
+            <a href="https://app.trinethire.com/companies/39658-the-pipeline-group-inc/jobs" target="_blank" rel="noopener noreferrer">
+              View All Openings
+            </a>
           </Button>
         </motion.div>
       </div>
@@ -371,14 +373,10 @@ function CTASection() {
             <p className="text-lg text-muted-foreground mb-8 max-w-2xl mx-auto">
               We make decisions fast. Submit your application and our team will review it within 48 hours. For the right candidates, you could be in conversations with our leadership team within days.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button size="lg" data-testid="button-apply-now">
-                Apply Now
-              </Button>
-              <Button size="lg" variant="outline" asChild data-testid="button-contact-careers">
-                <a href="mailto:careers@thepipelinegroup.io">
-                  <Mail className="w-4 h-4 mr-2" />
-                  careers@thepipelinegroup.io
+            <div className="flex justify-center">
+              <Button size="lg" asChild data-testid="button-apply-now">
+                <a href="https://app.trinethire.com/companies/39658-the-pipeline-group-inc/jobs" target="_blank" rel="noopener noreferrer">
+                  View Open Positions
                 </a>
               </Button>
             </div>
