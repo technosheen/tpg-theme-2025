@@ -906,11 +906,8 @@ function PerilsOfOutsourcingSection() {
               <h2 className="text-4xl font-bold text-foreground mb-4">
                 The Perils of Outsourcing
               </h2>
-              <p className="text-xl text-foreground font-medium mb-2">
-                TPG was founded to solve a flawed model
-              </p>
               <p className="text-base text-muted-foreground max-w-3xl">
-                Our Founder, Ken Jisser, built our SDR-as-a-Service model to fix everything wrong with the classic SDR outsourced agency. He set out to fix the issues that were all too common for companies getting burned:
+                <span className="font-semibold text-foreground">TPG was founded to solve a flawed model.</span> Our Founder, Ken Jisser, built our SDR-as-a-Service model to fix everything wrong with the classic SDR outsourced agency. He set out to fix the issues that were all too common for companies getting burned:
               </p>
             </div>
           </div>
