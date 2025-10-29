@@ -135,151 +135,60 @@ function ProcessHero() {
             initial={{ opacity: 0, y: 20 }}
             animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="lg:sticky lg:top-24"
           >
-            <div className="bg-card border border-card-border rounded-lg p-8 shadow-lg">
-              {isSubmitted ? (
-                <div className="text-center py-12 space-y-4" data-testid="success-message">
-                  <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mx-auto">
-                    <CheckCircle2 className="w-8 h-8 text-primary" />
-                  </div>
-                  <h3 className="text-xl font-semibold text-foreground">We'll Be In Touch!</h3>
-                  <p className="text-muted-foreground">
-                    Our team will contact you within 24 hours to schedule your call.
+            <div className="bg-card border border-card-border rounded-lg p-6 shadow-lg">
+              <div className="space-y-4">
+                <div>
+                  <h3 className="text-xl font-semibold text-foreground mb-2">
+                    See How It Works
+                  </h3>
+                  <p className="text-sm text-muted-foreground">
+                    Schedule a call to see our process in action
                   </p>
+                </div>
+
+                <div className="space-y-3">
+                  <div>
+                    <label className="text-sm font-medium text-foreground mb-1.5 block">
+                      Full name *
+                    </label>
+                    <Input
+                      placeholder="John Smith"
+                      data-testid="input-name"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="text-sm font-medium text-foreground mb-1.5 block">
+                      Work email *
+                    </label>
+                    <Input
+                      type="email"
+                      placeholder="john@company.com"
+                      data-testid="input-email"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="text-sm font-medium text-foreground mb-1.5 block">
+                      Company name *
+                    </label>
+                    <Input
+                      placeholder="Acme Inc."
+                      data-testid="input-company"
+                    />
+                  </div>
+
                   <Button
-                    onClick={() => setIsSubmitted(false)}
-                    variant="outline"
-                    className="mt-4"
-                    data-testid="button-send-another"
+                    className="w-full mt-2"
+                    size="lg"
+                    data-testid="button-submit-contact"
                   >
-                    Submit Another Request
+                    Schedule Your Call
+                    <ArrowRight className="ml-2 w-4 h-4" />
                   </Button>
                 </div>
-              ) : (
-                <Form {...form}>
-                  <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-                    <div className="mb-6">
-                      <h3 className="text-xl font-semibold text-foreground mb-2">
-                        See How It Works
-                      </h3>
-                      <p className="text-sm text-muted-foreground">
-                        Schedule a call to see our full process in action
-                      </p>
-                    </div>
-
-                    <FormField
-                      control={form.control}
-                      name="name"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel>Full name *</FormLabel>
-                          <FormControl>
-                            <Input
-                              placeholder="John Smith"
-                              {...field}
-                              data-testid="input-name"
-                            />
-                          </FormControl>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-
-                    <FormField
-                      control={form.control}
-                      name="email"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel>Work email *</FormLabel>
-                          <FormControl>
-                            <Input
-                              type="email"
-                              placeholder="john@company.com"
-                              {...field}
-                              data-testid="input-email"
-                            />
-                          </FormControl>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-
-                    <FormField
-                      control={form.control}
-                      name="company"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel>Company name *</FormLabel>
-                          <FormControl>
-                            <Input
-                              placeholder="Acme Inc."
-                              {...field}
-                              data-testid="input-company"
-                            />
-                          </FormControl>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-
-                    <FormField
-                      control={form.control}
-                      name="phone"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel>Phone number</FormLabel>
-                          <FormControl>
-                            <Input
-                              type="tel"
-                              placeholder="+1 (555) 000-0000"
-                              {...field}
-                              data-testid="input-phone"
-                            />
-                          </FormControl>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-
-                    <FormField
-                      control={form.control}
-                      name="message"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel>Tell us about your pipeline challenges *</FormLabel>
-                          <FormControl>
-                            <Textarea
-                              placeholder="What are your biggest pipeline challenges?"
-                              className="resize-none min-h-24"
-                              {...field}
-                              data-testid="input-message"
-                            />
-                          </FormControl>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-
-                    <Button
-                      type="submit"
-                      className="w-full"
-                      size="lg"
-                      disabled={mutation.isPending}
-                      data-testid="button-submit-contact"
-                    >
-                      {mutation.isPending ? (
-                        "Sending..."
-                      ) : (
-                        <>
-                          Schedule Your Call
-                          <ArrowRight className="ml-2 w-4 h-4" />
-                        </>
-                      )}
-                    </Button>
-                  </form>
-                </Form>
-              )}
+              </div>
             </div>
           </motion.div>
         </div>
