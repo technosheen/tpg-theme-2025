@@ -342,9 +342,6 @@ function CTASection() {
                 </a>
               </Button>
             </div>
-            <p className="text-sm text-muted-foreground mt-8">
-              The Pipeline Group | Building Predictable Revenue | Equal Opportunity Employer
-            </p>
           </Card>
         </motion.div>
       </div>
