@@ -589,9 +589,9 @@ function CombinedBestVersion() {
           </div>
           
           {/* Center - Grid Icon Cards (from Option 3) */}
-          <div className="grid grid-cols-2 gap-4 auto-rows-fr">
+          <div className="flex flex-wrap gap-4">
             {contentItems[selectedLayer as keyof typeof contentItems].map((item, idx) => (
-              <Card key={idx} className="p-5 hover-elevate flex flex-col">
+              <Card key={idx} className="p-5 hover-elevate flex flex-col w-[calc(50%-0.5rem)]">
                 <item.icon className="w-8 h-8 text-primary mb-3 flex-shrink-0" />
                 <h4 className="font-semibold mb-2 text-sm leading-tight">{item.title}</h4>
                 <p className="text-xs text-muted-foreground leading-relaxed">{item.detail}</p>
