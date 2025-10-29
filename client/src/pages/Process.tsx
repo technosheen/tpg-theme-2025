@@ -82,18 +82,19 @@ function IcebergSection() {
         </motion.div>
 
         <div className="relative max-w-5xl mx-auto">
-          {/* Iceberg Layers */}
-          <div className="space-y-4">
-            {/* Above Surface */}
+          {/* Iceberg Layers - Centered Funnel */}
+          <div className="space-y-4 flex flex-col items-center">
+            {/* Above Surface - Orange */}
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
               transition={{ duration: 0.6, delay: 0.1 }}
+              className="w-full max-w-4xl"
             >
-              <Card className="p-6 bg-gradient-to-r from-blue-50/50 to-background dark:from-blue-950/20 dark:to-background border-l-4 border-l-blue-500">
+              <Card className="p-6 bg-primary/10 border-l-4 border-l-primary">
                 <div className="flex items-center gap-3 mb-2">
-                  <div className="w-10 h-10 rounded-full bg-blue-500/10 flex items-center justify-center">
-                    <Eye className="w-5 h-5 text-blue-600 dark:text-blue-400" />
+                  <div className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center">
+                    <Eye className="w-5 h-5 text-primary" />
                   </div>
                   <h3 className="text-xl font-semibold text-foreground">Above the Surface</h3>
                   <Badge variant="secondary" className="ml-auto">Visible Wins</Badge>
@@ -101,17 +102,17 @@ function IcebergSection() {
               </Card>
             </motion.div>
 
-            {/* Just Below */}
+            {/* Just Below - Light Grey */}
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
               transition={{ duration: 0.6, delay: 0.2 }}
-              className="ml-8"
+              className="w-full max-w-3xl"
             >
-              <Card className="p-6 bg-gradient-to-r from-cyan-50/50 to-background dark:from-cyan-950/20 dark:to-background border-l-4 border-l-cyan-500">
+              <Card className="p-6 bg-muted/30 border-l-4 border-l-muted-foreground/30">
                 <div className="flex items-center gap-3 mb-2">
-                  <div className="w-10 h-10 rounded-full bg-cyan-500/10 flex items-center justify-center">
-                    <Lightbulb className="w-5 h-5 text-cyan-600 dark:text-cyan-400" />
+                  <div className="w-10 h-10 rounded-full bg-muted/50 flex items-center justify-center">
+                    <Lightbulb className="w-5 h-5 text-muted-foreground" />
                   </div>
                   <h3 className="text-xl font-semibold text-foreground">Just Below the Surface</h3>
                   <Badge variant="secondary" className="ml-auto">Enablement</Badge>
@@ -119,17 +120,17 @@ function IcebergSection() {
               </Card>
             </motion.div>
 
-            {/* Middle Depth */}
+            {/* Middle Depth - Darker Grey */}
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
               transition={{ duration: 0.6, delay: 0.3 }}
-              className="ml-16"
+              className="w-full max-w-2xl"
             >
-              <Card className="p-6 bg-gradient-to-r from-indigo-50/50 to-background dark:from-indigo-950/20 dark:to-background border-l-4 border-l-indigo-500">
+              <Card className="p-6 bg-muted/50 border-l-4 border-l-muted-foreground/50">
                 <div className="flex items-center gap-3 mb-2">
-                  <div className="w-10 h-10 rounded-full bg-indigo-500/10 flex items-center justify-center">
-                    <Database className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
+                  <div className="w-10 h-10 rounded-full bg-muted/70 flex items-center justify-center">
+                    <Database className="w-5 h-5 text-foreground/70" />
                   </div>
                   <h3 className="text-xl font-semibold text-foreground">Middle Depth</h3>
                   <Badge variant="secondary" className="ml-auto">Intelligence & Execution</Badge>
@@ -137,17 +138,17 @@ function IcebergSection() {
               </Card>
             </motion.div>
 
-            {/* Deep Core */}
+            {/* Deep Core - Almost Black */}
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
               transition={{ duration: 0.6, delay: 0.4 }}
-              className="ml-24"
+              className="w-full max-w-xl"
             >
-              <Card className="p-6 bg-gradient-to-r from-violet-50/50 to-background dark:from-violet-950/20 dark:to-background border-l-4 border-l-violet-500">
+              <Card className="p-6 bg-foreground/10 dark:bg-foreground/5 border-l-4 border-l-foreground/70">
                 <div className="flex items-center gap-3 mb-2">
-                  <div className="w-10 h-10 rounded-full bg-violet-500/10 flex items-center justify-center">
-                    <Shield className="w-5 h-5 text-violet-600 dark:text-violet-400" />
+                  <div className="w-10 h-10 rounded-full bg-foreground/20 dark:bg-foreground/10 flex items-center justify-center">
+                    <Shield className="w-5 h-5 text-foreground" />
                   </div>
                   <h3 className="text-xl font-semibold text-foreground">Deep Core</h3>
                   <Badge variant="secondary" className="ml-auto">Always-On Control</Badge>
