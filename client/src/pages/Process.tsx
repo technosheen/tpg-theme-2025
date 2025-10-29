@@ -71,19 +71,62 @@ function IcebergSection() {
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
           transition={{ duration: 0.6 }}
-          className="text-center mb-16"
+          className="mb-12"
         >
           <h2 className="text-4xl font-bold text-foreground mb-4">
             The Pipeline Group Iceberg
           </h2>
-          <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
-            Like an iceberg, what you see is only the beginning. Below the surface lies a sophisticated system that powers predictable revenue growth.
-          </p>
         </motion.div>
 
-        <div className="relative max-w-5xl mx-auto">
-          {/* Iceberg Layers - Centered Funnel */}
-          <div className="space-y-4 flex flex-col items-center">
+        <div className="grid lg:grid-cols-2 gap-12 items-center">
+          {/* Left Column - Explanation */}
+          <motion.div
+            initial={{ opacity: 0, x: -30 }}
+            animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -30 }}
+            transition={{ duration: 0.8 }}
+            className="space-y-6"
+          >
+            <p className="text-lg text-muted-foreground leading-relaxed">
+              Like an iceberg, what you see is only the beginning. Below the surface lies a sophisticated system that powers predictable revenue growth.
+            </p>
+            <p className="text-base text-muted-foreground leading-relaxed">
+              Most companies focus on the visible wins—meetings booked, opportunities created, deals closed. But sustainable pipeline generation requires a deep foundation of intelligence, enablement, and control.
+            </p>
+            <div className="space-y-4 pt-4">
+              <div className="flex items-start gap-3">
+                <div className="w-2 h-2 rounded-full bg-primary mt-2" />
+                <div>
+                  <h3 className="text-base font-semibold text-foreground mb-1">Surface Level</h3>
+                  <p className="text-sm text-muted-foreground">The results you see every day</p>
+                </div>
+              </div>
+              <div className="flex items-start gap-3">
+                <div className="w-2 h-2 rounded-full bg-muted-foreground/60 mt-2" />
+                <div>
+                  <h3 className="text-base font-semibold text-foreground mb-1">Enablement Layer</h3>
+                  <p className="text-sm text-muted-foreground">Tools and training that empower your team</p>
+                </div>
+              </div>
+              <div className="flex items-start gap-3">
+                <div className="w-2 h-2 rounded-full bg-muted-foreground/80 mt-2" />
+                <div>
+                  <h3 className="text-base font-semibold text-foreground mb-1">Intelligence Engine</h3>
+                  <p className="text-sm text-muted-foreground">Data and execution frameworks</p>
+                </div>
+              </div>
+              <div className="flex items-start gap-3">
+                <div className="w-2 h-2 rounded-full bg-foreground/80 mt-2" />
+                <div>
+                  <h3 className="text-base font-semibold text-foreground mb-1">Control Center</h3>
+                  <p className="text-sm text-muted-foreground">Always-on monitoring and optimization</p>
+                </div>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Right Column - Funnel Visual */}
+          <div className="relative">
+            <div className="space-y-4 flex flex-col items-center">
             {/* Above Surface - Orange */}
             <motion.div
               initial={{ opacity: 0, y: 30 }}
@@ -155,6 +198,7 @@ function IcebergSection() {
                 </div>
               </Card>
             </motion.div>
+            </div>
           </div>
         </div>
       </div>
