@@ -1,381 +1,288 @@
-import Header from "@/components/Header";
-import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
-import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
+import { motion, useInView } from "framer-motion";
+import { Card } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import Header from "@/components/Header";
 import { Link } from "wouter";
-import { 
-  Mail, 
-  Phone, 
-  Search, 
-  Network, 
-  UserCheck,
-  GraduationCap,
-  TrendingUp,
-  Shield,
+import {
   Users,
   Target,
-  Building2,
-  Globe,
-  DollarSign,
-  FastForward,
-  CheckCircle2,
-  ArrowRight
+  BarChart3,
+  Zap,
+  Eye,
+  TrendingUp,
+  Award,
+  Brain,
+  Shield,
+  Gauge,
+  Radio,
+  ArrowRight,
+  Lightbulb,
+  Database,
+  MessageSquare,
+  GraduationCap
 } from "lucide-react";
 
 function ProcessHero() {
+  const sectionRef = useRef(null);
+  const isInView = useInView(sectionRef, { once: true, margin: "-100px" });
+
   return (
-    <section className="py-32 px-8 relative overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-background to-primary/5 pointer-events-none" />
-      <div className="absolute top-20 right-0 w-96 h-96 bg-primary/10 rounded-full blur-3xl pointer-events-none" />
-      <div className="max-w-6xl mx-auto relative">
-        <div className="text-center space-y-8 max-w-4xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8 }}
-          >
-            <div className="inline-block mb-4">
-              <div className="bg-primary/10 text-primary px-4 py-2 rounded-full text-sm font-medium">
-                The TPG Difference
-              </div>
-            </div>
-            <h1 className="text-6xl font-semibold text-foreground" data-testid="text-process-hero-headline">
-              Our Process
-            </h1>
-          </motion.div>
-          <motion.p 
-            className="text-2xl text-muted-foreground leading-relaxed"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            data-testid="text-process-hero-description"
-          >
-            From recruitment to results, discover how we deliver consistent, 
-            measurable performance through our comprehensive approach.
-          </motion.p>
+    <section ref={sectionRef} className="pt-24 pb-20 px-8">
+      <div className="max-w-6xl mx-auto">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+          transition={{ duration: 0.8 }}
+          className="text-center max-w-4xl mx-auto space-y-6"
+        >
+          <h1 className="text-5xl font-bold text-foreground leading-tight">
+            Our Process
+          </h1>
+          <p className="text-2xl text-foreground font-medium">
+            Predictable pipeline is never an accident
+          </p>
+          <p className="text-lg text-muted-foreground leading-relaxed max-w-3xl mx-auto">
+            What you—even now—see: meetings booked, opportunities created, growth accelerating. What you don't see is the full engine beneath the surface: a deep, always-on system powered by AI, rich data, and disciplined execution.
+          </p>
+          <p className="text-lg text-muted-foreground">
+            At TPG we bring that engine to your go-to-market motion so your pipeline stops being guesswork and starts being predictable.
+          </p>
+          <div className="pt-4">
+            <Badge variant="secondary" className="text-sm">
+              Trusted by more than 125 growth-focused companies worldwide
+            </Badge>
+          </div>
+        </motion.div>
+      </div>
+    </section>
+  );
+}
+
+function IcebergSection() {
+  const sectionRef = useRef(null);
+  const isInView = useInView(sectionRef, { once: true, margin: "-100px" });
+
+  return (
+    <section ref={sectionRef} className="py-20 px-8 bg-gradient-to-b from-primary/5 to-background">
+      <div className="max-w-6xl mx-auto">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+          transition={{ duration: 0.6 }}
+          className="text-center mb-16"
+        >
+          <h2 className="text-4xl font-bold text-foreground mb-4">
+            The Pipeline Group Iceberg
+          </h2>
+          <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
+            Like an iceberg, what you see is only the beginning. Below the surface lies a sophisticated system that powers predictable revenue growth.
+          </p>
+        </motion.div>
+
+        <div className="relative max-w-5xl mx-auto">
+          {/* Iceberg Layers */}
+          <div className="space-y-4">
+            {/* Above Surface */}
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
+              transition={{ duration: 0.6, delay: 0.1 }}
+            >
+              <Card className="p-6 bg-gradient-to-r from-blue-50/50 to-background dark:from-blue-950/20 dark:to-background border-l-4 border-l-blue-500">
+                <div className="flex items-center gap-3 mb-2">
+                  <div className="w-10 h-10 rounded-full bg-blue-500/10 flex items-center justify-center">
+                    <Eye className="w-5 h-5 text-blue-600 dark:text-blue-400" />
+                  </div>
+                  <h3 className="text-xl font-semibold text-foreground">Above the Surface</h3>
+                  <Badge variant="secondary" className="ml-auto">Visible Wins</Badge>
+                </div>
+              </Card>
+            </motion.div>
+
+            {/* Just Below */}
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              className="ml-8"
+            >
+              <Card className="p-6 bg-gradient-to-r from-cyan-50/50 to-background dark:from-cyan-950/20 dark:to-background border-l-4 border-l-cyan-500">
+                <div className="flex items-center gap-3 mb-2">
+                  <div className="w-10 h-10 rounded-full bg-cyan-500/10 flex items-center justify-center">
+                    <Lightbulb className="w-5 h-5 text-cyan-600 dark:text-cyan-400" />
+                  </div>
+                  <h3 className="text-xl font-semibold text-foreground">Just Below the Surface</h3>
+                  <Badge variant="secondary" className="ml-auto">Enablement</Badge>
+                </div>
+              </Card>
+            </motion.div>
+
+            {/* Middle Depth */}
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
+              transition={{ duration: 0.6, delay: 0.3 }}
+              className="ml-16"
+            >
+              <Card className="p-6 bg-gradient-to-r from-indigo-50/50 to-background dark:from-indigo-950/20 dark:to-background border-l-4 border-l-indigo-500">
+                <div className="flex items-center gap-3 mb-2">
+                  <div className="w-10 h-10 rounded-full bg-indigo-500/10 flex items-center justify-center">
+                    <Database className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
+                  </div>
+                  <h3 className="text-xl font-semibold text-foreground">Middle Depth</h3>
+                  <Badge variant="secondary" className="ml-auto">Intelligence & Execution</Badge>
+                </div>
+              </Card>
+            </motion.div>
+
+            {/* Deep Core */}
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
+              transition={{ duration: 0.6, delay: 0.4 }}
+              className="ml-24"
+            >
+              <Card className="p-6 bg-gradient-to-r from-violet-50/50 to-background dark:from-violet-950/20 dark:to-background border-l-4 border-l-violet-500">
+                <div className="flex items-center gap-3 mb-2">
+                  <div className="w-10 h-10 rounded-full bg-violet-500/10 flex items-center justify-center">
+                    <Shield className="w-5 h-5 text-violet-600 dark:text-violet-400" />
+                  </div>
+                  <h3 className="text-xl font-semibold text-foreground">Deep Core</h3>
+                  <Badge variant="secondary" className="ml-auto">Always-On Control</Badge>
+                </div>
+              </Card>
+            </motion.div>
+          </div>
         </div>
       </div>
     </section>
   );
 }
 
-function CompletePackageSection() {
+function AboveSurfaceSection() {
   const sectionRef = useRef(null);
   const isInView = useInView(sectionRef, { once: true, margin: "-100px" });
 
-  const layers = [
-    { 
-      label: "MANAGEMENT", 
-      items: ["xDR Program Manager", "xDR Enablement Manager", "NOC | Hourly Monitoring & Automated KPI Alerting"],
-      color: "from-slate-600 to-slate-700"
+  const features = [
+    {
+      icon: Users,
+      title: "Dedicated, in-market SDR teams",
+      description: "Fully immersed in your business, your culture, your market. These reps don't 'outsource' your message—they live it."
     },
-    { 
-      label: "DATA", 
-      items: ["1000 Records/Month (per xDR)", "28+ Data Resources", "Enrich/Append/Verify + Custom List Builds"],
-      color: "from-slate-500 to-slate-600"
+    {
+      icon: Target,
+      title: "All-bound pipeline model",
+      description: "We process inbound leads and execute outbound at scale, qualifying and routing every lead so no opportunity slips."
     },
-    { 
-      label: "VOICE", 
-      items: ["TCPA Compliant Technology", "4 Agent Assisted & Auto-Pilot", "Built-in Data Cleansing"],
-      color: "from-orange-600 to-orange-700"
+    {
+      icon: Award,
+      title: "Consistent meetings & qualified opportunities",
+      description: "It's not about volume alone—it's about consistent, meaningful outcomes that fuel growth."
     },
-    { 
-      label: "SYSTEMS", 
-      items: ["Automated Executive Reporting", "4 Agent Assisted & Auto-Pilot", "Campaign Performance Reporting"],
-      color: "from-orange-500 to-orange-600"
+    {
+      icon: BarChart3,
+      title: "Clear, real-time dashboards",
+      description: "You get full visibility into daily activity, metrics, and pipeline health. No surprises."
     },
-    { 
-      label: "CONTENT", 
-      items: ["Conversation Guide", "Email & LinkedIn Templates", "45-Day Content Refresh & Review"],
-      color: "from-orange-400 to-orange-500"
-    },
-    { 
-      label: "DIGITAL", 
-      items: ["Authentic Email & LinkedIn", "Rifle Shot Executive Emails", "AI Content Co-Pilot"],
-      color: "from-orange-500 to-orange-600"
-    },
-    { 
-      label: "BACKUP", 
-      items: ["xDR backup & redundancy", "Vacations & sick leave", "Performance management"],
-      color: "from-orange-700 to-orange-800"
+    {
+      icon: Zap,
+      title: "Agile market responsiveness",
+      description: "When markets shift—new territories, message changes, competitive moves—we adapt fast so momentum never stalls."
     }
   ];
 
   return (
-    <section ref={sectionRef} className="py-32 px-8 bg-muted/30">
+    <section ref={sectionRef} className="py-20 px-8">
       <div className="max-w-6xl mx-auto">
-        <motion.div 
-          className="text-center space-y-6 mb-20"
+        <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
           transition={{ duration: 0.6 }}
+          className="mb-12"
         >
-          <h2 className="text-5xl font-medium text-foreground" data-testid="text-complete-package-headline">
-            With TPG you get the complete package
+          <h2 className="text-4xl font-bold text-foreground mb-4">
+            Above the Surface – Visible Wins
           </h2>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-            Most providers give you surface-level support. We deliver comprehensive infrastructure across every layer—this is what's beneath the surface.
-          </p>
         </motion.div>
 
-        <div className="max-w-5xl mx-auto">
-          <motion.div 
-            className="relative mb-12"
+        <div className="space-y-6">
+          {features.map((feature, index) => (
+            <motion.div
+              key={index}
+              initial={{ opacity: 0, x: -30 }}
+              animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -30 }}
+              transition={{ duration: 0.6, delay: index * 0.1 }}
+              data-testid={`surface-feature-${index}`}
+            >
+              <Card className="p-6 hover-elevate">
+                <div className="flex items-start gap-4">
+                  <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
+                    <feature.icon className="w-6 h-6 text-primary" />
+                  </div>
+                  <div>
+                    <h3 className="text-xl font-semibold text-foreground mb-2">{feature.title}</h3>
+                    <p className="text-base text-muted-foreground leading-relaxed">{feature.description}</p>
+                  </div>
+                </div>
+              </Card>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function BelowSurfaceSection() {
+  const sectionRef = useRef(null);
+  const isInView = useInView(sectionRef, { once: true, margin: "-100px" });
+
+  return (
+    <section ref={sectionRef} className="py-20 px-8 bg-muted/30">
+      <div className="max-w-6xl mx-auto">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+          transition={{ duration: 0.6 }}
+          className="mb-12"
+        >
+          <h2 className="text-4xl font-bold text-foreground mb-4">
+            Just Below the Surface – Enablement
+          </h2>
+        </motion.div>
+
+        <div className="grid md:grid-cols-2 gap-8">
+          <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
-            transition={{ duration: 0.8 }}
+            transition={{ duration: 0.6 }}
           >
-            <div className="text-center mb-8">
-              <div className="inline-flex items-center gap-3 bg-gradient-to-r from-blue-500/10 to-cyan-500/10 px-8 py-4 rounded-xl border border-blue-500/20">
-                <span className="text-5xl font-bold bg-gradient-to-r from-blue-600 to-cyan-600 bg-clip-text text-transparent">xDR</span>
-                <ArrowRight className="w-6 h-6 text-muted-foreground" />
-                <span className="text-lg text-muted-foreground">What clients see</span>
-              </div>
-            </div>
-            <div className="text-center text-sm text-muted-foreground mb-6">
-              Everything below powers your success
-            </div>
-          </motion.div>
-
-          <div className="space-y-3">
-            {layers.map((layer, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, x: -50 }}
-                animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -50 }}
-                transition={{ duration: 0.5, delay: 0.1 + index * 0.05 }}
-              >
-                <div 
-                  className={`bg-gradient-to-r ${layer.color} text-white rounded-xl p-6 hover-elevate`}
-                  data-testid={`package-layer-${layer.label.toLowerCase()}`}
-                >
-                  <div className="flex flex-col md:flex-row md:items-center gap-4">
-                    <div className="md:w-40 flex-shrink-0">
-                      <div className="text-sm font-bold tracking-wider">{layer.label}</div>
-                    </div>
-                    <div className="flex-1 grid md:grid-cols-3 gap-3 text-sm">
-                      {layer.items.map((item, itemIndex) => (
-                        <div key={itemIndex} className="flex items-start gap-2">
-                          <CheckCircle2 className="w-4 h-4 flex-shrink-0 mt-0.5 opacity-80" />
-                          <span className="opacity-95">{item}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-
-          <motion.div
-            className="mt-8 text-center"
-            initial={{ opacity: 0 }}
-            animate={isInView ? { opacity: 1 } : { opacity: 0 }}
-            transition={{ duration: 0.6, delay: 0.8 }}
-          >
-            <div className="inline-block bg-slate-900 text-white px-6 py-3 rounded-lg text-sm">
-              <span className="font-semibold">Plus:</span> Salary, Benefits, Taxes, Equipment & More
-            </div>
-          </motion.div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function ProblemStatisticsSection() {
-  const sectionRef = useRef(null);
-  const isInView = useInView(sectionRef, { once: true, margin: "-100px" });
-
-  const stats = [
-    {
-      percentage: ">70%",
-      icon: Mail,
-      color: "bg-slate-900",
-      title: "Email & Social Automation",
-      problem: "Of SDR activity is email & social automation which converts to meetings at .2%"
-    },
-    {
-      percentage: "<30%",
-      icon: Phone,
-      color: "bg-orange-500",
-      title: "Inbound Calling",
-      problem: "Calling inbound primarily and rarely focus on cold outbound prospecting. Live conversations convert to meetings at 2.7% on first time connections."
-    },
-    {
-      percentage: "0%",
-      icon: Search,
-      color: "bg-orange-400",
-      title: "Follow-Up Process",
-      problem: "Follow-up conversations convert at 7.68%, and companies with a consistent closed-loop process see better results."
-    },
-    {
-      percentage: "1.5%",
-      icon: Network,
-      color: "bg-slate-500",
-      title: "Connect Rates",
-      problem: "Conversation convert better, but the dials to connect rates are 1.5% on average."
-    },
-    {
-      percentage: "50%",
-      icon: UserCheck,
-      color: "bg-slate-400",
-      title: "Research Time",
-      problem: "Of an SDR's time is spent researching who to call & what to say."
-    }
-  ];
-
-  return (
-    <section ref={sectionRef} className="py-32 px-8">
-      <div className="max-w-6xl mx-auto">
-        <motion.div 
-          className="text-center space-y-6 mb-20"
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-          transition={{ duration: 0.6 }}
-        >
-          <h2 className="text-5xl font-medium text-foreground" data-testid="text-sdr-problem-headline">
-            SDRs: What we typically see
-          </h2>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-            The industry has a problem. Traditional SDR activities are inefficient and deliver poor results.
-          </p>
-        </motion.div>
-
-        <div className="grid md:grid-cols-2 lg:grid-cols-5 gap-4">
-          {stats.map((stat, index) => {
-            const Icon = stat.icon;
-            return (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 50 }}
-                animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-                data-testid={`stat-card-${index}`}
-              >
-                <Card className={`${stat.color} text-white p-6 h-full flex flex-col hover-elevate`}>
-                  <div className="text-4xl font-bold mb-4">{stat.percentage}</div>
-                  <div className="mb-6">
-                    <Icon className="w-12 h-12 opacity-90" />
-                  </div>
-                  <div className="flex-1">
-                    <h3 className="font-semibold mb-2 text-lg">{stat.title}</h3>
-                    <p className="text-sm opacity-90 leading-relaxed">{stat.problem}</p>
-                  </div>
-                </Card>
-              </motion.div>
-            );
-          })}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function ResultsWaterfallSection() {
-  const sectionRef = useRef(null);
-  const isInView = useInView(sectionRef, { once: true, margin: "-100px" });
-
-  return (
-    <section ref={sectionRef} className="py-32 px-8 bg-muted/30">
-      <div className="max-w-6xl mx-auto">
-        <motion.div 
-          className="text-center space-y-6 mb-20"
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-          transition={{ duration: 0.6 }}
-        >
-          <h2 className="text-5xl font-medium text-foreground" data-testid="text-results-headline">
-            Results we deliver to our clients
-          </h2>
-        </motion.div>
-
-        <div className="grid lg:grid-cols-2 gap-16 items-center">
-          <motion.div
-            className="space-y-8"
-            initial={{ opacity: 0, x: -50 }}
-            animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -50 }}
-            transition={{ duration: 0.8 }}
-          >
-            <div className="space-y-6">
-              <div className="bg-gradient-to-br from-primary to-primary/80 text-white p-8 rounded-2xl">
-                <div className="text-6xl font-bold mb-2" data-testid="metric-improvement">10.5x</div>
-                <div className="text-xl opacity-95">improvement in conversions to meetings</div>
-              </div>
-              
-              <div className="space-y-4 text-lg">
-                <div className="flex gap-4">
-                  <CheckCircle2 className="w-6 h-6 text-primary flex-shrink-0 mt-1" />
-                  <div className="text-muted-foreground">
-                    AI dialer combined with verified records and reachability analytics led to{' '}
-                    <span className="font-semibold text-foreground">10 to 20x+ improvement</span> in connection rates over cadence tools
-                  </div>
-                </div>
-                <div className="flex gap-4">
-                  <CheckCircle2 className="w-6 h-6 text-primary flex-shrink-0 mt-1" />
-                  <div className="text-muted-foreground">
-                    Meaningful insights at the sales manager level on bottlenecks in pipeline
-                  </div>
-                </div>
-                <div className="flex gap-4">
-                  <CheckCircle2 className="w-6 h-6 text-primary flex-shrink-0 mt-1" />
-                  <div className="text-muted-foreground">
-                    Providing coaching to maintain opportunity progression
-                  </div>
-                </div>
-              </div>
-            </div>
+            <Card className="p-8 h-full hover-elevate">
+              <MessageSquare className="w-10 h-10 text-primary mb-4" />
+              <h3 className="text-2xl font-semibold text-foreground mb-3">
+                Smart Conversation Guides
+              </h3>
+              <p className="text-base text-muted-foreground leading-relaxed">
+                AI-driven assistants adapt in real time to buyer role, industry signals, even objection patterns—so every call advances the deal.
+              </p>
+            </Card>
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: 50 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
+            initial={{ opacity: 0, y: 30 }}
+            animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
+            transition={{ duration: 0.6, delay: 0.1 }}
           >
-            <Card className="bg-slate-900 border-slate-700 p-8">
-              <div className="mb-8">
-                <div className="text-sm text-slate-400 mb-2">Case Study</div>
-                <h3 className="text-3xl font-bold text-white mb-1">Waterfall Analysis</h3>
-                <div className="text-slate-400">2021-2024 Performance</div>
-              </div>
-
-              <div className="space-y-3">
-                {[
-                  { label: "Dials", value: "35,021,947", conversion: "8.3%", width: 100 },
-                  { label: "Connection", value: "2,891,986", conversion: "43%", width: 85 },
-                  { label: "Live Conversations", value: "1,245,249", conversion: "17%", width: 70 },
-                  { label: "Follow-Up", value: "212,390", conversion: "17%", width: 55 },
-                  { label: "Scheduled Meetings", value: "35,675", conversion: "", width: 40 }
-                ].map((item, index) => (
-                  <motion.div
-                    key={index}
-                    initial={{ opacity: 0, x: 20 }}
-                    animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: 20 }}
-                    transition={{ duration: 0.5, delay: 0.4 + index * 0.1 }}
-                    className="space-y-2"
-                  >
-                    <div className="flex items-center justify-between text-sm">
-                      <span className="text-white font-medium">{item.label}</span>
-                      {item.conversion && (
-                        <span className="text-primary font-bold bg-primary/10 px-3 py-1 rounded">
-                          {item.conversion}
-                        </span>
-                      )}
-                    </div>
-                    <div className="bg-slate-800 rounded-lg overflow-hidden">
-                      <motion.div
-                        className="bg-gradient-to-r from-cyan-600 to-blue-600 px-4 py-3 flex justify-between items-center"
-                        initial={{ width: 0 }}
-                        animate={isInView ? { width: `${item.width}%` } : { width: 0 }}
-                        transition={{ duration: 0.8, delay: 0.6 + index * 0.1 }}
-                      >
-                        <span className="text-white text-sm font-medium">{item.value}</span>
-                      </motion.div>
-                    </div>
-                  </motion.div>
-                ))}
-              </div>
+            <Card className="p-8 h-full hover-elevate">
+              <GraduationCap className="w-10 h-10 text-primary mb-4" />
+              <h3 className="text-2xl font-semibold text-foreground mb-3">
+                TPG University
+              </h3>
+              <p className="text-base text-muted-foreground leading-relaxed">
+                Weekly coaching, role-plays, live reviews and continuous learning keep our teams elite and your messaging razor-sharp.
+              </p>
             </Card>
           </motion.div>
         </div>
@@ -384,203 +291,224 @@ function ResultsWaterfallSection() {
   );
 }
 
-function TalentRetentionSection() {
+function MiddleDepthSection() {
   const sectionRef = useRef(null);
   const isInView = useInView(sectionRef, { once: true, margin: "-100px" });
 
-  const stages = [
-    {
-      number: "01",
-      icon: Target,
-      title: "RECRUITING",
-      color: "from-slate-900 to-slate-800",
-      description: "We have established a specific profile of a person and are always-on recruiting globally",
-      label: "Best Practices"
-    },
-    {
-      number: "02", 
-      icon: Building2,
-      title: "ONBOARDING",
-      color: "from-orange-600 to-orange-700",
-      description: "Intensive multistage process to teach and test for skills, attitude, execution and prospecting techniques",
-      label: "Enablement"
-    },
-    {
-      number: "03",
-      icon: GraduationCap,
-      title: "TPG UNIVERSITY",
-      color: "from-orange-500 to-orange-600",
-      description: "Intense / ongoing training on tech markets, customer payload, messaging and advanced prospecting",
-      label: "Insights"
-    },
-    {
-      number: "04",
-      icon: TrendingUp,
-      title: "CAREER PATHING",
-      color: "from-slate-600 to-slate-700",
-      description: "Extensive career pathing options incl. leadership, senior xDR's, future customer AE's",
-      label: "Reporting"
-    }
-  ];
-
   return (
-    <section ref={sectionRef} className="py-32 px-8">
+    <section ref={sectionRef} className="py-20 px-8">
       <div className="max-w-6xl mx-auto">
-        <motion.div 
-          className="text-center space-y-6 mb-20"
+        <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
           transition={{ duration: 0.6 }}
+          className="mb-12"
         >
-          <h2 className="text-5xl font-medium text-foreground" data-testid="text-talent-headline">
-            Our Talent & Retention is Unmatched
+          <h2 className="text-4xl font-bold text-foreground mb-4">
+            Middle Depth – Intelligence & Execution
           </h2>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-            We don't just hire SDRs—we build careers. Our comprehensive development program ensures consistent quality and long-term retention.
-          </p>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {stages.map((stage, index) => {
-            const Icon = stage.icon;
-            return (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 50 }}
-                animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
-                transition={{ duration: 0.6, delay: index * 0.15 }}
-                data-testid={`talent-stage-${index}`}
-              >
-                <Card className={`bg-gradient-to-br ${stage.color} text-white p-8 h-full flex flex-col hover-elevate`}>
-                  <div className="flex items-start justify-between mb-6">
-                    <Icon className="w-12 h-12 opacity-90" />
-                    <span className="text-5xl font-bold opacity-30">{stage.number}</span>
-                  </div>
-                  
-                  <h3 className="text-xl font-bold mb-4">{stage.title}</h3>
-                  
-                  <p className="text-sm opacity-90 leading-relaxed flex-1 mb-6">
-                    {stage.description}
-                  </p>
+        <div className="grid md:grid-cols-2 gap-8">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
+            transition={{ duration: 0.6 }}
+          >
+            <Card className="p-8 h-full hover-elevate">
+              <Brain className="w-10 h-10 text-primary mb-4" />
+              <h3 className="text-2xl font-semibold text-foreground mb-3">
+                Persona Intelligence & Data Engine
+              </h3>
+              <p className="text-base text-muted-foreground leading-relaxed">
+                We integrate 28+ data sources, predictive modeling and live enrichment so your SDRs know exactly who to engage—and how.
+              </p>
+            </Card>
+          </motion.div>
 
-                  <div className="border-2 border-white/30 rounded-lg px-4 py-3 text-center font-semibold text-sm">
-                    {stage.label}
-                  </div>
-                </Card>
-              </motion.div>
-            );
-          })}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
+            transition={{ duration: 0.6, delay: 0.1 }}
+          >
+            <Card className="p-8 h-full hover-elevate">
+              <Target className="w-10 h-10 text-primary mb-4" />
+              <h3 className="text-2xl font-semibold text-foreground mb-3">
+                Proven Sales Execution Framework
+              </h3>
+              <p className="text-base text-muted-foreground leading-relaxed">
+                Playbooks, QA, experienced leadership embedded in your GTM team keep execution consistent and tightly aligned with your goals.
+              </p>
+            </Card>
+          </motion.div>
         </div>
       </div>
     </section>
   );
 }
 
-function TempToPermSection() {
+function DeepCoreSection() {
   const sectionRef = useRef(null);
   const isInView = useInView(sectionRef, { once: true, margin: "-100px" });
 
-  const benefits = [
+  return (
+    <section ref={sectionRef} className="py-20 px-8 bg-muted/30">
+      <div className="max-w-6xl mx-auto">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+          transition={{ duration: 0.6 }}
+          className="mb-12"
+        >
+          <h2 className="text-4xl font-bold text-foreground mb-4">
+            Deep Core – Always-On Control
+          </h2>
+        </motion.div>
+
+        <div className="grid md:grid-cols-2 gap-8">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
+            transition={{ duration: 0.6 }}
+          >
+            <Card className="p-8 h-full hover-elevate">
+              <Radio className="w-10 h-10 text-primary mb-4" />
+              <h3 className="text-2xl font-semibold text-foreground mb-3">
+                Network Operations Center (NOC)
+              </h3>
+              <p className="text-base text-muted-foreground leading-relaxed">
+                Every conversation, follow-up and disposition is monitored. No lead falls through the cracks, standards stay high.
+              </p>
+            </Card>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
+            transition={{ duration: 0.6, delay: 0.1 }}
+          >
+            <Card className="p-8 h-full hover-elevate">
+              <Gauge className="w-10 h-10 text-primary mb-4" />
+              <h3 className="text-2xl font-semibold text-foreground mb-3">
+                Reporting & "Bloomberg-style" Pipeline Terminal
+              </h3>
+              <p className="text-base text-muted-foreground leading-relaxed">
+                Real-time funnel health, benchmark tracking and early-warning signals give you one source of truth for pipeline performance.
+              </p>
+            </Card>
+          </motion.div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function HowItWorksSection() {
+  const sectionRef = useRef(null);
+  const isInView = useInView(sectionRef, { once: true, margin: "-100px" });
+
+  const superpowers = [
     {
-      icon: Users,
-      color: "from-slate-900 to-slate-800",
-      title: "Leverage the outsourced model and build an elite bench with TPG."
+      icon: Eye,
+      title: "See it all",
+      description: "Full visibility into every touchpoint, lead and metric."
     },
     {
-      icon: Globe,
-      color: "from-orange-600 to-orange-700",
-      title: "Global access to top-tier sales talent in every continent."
+      icon: TrendingUp,
+      title: "Spot the patterns",
+      description: "Identify which plays, behaviors and processes are moving deals."
     },
     {
-      icon: DollarSign,
-      color: "from-orange-500 to-orange-600",
-      title: "Flat rate hiring fee and lower recruiting costs.",
-      subtitle: "(upon acceptance of the full-time offer)"
-    },
-    {
-      icon: FastForward,
-      color: "from-slate-600 to-slate-700",
-      title: '"Try before you buy" leads to increased AE success rates.'
-    },
-    {
-      icon: Shield,
-      color: "from-slate-500 to-slate-600",
-      title: "Optimize your defense against natural sales attrition."
+      icon: Target,
+      title: "Steer the GTM",
+      description: "Deploy resources, refine messages, and direct investments where they will have the most impact."
     }
   ];
 
   return (
-    <section ref={sectionRef} className="py-32 px-8 bg-muted/30">
+    <section ref={sectionRef} className="py-20 px-8">
       <div className="max-w-6xl mx-auto">
-        <motion.div 
-          className="text-center space-y-8 mb-20"
+        <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
           transition={{ duration: 0.6 }}
+          className="mb-12 text-center"
         >
-          <h2 className="text-5xl font-medium text-foreground" data-testid="text-temp-to-perm-headline">
-            Temp-to-Perm
+          <h2 className="text-4xl font-bold text-foreground mb-6">
+            How it all works together
           </h2>
-          <div className="inline-flex items-center gap-3 bg-primary/10 text-primary px-8 py-4 rounded-xl border border-primary/20">
-            <span className="text-lg font-medium">xDR transition to SDR or AE</span>
-            <ArrowRight className="w-5 h-5" />
-          </div>
+          <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
+            With this layered system you gain three superpowers:
+          </p>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-5 gap-6">
-          {benefits.map((benefit, index) => {
-            const Icon = benefit.icon;
-            return (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 50 }}
-                animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-                data-testid={`temp-to-perm-benefit-${index}`}
-              >
-                <Card className={`bg-gradient-to-br ${benefit.color} text-white p-8 h-full flex flex-col items-center text-center hover-elevate`}>
-                  <div className="mb-6">
-                    <Icon className="w-16 h-16 opacity-90" />
-                  </div>
-                  <div className="flex-1 space-y-2">
-                    <p className="text-base leading-relaxed font-medium">{benefit.title}</p>
-                    {benefit.subtitle && (
-                      <p className="text-sm opacity-75 italic">{benefit.subtitle}</p>
-                    )}
-                  </div>
-                </Card>
-              </motion.div>
-            );
-          })}
+        <div className="grid md:grid-cols-3 gap-8 mb-12">
+          {superpowers.map((power, index) => (
+            <motion.div
+              key={index}
+              initial={{ opacity: 0, y: 30 }}
+              animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
+              transition={{ duration: 0.6, delay: index * 0.15 }}
+              data-testid={`superpower-${index}`}
+            >
+              <Card className="p-8 h-full text-center hover-elevate">
+                <power.icon className="w-12 h-12 text-primary mx-auto mb-4" />
+                <h3 className="text-2xl font-semibold text-foreground mb-3">
+                  {power.title}
+                </h3>
+                <p className="text-base text-muted-foreground leading-relaxed">
+                  {power.description}
+                </p>
+              </Card>
+            </motion.div>
+          ))}
         </div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+          transition={{ duration: 0.6, delay: 0.5 }}
+        >
+          <Card className="p-8 bg-muted/50">
+            <p className="text-base text-muted-foreground leading-relaxed">
+              Whether you're scaling fast, entering new markets or refocusing your revenue engine, TPG's all-bound model ensures inbound and outbound pipeline are treated equally and measured effectively. Live conversation guides, deep persona intelligence and rigorous QA create a closed-loop system. Coaching from TPG University and the constant oversight of our NOC keep performance sharp, aligned and scalable.
+            </p>
+            <p className="text-base text-foreground font-medium mt-4">
+              This is how TPG delivers an always-on pipeline engine that keeps your growth predictable—and measured—across any market.
+            </p>
+          </Card>
+        </motion.div>
       </div>
     </section>
   );
 }
 
 function ProcessCTA() {
+  const sectionRef = useRef(null);
+  const isInView = useInView(sectionRef, { once: true, margin: "-100px" });
+
   return (
-    <section className="py-32 px-8">
-      <div className="max-w-4xl mx-auto text-center">
+    <section ref={sectionRef} className="py-20 px-8 bg-gradient-to-br from-primary/10 via-background to-background">
+      <div className="max-w-4xl mx-auto">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="space-y-8"
+          initial={{ opacity: 0, y: 30 }}
+          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
+          transition={{ duration: 0.8 }}
         >
-          <h2 className="text-5xl font-medium text-foreground" data-testid="text-cta-headline">
-            Ready to transform your sales development?
-          </h2>
-          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            Let's discuss how our proven process can deliver measurable results for your organization.
-          </p>
-          <Link href="/contact">
-            <Button size="lg" data-testid="button-schedule-consultation">
-              Schedule a Consultation
-              <ArrowRight className="ml-2 w-5 h-5" />
-            </Button>
-          </Link>
+          <Card className="p-12 text-center">
+            <h2 className="text-4xl font-bold text-foreground mb-6">
+              Ready to scale?
+            </h2>
+            <p className="text-lg text-muted-foreground mb-8 max-w-2xl mx-auto">
+              If you want to see how we deliver 3.5× ROI for revenue engines just like yours, let's talk.
+            </p>
+            <Link href="/contact">
+              <Button size="lg" data-testid="button-lets-talk">
+                Let's Talk
+                <ArrowRight className="ml-2 w-5 h-5" />
+              </Button>
+            </Link>
+          </Card>
         </motion.div>
       </div>
     </section>
@@ -591,15 +519,14 @@ export default function Process() {
   return (
     <div className="min-h-screen bg-background">
       <Header />
-      <main>
-        <ProcessHero />
-        <CompletePackageSection />
-        <ProblemStatisticsSection />
-        <ResultsWaterfallSection />
-        <TalentRetentionSection />
-        <TempToPermSection />
-        <ProcessCTA />
-      </main>
+      <ProcessHero />
+      <IcebergSection />
+      <AboveSurfaceSection />
+      <BelowSurfaceSection />
+      <MiddleDepthSection />
+      <DeepCoreSection />
+      <HowItWorksSection />
+      <ProcessCTA />
     </div>
   );
 }
