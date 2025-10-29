@@ -109,24 +109,41 @@ function ProcessHero() {
             initial={{ opacity: 0, y: 20 }}
             animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
             transition={{ duration: 0.6 }}
-            className="space-y-6"
+            className="space-y-8"
           >
-            <h1 className="text-5xl font-bold text-foreground leading-tight" data-testid="text-process-headline">
-              Our Process
-            </h1>
-            <p className="text-2xl text-foreground font-medium">
-              Predictable pipeline is never an accident
-            </p>
-            <p className="text-lg text-muted-foreground leading-relaxed">
-              What you—even now—see: meetings booked, opportunities created, growth accelerating. What you don't see is the full engine beneath the surface: a deep, always-on system powered by AI, rich data, and disciplined execution.
-            </p>
-            <p className="text-lg text-muted-foreground">
-              At TPG we bring that engine to your go-to-market motion so your pipeline stops being guesswork and starts being predictable.
-            </p>
-            <div className="pt-4">
-              <Badge variant="secondary" className="text-sm">
-                Trusted by more than 125 growth-focused companies worldwide
-              </Badge>
+            <div className="space-y-6">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20">
+                <Target className="w-3 h-3 text-primary" />
+                <span className="text-xs font-medium text-primary">Trusted by 125+ Companies</span>
+              </div>
+              <h1 className="text-4xl lg:text-5xl font-semibold text-foreground leading-tight tracking-tight" data-testid="text-process-headline">
+                Predictable Pipeline is Never an Accident
+              </h1>
+              <p className="text-xl text-muted-foreground leading-relaxed">
+                See the full engine beneath the surface: AI, rich data, and disciplined execution working together.
+              </p>
+            </div>
+
+            <div className="space-y-4">
+              <p className="text-sm font-medium text-foreground uppercase tracking-wide">With The Pipeline Group You Get:</p>
+              <div className="space-y-3">
+                <div className="flex gap-3" data-testid="benefit-1">
+                  <CheckCircle2 className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
+                  <p className="text-base text-muted-foreground">A 4-layer iceberg system that powers consistent pipeline growth</p>
+                </div>
+                <div className="flex gap-3" data-testid="benefit-2">
+                  <CheckCircle2 className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
+                  <p className="text-base text-muted-foreground">Full visibility into every interaction, metric, and deal stage</p>
+                </div>
+                <div className="flex gap-3" data-testid="benefit-3">
+                  <CheckCircle2 className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
+                  <p className="text-base text-muted-foreground">AI-enabled SDRs backed by 28+ data sources and proven frameworks</p>
+                </div>
+                <div className="flex gap-3" data-testid="benefit-4">
+                  <CheckCircle2 className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
+                  <p className="text-base text-muted-foreground">Dedicated teams that know your ICP, message, and revenue goals</p>
+                </div>
+              </div>
             </div>
           </motion.div>
 
