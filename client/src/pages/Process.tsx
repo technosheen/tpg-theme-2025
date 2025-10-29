@@ -388,23 +388,27 @@ function CombinedBestVersion() {
 
   const contentItems = {
     surface: [
-      { icon: Users, title: 'Dedicated, in-market SDR teams', detail: 'Fully immersed in your business, your culture, your market. These reps don\'t "outsource" your message—they live it.' },
+      { icon: Users, title: 'Dedicated, in-market SDR teams', detail: 'Dedicated FTEs who know your business inside out, live in the country they service, and act as a seamless extension of your sales team.' },
       { icon: Target, title: 'All-bound pipeline model', detail: 'We process inbound leads and execute outbound at scale, qualifying and routing every lead so no opportunity slips.' },
       { icon: Award, title: 'Consistent meetings & qualified opportunities', detail: 'It\'s not about volume alone—it\'s about consistent, meaningful outcomes that fuel growth.' },
-      { icon: BarChart3, title: 'Clear, real-time dashboards', detail: 'You get full visibility into daily activity, metrics, and pipeline health. No surprises.' },
+      { icon: BarChart3, title: 'Full-funnel transparency', detail: 'Our Bloomberg Terminal style reporting gives your executive team full-funnel visibility in real time, allowing you to make faster and smarter GTM decisions.' },
+      { icon: Shield, title: 'Built-in backup', detail: 'Fully trained & briefed SDR backup so you don\'t worry about missing pipeline targets. Vacations, sick leave, and staff turnover become a thing of the past.' },
       { icon: Zap, title: 'Agile market responsiveness', detail: 'When markets shift—new territories, message changes, competitive moves—we adapt fast so momentum never stalls.' }
     ],
     enablement: [
+      { icon: GraduationCap, title: 'TPG University - First class training', detail: 'Weekly coaching sessions, roleplay workshops and industry learning sessions keep our team in the top percentile for conversion rates.' },
       { icon: MessageSquare, title: 'Smart Conversation Guides', detail: 'AI-driven assistants adapt in real time to buyer role, industry signals, even objection patterns—so every call advances the deal.' },
-      { icon: GraduationCap, title: 'TPG University', detail: 'Weekly coaching, role-plays, live reviews and continuous learning keep our teams elite and your messaging razor-sharp.' }
+      { icon: Activity, title: 'AI-powered dialing', detail: 'Our proprietary technology leverages conversational intelligence, AI, and ML to detect voicemails, filter bad numbers, and navigate phone directories for more live conversations.' },
+      { icon: Users, title: 'Recruit proven resources', detail: 'Our "Temp-to-Perm" model allows you to leverage our proven global talent pool when building your GTM team. Increased AE retention, lower ramp times, reduced hiring headaches.' }
     ],
     intelligence: [
-      { icon: Brain, title: 'Persona Intelligence & Data Engine', detail: 'We integrate 28+ data sources, predictive modeling and live enrichment so your SDRs know exactly who to engage—and how.' },
-      { icon: Database, title: 'Proven Sales Execution Framework', detail: 'Playbooks, QA, and experienced leadership embedded in your GTM team keep execution consistent and tightly aligned with your goals.' }
+      { icon: Database, title: 'Data that delivers', detail: '28+ data sources, AI data agents, propensity modeling and human verification drive TPG\'s precision targeting engine with thousands of fresh records each month.' },
+      { icon: Brain, title: 'Proven Sales Execution Framework', detail: 'Playbooks, QA, and experienced leadership embedded in your GTM team keep execution consistent and tightly aligned with your goals.' }
     ],
     control: [
-      { icon: Radio, title: 'Network Operations Center (NOC)', detail: 'Every conversation, follow-up and disposition is monitored. No lead falls through the cracks, standards stay high.' },
-      { icon: Gauge, title: 'Reporting & "Bloomberg-style" Pipeline Terminal', detail: 'Real-time funnel health, benchmark tracking and early-warning signals give you one source of truth for pipeline performance.' }
+      { icon: Users, title: 'Management layers', detail: 'Program managers, QA analysts, GTM strategists and reporting specialists in an operating framework that gets the most out of every SDR.' },
+      { icon: Radio, title: 'Network Operations Center (NOC)', detail: 'Every conversation, follow-up and disposition is monitored. No lead falls through the cracks, standards stay high. We spot pipeline problems before they affect your bottom line.' },
+      { icon: Gauge, title: 'Bloomberg-style Pipeline Terminal', detail: 'Real-time funnel health, benchmark tracking and early-warning signals give you one source of truth for pipeline performance. TPG is your early warning system.' }
     ]
   };
 
