@@ -297,167 +297,6 @@ function IcebergSection() {
   );
 }
 
-// OPTION 1: Minimal Funnel Bars
-function Option1MinimalBars() {
-  const sectionRef = useRef(null);
-  const isInView = useInView(sectionRef, { once: true, margin: "-100px" });
-  const [selectedLayer, setSelectedLayer] = useState<string>('surface');
-
-  const layers = [
-    { id: 'surface', title: 'Surface Level', subtitle: 'Visible Wins', color: 'bg-primary', width: 'max-w-full' },
-    { id: 'enablement', title: 'Enablement Layer', subtitle: 'Training & Tools', color: 'bg-muted-foreground/40', width: 'max-w-5xl' },
-    { id: 'intelligence', title: 'Intelligence Engine', subtitle: 'Data & Execution', color: 'bg-muted-foreground/60', width: 'max-w-3xl' },
-    { id: 'control', title: 'Control Center', subtitle: 'Always-On Monitoring', color: 'bg-foreground/70', width: 'max-w-xl' }
-  ];
-
-  const layerContent = {
-    surface: {
-      title: 'Surface Level',
-      description: 'These are the visible wins that demonstrate pipeline success.',
-      items: ['Dedicated SDR teams', 'All-bound pipeline model', 'Consistent qualified opportunities', 'Real-time dashboards']
-    },
-    enablement: {
-      title: 'Enablement Layer',
-      description: 'Training and technology that keeps SDR performance sharp.',
-      items: ['Smart Conversation Guides', 'TPG University']
-    },
-    intelligence: {
-      title: 'Intelligence Engine',
-      description: 'Every action is informed by intelligence and proven playbooks.',
-      items: ['Persona Intelligence & Data Engine', 'Proven Sales Execution Framework']
-    },
-    control: {
-      title: 'Control Center',
-      description: 'Continuous oversight—monitoring every interaction and metric.',
-      items: ['Network Operations Center (NOC)', 'Bloomberg-style Pipeline Terminal']
-    }
-  };
-
-  return (
-    <section ref={sectionRef} className="py-20 px-8 border-t-2 border-primary">
-      <div className="max-w-6xl mx-auto">
-        <h2 className="text-3xl font-bold mb-2">OPTION 1: Minimal Funnel Bars</h2>
-        <p className="text-muted-foreground mb-12">Clean data visualization aesthetic</p>
-        
-        <div className="grid lg:grid-cols-2 gap-12">
-          <div>
-            <h3 className="text-2xl font-bold mb-6">{layerContent[selectedLayer as keyof typeof layerContent].title}</h3>
-            <p className="text-muted-foreground mb-6">{layerContent[selectedLayer as keyof typeof layerContent].description}</p>
-            <ul className="space-y-3">
-              {layerContent[selectedLayer as keyof typeof layerContent].items.map((item, idx) => (
-                <li key={idx} className="flex items-start gap-2">
-                  <Check className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-          
-          <div className="space-y-3">
-            <div className="text-xs text-muted-foreground mb-2 flex items-center gap-2">
-              <Waves className="w-4 h-4" />
-              <span>Water Line</span>
-            </div>
-            {layers.map((layer, index) => (
-              <div key={layer.id} className={`mx-auto ${layer.width}`}>
-                <div
-                  className={`h-16 ${layer.color} cursor-pointer transition-all rounded-sm ${
-                    selectedLayer === layer.id ? 'ring-2 ring-offset-2 ring-foreground' : 'opacity-80 hover:opacity-100'
-                  } ${index === 0 ? '' : ''}`}
-                  onClick={() => setSelectedLayer(layer.id)}
-                >
-                  <div className="h-full flex items-center justify-between px-6 text-white">
-                    <span className="font-semibold">{layer.title}</span>
-                    <span className="text-sm opacity-90">{layer.subtitle}</span>
-                  </div>
-                </div>
-                {index === 0 && (
-                  <div className="border-t-2 border-dashed border-blue-400 my-3 relative">
-                    <span className="absolute -top-2 right-0 text-xs bg-background px-2 text-blue-400">Water Surface</span>
-                  </div>
-                )}
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-// OPTION 2: Iceberg Illustration (SVG-based)
-function Option2IcebergIllustration() {
-  const sectionRef = useRef(null);
-  const isInView = useInView(sectionRef, { once: true, margin: "-100px" });
-  const [selectedLayer, setSelectedLayer] = useState<string>('surface');
-
-  const layerContent = {
-    surface: { title: 'Surface Level', description: 'Visible wins that drive results', color: '#f97316' },
-    enablement: { title: 'Enablement Layer', description: 'Training and tools', color: '#94a3b8' },
-    intelligence: { title: 'Intelligence Engine', description: 'Data and execution', color: '#64748b' },
-    control: { title: 'Control Center', description: 'Always-on monitoring', color: '#334155' }
-  };
-
-  return (
-    <section ref={sectionRef} className="py-20 px-8 border-t-2 border-primary bg-muted/20">
-      <div className="max-w-6xl mx-auto">
-        <h2 className="text-3xl font-bold mb-2">OPTION 2: Iceberg Illustration</h2>
-        <p className="text-muted-foreground mb-12">Visual SVG metaphor</p>
-        
-        <div className="grid lg:grid-cols-2 gap-12">
-          <div>
-            <h3 className="text-2xl font-bold mb-4">{layerContent[selectedLayer as keyof typeof layerContent].title}</h3>
-            <p className="text-lg text-muted-foreground">{layerContent[selectedLayer as keyof typeof layerContent].description}</p>
-          </div>
-          
-          <div className="relative">
-            <svg viewBox="0 0 400 500" className="w-full max-w-md mx-auto">
-              <defs>
-                <linearGradient id="water" x1="0%" y1="0%" x2="0%" y2="100%">
-                  <stop offset="0%" stopColor="#60a5fa" stopOpacity="0.3" />
-                  <stop offset="100%" stopColor="#3b82f6" stopOpacity="0.5" />
-                </linearGradient>
-              </defs>
-              
-              <rect x="0" y="100" width="400" height="400" fill="url(#water)" />
-              <line x1="0" y1="150" x2="400" y2="150" stroke="#3b82f6" strokeWidth="2" strokeDasharray="5,5" />
-              
-              <path
-                d="M 200 50 L 300 150 L 280 250 L 260 350 L 240 450 L 160 450 L 140 350 L 120 250 L 100 150 Z"
-                fill={selectedLayer === 'surface' ? layerContent.surface.color : '#f97316'}
-                opacity={selectedLayer === 'surface' ? '1' : '0.6'}
-                className="cursor-pointer transition-all"
-                onClick={() => setSelectedLayer('surface')}
-              />
-              <path
-                d="M 100 150 L 120 250 L 140 350 L 160 350 L 240 350 L 260 350 L 280 250 L 300 150 Z"
-                fill={selectedLayer === 'enablement' ? layerContent.enablement.color : '#94a3b8'}
-                opacity={selectedLayer === 'enablement' ? '1' : '0.6'}
-                className="cursor-pointer transition-all"
-                onClick={() => setSelectedLayer('enablement')}
-              />
-              <path
-                d="M 120 250 L 140 350 L 160 430 L 240 430 L 260 350 L 280 250 Z"
-                fill={selectedLayer === 'intelligence' ? layerContent.intelligence.color : '#64748b'}
-                opacity={selectedLayer === 'intelligence' ? '1' : '0.6'}
-                className="cursor-pointer transition-all"
-                onClick={() => setSelectedLayer('intelligence')}
-              />
-              <path
-                d="M 140 350 L 160 430 L 170 480 L 230 480 L 240 430 L 260 350 Z"
-                fill={selectedLayer === 'control' ? layerContent.control.color : '#334155'}
-                opacity={selectedLayer === 'control' ? '1' : '0.6'}
-                className="cursor-pointer transition-all"
-                onClick={() => setSelectedLayer('control')}
-              />
-            </svg>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 // OPTION 3: Cleaner Content Layout (Grid Cards)
 function Option3CleanerContent() {
   const sectionRef = useRef(null);
@@ -534,56 +373,86 @@ function Option3CleanerContent() {
   );
 }
 
-// OPTION 4: Timeline/Step Format
-function Option4Timeline() {
+// COMBINED VERSION: Best of 3, 5, and 6
+function CombinedBestVersion() {
   const sectionRef = useRef(null);
   const isInView = useInView(sectionRef, { once: true, margin: "-100px" });
   const [selectedLayer, setSelectedLayer] = useState<string>('surface');
 
   const layers = [
-    { id: 'surface', title: 'Surface Level', subtitle: 'Visible Wins', description: 'Dedicated SDR teams, all-bound pipeline model, qualified opportunities, real-time dashboards' },
-    { id: 'enablement', title: 'Enablement Layer', subtitle: 'Training & Tools', description: 'Smart Conversation Guides and TPG University' },
-    { id: 'intelligence', title: 'Intelligence Engine', subtitle: 'Data & Execution', description: 'Persona Intelligence Engine and proven Sales Execution Framework' },
-    { id: 'control', title: 'Control Center', subtitle: 'Always-On Monitoring', description: 'Network Operations Center and Bloomberg-style Pipeline Terminal' }
+    { id: 'surface', title: 'Surface Level', icon: Eye },
+    { id: 'enablement', title: 'Enablement Layer', icon: Lightbulb },
+    { id: 'intelligence', title: 'Intelligence Engine', icon: Database },
+    { id: 'control', title: 'Control Center', icon: Shield }
   ];
 
+  const contentItems = {
+    surface: [
+      { icon: Users, title: 'Dedicated SDR teams', detail: 'Fully immersed in your business, culture, and market' },
+      { icon: Target, title: 'All-bound pipeline model', detail: 'Processing inbound and executing outbound at scale' },
+      { icon: TrendingUp, title: 'Qualified opportunities', detail: 'Consistent, meaningful outcomes that fuel growth' },
+      { icon: BarChart3, title: 'Real-time dashboards', detail: 'Full visibility into activity and pipeline health' }
+    ],
+    enablement: [
+      { icon: MessageSquare, title: 'Smart Conversation Guides', detail: 'AI-driven assistants that adapt in real time to buyer signals' },
+      { icon: GraduationCap, title: 'TPG University', detail: 'Weekly coaching, role-plays and continuous learning' }
+    ],
+    intelligence: [
+      { icon: Database, title: 'Persona Intelligence & Data Engine', detail: '28+ data sources with predictive modeling' },
+      { icon: Brain, title: 'Proven Sales Execution Framework', detail: 'Playbooks and experienced leadership embedded in your GTM' }
+    ],
+    control: [
+      { icon: Radio, title: 'Network Operations Center', detail: 'Monitoring every conversation and follow-up' },
+      { icon: Gauge, title: 'Bloomberg-style Pipeline Terminal', detail: 'Real-time funnel health and benchmark tracking' }
+    ]
+  };
+
   return (
-    <section ref={sectionRef} className="py-20 px-8 border-t-2 border-primary bg-muted/20">
+    <section ref={sectionRef} className="py-20 px-8 border-t-4 border-primary bg-gradient-to-b from-primary/5 to-background">
       <div className="max-w-6xl mx-auto">
-        <h2 className="text-3xl font-bold mb-2">OPTION 4: Timeline/Step Format</h2>
-        <p className="text-muted-foreground mb-12">Process flow diagram approach</p>
+        <h2 className="text-4xl font-bold mb-2">COMBINED: Best of All</h2>
+        <p className="text-lg text-muted-foreground mb-12">Clean sidebar navigation + Grid icon cards + Synchronized visual</p>
         
-        <div className="max-w-3xl mx-auto space-y-6">
-          {layers.map((layer, index) => (
-            <div key={layer.id} className="flex gap-6">
-              <div className="flex flex-col items-center">
+        <div className="grid lg:grid-cols-[280px_1fr_200px] gap-8">
+          {/* Left Sidebar - Clean Navigation (from Option 5) */}
+          <div className="space-y-2">
+            {layers.map((layer) => {
+              const Icon = layer.icon;
+              return (
                 <div
-                  className={`w-12 h-12 rounded-full border-4 flex items-center justify-center font-bold ${
+                  key={layer.id}
+                  className={`p-4 cursor-pointer transition-all border-l-4 rounded-sm flex items-center gap-3 ${
                     selectedLayer === layer.id
-                      ? 'bg-primary border-primary text-white'
-                      : 'bg-background border-muted-foreground/30 text-muted-foreground'
-                  } cursor-pointer transition-all`}
+                      ? 'border-l-primary bg-primary/10 font-semibold'
+                      : 'border-l-transparent hover:border-l-muted-foreground/30 hover:bg-muted/10'
+                  }`}
                   onClick={() => setSelectedLayer(layer.id)}
                 >
-                  {index + 1}
+                  <Icon className="w-5 h-5 flex-shrink-0" />
+                  <span className="text-sm">{layer.title}</span>
                 </div>
-                {index < layers.length - 1 && (
-                  <div className="w-0.5 h-full min-h-[80px] bg-muted-foreground/30 mt-2" />
-                )}
-              </div>
-              
-              <div
-                className={`flex-1 pb-6 cursor-pointer ${selectedLayer === layer.id ? '' : 'opacity-60'}`}
-                onClick={() => setSelectedLayer(layer.id)}
-              >
-                <h3 className="text-xl font-bold mb-1">{layer.title}</h3>
-                <p className="text-sm text-primary font-medium mb-2">{layer.subtitle}</p>
-                {selectedLayer === layer.id && (
-                  <p className="text-muted-foreground">{layer.description}</p>
-                )}
-              </div>
-            </div>
-          ))}
+              );
+            })}
+          </div>
+          
+          {/* Center - Grid Icon Cards (from Option 3) */}
+          <div className="grid grid-cols-2 gap-4 auto-rows-fr">
+            {contentItems[selectedLayer as keyof typeof contentItems].map((item, idx) => (
+              <Card key={idx} className="p-5 hover-elevate flex flex-col">
+                <item.icon className="w-8 h-8 text-primary mb-3 flex-shrink-0" />
+                <h4 className="font-semibold mb-2 text-sm leading-tight">{item.title}</h4>
+                <p className="text-xs text-muted-foreground leading-relaxed">{item.detail}</p>
+              </Card>
+            ))}
+          </div>
+          
+          {/* Right - Synchronized Funnel Visual (from Option 6) */}
+          <div className="space-y-2 hidden lg:block">
+            <div className={`h-16 bg-primary/20 border-l-4 border-l-primary rounded-sm transition-all ${selectedLayer === 'surface' ? 'ring-2 ring-primary/50' : 'opacity-40'}`} />
+            <div className={`h-16 bg-muted/40 border-l-4 border-l-muted-foreground/50 rounded-sm transition-all mx-2 ${selectedLayer === 'enablement' ? 'ring-2 ring-muted-foreground/30' : 'opacity-40'}`} />
+            <div className={`h-16 bg-muted/60 border-l-4 border-l-muted-foreground/70 rounded-sm transition-all mx-4 ${selectedLayer === 'intelligence' ? 'ring-2 ring-muted-foreground/50' : 'opacity-40'}`} />
+            <div className={`h-16 bg-foreground/20 border-l-4 border-l-foreground/70 rounded-sm transition-all mx-6 ${selectedLayer === 'control' ? 'ring-2 ring-foreground/50' : 'opacity-40'}`} />
+          </div>
         </div>
       </div>
     </section>
@@ -1095,10 +964,8 @@ export default function Process() {
       <Header />
       <ProcessHero />
       <IcebergSection />
-      <Option1MinimalBars />
-      <Option2IcebergIllustration />
+      <CombinedBestVersion />
       <Option3CleanerContent />
-      <Option4Timeline />
       <Option5Minimalism />
       <Option6Accordion />
       <AboveSurfaceSection />
