@@ -25,7 +25,14 @@ import {
   ChevronDown,
   Check,
   Waves,
-  Activity
+  Activity,
+  Globe,
+  Clock,
+  MessagesSquare,
+  UserX,
+  ThumbsDown,
+  DollarSign,
+  AlertTriangle
 } from "lucide-react";
 import {
   Accordion,
@@ -847,6 +854,96 @@ function DeepCoreSection() {
   );
 }
 
+function PerilsOfOutsourcingSection() {
+  const sectionRef = useRef(null);
+  const isInView = useInView(sectionRef, { once: true, margin: "-100px" });
+
+  const perils = [
+    {
+      icon: Globe,
+      title: "Offshore Teams",
+      description: "Reps calling into markets they don't understand. Low connect rates, awkward calls and brand reputation hits are commonplace."
+    },
+    {
+      icon: Clock,
+      title: "Non-Committed Resources",
+      description: "Hourly contractors are spread thin across clients. No accountability to pipeline generation leaves clients in the dark."
+    },
+    {
+      icon: MessagesSquare,
+      title: "Knowledge Gap",
+      description: "Resources aren't aligned with your team and don't get your value prop. Your message falls flat and you've lost trust before you've met your buyer."
+    },
+    {
+      icon: UserX,
+      title: "Inexperienced & Inconsistent",
+      description: "High-churn junior reps keep you at square one. Good data gets wasted and GTM programs lose momentum."
+    },
+    {
+      icon: ThumbsDown,
+      title: "Poor-Quality Meetings",
+      description: "Meetings are set to hit a quota, not to bring you business. AEs spend more time disqualifying than selling."
+    },
+    {
+      icon: DollarSign,
+      title: "Cost Inefficiencies",
+      description: "You pay for dials and meetings but not revenue outcomes. You're left with no ROI to show."
+    }
+  ];
+
+  return (
+    <section ref={sectionRef} className="py-20 px-8 bg-muted/30">
+      <div className="max-w-6xl mx-auto">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+          transition={{ duration: 0.6 }}
+          className="mb-12"
+        >
+          <div className="flex items-start gap-3 mb-4">
+            <AlertTriangle className="w-8 h-8 text-primary flex-shrink-0 mt-1" />
+            <div>
+              <h2 className="text-4xl font-bold text-foreground mb-4">
+                The Perils of Outsourcing
+              </h2>
+              <p className="text-xl text-foreground font-medium mb-2">
+                TPG was founded to solve a flawed model
+              </p>
+              <p className="text-base text-muted-foreground max-w-3xl">
+                Our Founder, Ken Jisser, built our SDR-as-a-Service model to fix everything wrong with the classic SDR outsourced agency. He set out to fix the issues that were all too common for companies getting burned:
+              </p>
+            </div>
+          </div>
+        </motion.div>
+
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {perils.map((peril, index) => (
+            <motion.div
+              key={index}
+              initial={{ opacity: 0, y: 30 }}
+              animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
+              transition={{ duration: 0.6, delay: index * 0.1 }}
+              data-testid={`peril-${index}`}
+            >
+              <Card className="p-6 h-full hover-elevate">
+                <div className="w-12 h-12 rounded-lg bg-destructive/10 flex items-center justify-center mb-4">
+                  <peril.icon className="w-6 h-6 text-destructive" />
+                </div>
+                <h3 className="text-lg font-semibold text-foreground mb-2">
+                  {peril.title}
+                </h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">
+                  {peril.description}
+                </p>
+              </Card>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function HowItWorksSection() {
   const sectionRef = useRef(null);
   const isInView = useInView(sectionRef, { once: true, margin: "-100px" });
@@ -965,6 +1062,7 @@ export default function Process() {
       <Header />
       <ProcessHero />
       <CombinedBestVersion />
+      <PerilsOfOutsourcingSection />
       <HowItWorksSection />
       <ProcessCTA />
     </div>
